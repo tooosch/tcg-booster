@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>TCG Booster - Collection Pro</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0a0e17">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TCG Booster">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
   :root{--nav-b:calc(64px + env(safe-area-inset-bottom));--nav-space:calc(var(--nav-b) + 62px)}
@@ -34,7 +42,7 @@
   .canvas-container{position:absolute;inset:0;width:100%;height:100%;display:flex;justify-content:center;align-items:center;padding-bottom:calc(var(--nav-space) - 20px)}
   canvas#cv{display:block;width:100%;height:100%;touch-action:none}
 
-  .topbar{position:absolute;top:0;left:0;right:0;padding:10px 12px;pointer-events:none;z-index:10}
+  .topbar{position:absolute;top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;pointer-events:none;z-index:10}
   .topbar-row{display:flex;gap:8px;align-items:center;pointer-events:auto}
   .pill{background:rgba(10,14,23,.85);backdrop-filter:blur(12px);border:1.5px solid rgba(255,203,5,.5);border-radius:40px;padding:6px 12px;color:#ffcb05;font-weight:800;font-size:.85rem;letter-spacing:.5px;white-space:nowrap;pointer-events:none;flex-shrink:0}
   .pill span{color:#fff}
@@ -47,7 +55,7 @@
   .btn.hide{display:none}
 
   /* --- VUE COLLECTION --- */
-  #collection-view{position:absolute;inset:0;display:flex;flex-direction:column;background:#0a0e17;padding:12px 16px var(--nav-space);transition:opacity .3s,transform .3s;opacity:0;pointer-events:none;transform:scale(1.05);z-index:100;overflow:hidden}
+  #collection-view{position:absolute;inset:0;display:flex;flex-direction:column;background:#0a0e17;padding:calc(12px + env(safe-area-inset-top)) 16px var(--nav-space);transition:opacity .3s,transform .3s;opacity:0;pointer-events:none;transform:scale(1.05);z-index:100;overflow:hidden}
   #collection-view.active{opacity:1;pointer-events:auto;transform:scale(1)}
   #colGameChips{margin-bottom:10px;flex-shrink:0}
 
@@ -221,6 +229,8 @@
   .ghost-btn.danger{color:#ff9b9b;border-color:rgba(255,107,107,.4)}
   .ghost-btn.confirm{background:#ff6b6b;color:#fff;border-color:#ff6b6b}
   .ghost-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  [hidden]{display:none!important}
+  .install-tip{color:rgba(255,255,255,.7);font-size:.78rem;line-height:1.45;padding:2px 4px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
   .sheet-note{color:rgba(255,255,255,.45);font-size:.72rem;margin-top:8px;line-height:1.4}
 
   /* Toast */
@@ -424,6 +434,9 @@
       <label class="opt"><span>📳 Vibrations</span><input type="checkbox" class="switch" id="optVibrate"></label>
       <label class="opt"><span>✨ Animations réduites</span><input type="checkbox" class="switch" id="optReduced"></label>
       <label class="opt"><span>🃏 Retourner les cartes tout seul</span><input type="checkbox" class="switch" id="optAutoFlip"></label>
+      <label class="opt" id="optFullRow" hidden><span>⛶ Plein écran</span><input type="checkbox" class="switch" id="optFull"></label>
+      <div class="opt" id="installRow" hidden><span>📲 Installer le jeu</span><button type="button" class="ghost-btn" id="installBtn" style="flex:0 0 auto">Installer</button></div>
+      <div class="install-tip" id="installTip" hidden></div>
       <div class="opt"><span>📦 Ouvrir le booster</span>
         <div class="seg" id="optOpen" role="radiogroup" aria-label="Ouverture du booster">
           <button type="button" data-v="shake" role="radio">En secouant</button>
@@ -513,7 +526,7 @@
   };
   const STORAGE_KEY = 'pokebooster-save';
   const SAVE_VERSION = 2;
-  const DEFAULT_SETTINGS = { sound: true, volume: 60, vibrate: true, reduced: false, autoFlip: false, openMode: 'shake' };
+  const DEFAULT_SETTINGS = { sound: true, volume: 60, vibrate: true, reduced: false, autoFlip: false, openMode: 'shake', fullscreen: false };
 
   // =====================================================================
   //  OUTILS
@@ -928,7 +941,7 @@
   function loadSettings(s) {
     if (!s || typeof s !== 'object') return;
     const t = store.settings;
-    for (const k of ['sound', 'vibrate', 'reduced', 'autoFlip']) if (typeof s[k] === 'boolean') t[k] = s[k];
+    for (const k of ['sound', 'vibrate', 'reduced', 'autoFlip', 'fullscreen']) if (typeof s[k] === 'boolean') t[k] = s[k];
     if (typeof s.volume === 'number') t.volume = clamp(Math.round(s.volume), 0, 100);
     if (s.openMode === 'shake' || s.openMode === 'tap') t.openMode = s.openMode;
   }
@@ -3105,6 +3118,7 @@
     optReduced.checked = s.reduced; optAutoFlip.checked = s.autoFlip;
     optVolumeRow.classList.toggle('disabled', !s.sound); optVolume.disabled = !s.sound;
     optOpen.querySelectorAll('button').forEach(b => { const on = b.dataset.v === s.openMode; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+    syncScreenUI();
   }
   function openSettings() { syncSettingsUI(); settingsSheet.classList.add('show'); sfx.tap(); }
   function closeSettings() {
@@ -3125,6 +3139,50 @@
     store.settings.autoFlip = optAutoFlip.checked;
     if (optAutoFlip.checked && state.phase === 'revealing' && !state.autoQueue.length) startAutoFlip();
   });
+  // ---------- Plein écran et installation sur l'écran d'accueil ----------
+  const optFull = $('optFull'), optFullRow = $('optFullRow'), installRow = $('installRow'), installBtn = $('installBtn'), installTip = $('installTip');
+  const IS_IOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAppMode = () => matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone === true;
+  const canFullscreen = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled) && !FRAMED;
+  const inFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  let installPrompt = null;
+  function enterFullscreen() {
+    if (!canFullscreen() || inFullscreen()) return;
+    const el = document.documentElement;
+    try {
+      const p = el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : el.webkitRequestFullscreen && el.webkitRequestFullscreen();
+      if (p && p.catch) p.catch(() => {});
+    } catch (e) { /* refusé par le navigateur */ }
+  }
+  function exitFullscreen() {
+    if (!inFullscreen()) return;
+    try { const p = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* déjà sorti */ }
+  }
+  function syncScreenUI() {
+    const app = isAppMode();
+    optFullRow.hidden = app || !canFullscreen();
+    optFull.checked = !!store.settings.fullscreen;
+    installRow.hidden = app || !installPrompt;
+    installTip.hidden = app || !!installPrompt || FRAMED;
+    installTip.textContent = IS_IOS
+      ? '📲 Pour jouer sans les barres de Safari : touche le bouton Partager (le carré avec une flèche), puis « Sur l\'écran d\'accueil ». Lance ensuite le jeu depuis son icône.'
+      : '📲 Pour jouer comme une vraie appli : menu du navigateur (⋮), puis « Ajouter à l\'écran d\'accueil » ou « Installer l\'application ».';
+  }
+  optFull.addEventListener('change', () => {
+    store.settings.fullscreen = optFull.checked; save();
+    if (optFull.checked) enterFullscreen(); else exitFullscreen();
+  });
+  // Le navigateur n'autorise le plein écran qu'après un toucher : on le relance au premier toucher de chaque visite
+  document.addEventListener('pointerup', () => { if (store.settings.fullscreen && !isAppMode()) enterFullscreen(); }, { capture: true });
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; syncScreenUI(); });
+  window.addEventListener('appinstalled', () => { installPrompt = null; syncScreenUI(); showToast('📲 Jeu installé : lance-le depuis ton écran d\'accueil !', 3500); });
+  installBtn.addEventListener('click', async () => {
+    if (!installPrompt) return;
+    const p = installPrompt; installPrompt = null;
+    try { await p.prompt(); await p.userChoice; } catch (e) { /* annulé */ }
+    syncScreenUI();
+  });
+
   optOpen.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     store.settings.openMode = b.dataset.v; syncSettingsUI(); sfx.tap();
