@@ -2990,14 +2990,19 @@
     if (i < 0) i = e.tickets.findIndex(t => !t.g);
     if (i >= 0) return { kind: 'ticket', i };
     const c = costOf(set);
-    return e.coins >= c ? { kind: 'coins', c } : null;
+    if (e.coins >= c) return { kind: 'coins', c };
+    return isTester() ? { kind: 'tester' } : null;
   }
+  // Mode testeur : boosters illimités quand les Éclats manquent, réservé au compte au pseudo « tosch » (connecté)
+  const TESTERS = ['tosch'];
+  function isTester() { try { return !!(ON.profile && TESTERS.includes(String(ON.profile.pseudo).toLowerCase())); } catch (e) { return false; } }
   function pay(gid, set) {
     const p = paymentFor(gid, set);
     if (!p) return null;
     const e = store.eco;
     if (p.kind === 'free') { e.free.stock--; logTx('free', 0, { gid, set }); }
     else if (p.kind === 'ticket') { const [t] = e.tickets.splice(p.i, 1); logTx('ticket-', 0, { gid, set, t }); }
+    else if (p.kind === 'tester') { logTx('tester', 0, { gid, set }); }
     else { e.coins -= p.c; logTx('booster', -p.c, { gid, set }); }
     save(); updateEcoUI();
     return p;
@@ -3007,6 +3012,7 @@
     if (!p) return { txt: `${fmtCoins(costOf(store.sets[store.game]))} · gratuit dans ${fmtDuration(nextFreeIn())}`, ok: false };
     if (p.kind === 'free') return { txt: '🎁 GRATUIT', ok: true };
     if (p.kind === 'ticket') return { txt: '🎟 BON GRATUIT', ok: true };
+    if (p.kind === 'tester') return { txt: '🧪 MODE TESTEUR', ok: true };
     return { txt: fmtCoins(p.c), ok: true };
   }
   function cannotPayToast() {
