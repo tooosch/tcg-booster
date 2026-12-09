@@ -1920,8 +1920,22 @@
     ctx.fillStyle = cl.ok ? '#ffcb05' : '#ff9b9b'; ctx.fillText(cl.txt, state.W / 2, cy + 1);
   }
 
+  // Dos officiels, fournis par la source de données du jeu (Scryfall pour Magic)
+  const CARD_BACKS = { magic: 'https://backs.scryfall.io/large/0/a/0aeebaf5-8c7d-4636-9e82-8c27447861f7.jpg' };
+  const backImgs = {};
+  for (const [gid, url] of Object.entries(CARD_BACKS)) { const im = new Image(); im.decoding = 'async'; im.src = url; backImgs[gid] = im; }
   function drawCardBack(card, w, h) {
-    const th = GAMES[gidOf(card.uid)].theme;
+    const gid = gidOf(card.uid), th = GAMES[gid].theme;
+    const bk = backImgs[gid];
+    if (bk && bk.complete && bk.naturalWidth) {
+      ctx.save(); roundRect(-w / 2 + 2, -h / 2 + 2, w - 4, h - 4, 8); ctx.clip();
+      ctx.drawImage(bk, -w / 2 + 2, -h / 2 + 2, w - 4, h - 4);
+      ctx.restore();
+      const pulse = 0.5 + 0.5 * Math.sin(state.t * 3);
+      ctx.globalAlpha = 0.3 + pulse * 0.45; ctx.strokeStyle = th.accent; ctx.lineWidth = 2;
+      roundRect(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, 9); ctx.stroke(); ctx.globalAlpha = 1;
+      return;
+    }
     const g = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
     g.addColorStop(0, th.g[0]); g.addColorStop(1, th.g[2]);
     ctx.fillStyle = g; roundRect(-w / 2 + 2, -h / 2 + 2, w - 4, h - 4, 8); ctx.fill();
