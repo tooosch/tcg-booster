@@ -748,8 +748,10 @@
     return out;
   }
   // Extensions sans aucune image chez TCGdex, ni en français ni en anglais (vérifié le 9 décembre 2026)
-  // Cartes annoncées par TCGdex mais dont l'image n'existe pas (vérification complète des 17 442 cartes)
-  const PKM_MISSING = new Set(['30th-B', '30th-G', '30th-R']);
+  // Cartes dont TCGdex n'a pas l'image : images hébergées sur le site du Booster Club
+  const SITE = 'https://leboosterclub.netlify.app';
+  const PKM_OWN_IMAGES = { '30th-B': `${SITE}/cards/pokemon/30th-B.webp`, '30th-G': `${SITE}/cards/pokemon/30th-G.webp`, '30th-R': `${SITE}/cards/pokemon/30th-R.webp` };
+  const PKM_MISSING = new Set(); // cartes sans image connue : aucune pour l'instant
   const PKM_NO_IMAGES = new Set(['30th-c', 'swsh12.5gg', 'swsh12tg', 'swsh11tg', 'swsh10tg', 'swsh9tg', 'swsh4.5sv', 'sm7.5', 'sm3.5', 'jumbo']);
   async function pokemonSets() {
     try {
@@ -796,6 +798,7 @@
       else if (known) r = common.has(c.id) ? 'common' : rare.has(c.id) ? 'rare' : 'ultra';
       else r = (!isNaN(num) && official && num > official * 0.85) ? 'rare' : 'common'; // repli si les filtres échouent
       if (PKM_MISSING.has(c.id)) return null;
+      if (PKM_OWN_IMAGES[c.id]) return { uid: `pokemon:${c.id}`, r, t: PKM_TIERS[r], n: c.name || c.id, v: [{ lo: PKM_OWN_IMAGES[c.id], hi: PKM_OWN_IMAGES[c.id], fr: 1 }] };
       const frBase = isHttps(c.image) ? c.image : null;
       const enBase = frBase ? frBase.replace('/fr/', '/en/') : (enImg && enImg.get(c.localId)) || null;
       if (!frBase && !enBase) return null;
@@ -1016,12 +1019,12 @@
     const key = `${gid}|${set}`;
     if (poolMem.has(key)) return poolMem.get(key);
     let pool = null;
-    const c = lsGet(`pokebooster-pool4:${key}`);
+    const c = lsGet(`pokebooster-pool5:${key}`);
     if (c && Date.now() - c.t < CONFIG.poolTTL && Array.isArray(c.cards) && c.cards.length) pool = gid === 'pokemon' ? c.cards.filter(x => !PKM_MISSING.has(x.uid.slice(8))) : c.cards;
     if (!pool) {
       pool = await GAMES[gid].pool(set);
       if (!pool.length) throw new Error('empty');
-      lsSet(`pokebooster-pool4:${key}`, { t: Date.now(), cards: pool });
+      lsSet(`pokebooster-pool5:${key}`, { t: Date.now(), cards: pool });
     }
     poolMem.set(key, pool);
     return pool;
@@ -1118,7 +1121,7 @@
     onlineDirty();
   }
   // Seules les images des sources officielles des trois jeux sont acceptées (sauvegardes, boutique, échanges)
-  const IMG_HOST = /^https:\/\/(assets\.tcgdex\.net|cards\.scryfall\.io|cards\.lorcast\.io|([\w-]+\.)*ravensburger\.com|cmsassets\.rgpub\.io)\//;
+  const IMG_HOST = /^https:\/\/(leboosterclub\.netlify\.app\/cards|assets\.tcgdex\.net|cards\.scryfall\.io|cards\.lorcast\.io|([\w-]+\.)*ravensburger\.com|cmsassets\.rgpub\.io)\//;
   function sanitizeVariants(v) {
     if (!Array.isArray(v)) return null;
     const out = v.filter(x => x && IMG_HOST.test(x.lo) && IMG_HOST.test(x.hi)).map(x => ({ lo: x.lo, hi: x.hi, fr: x.fr ? 1 : 0 }));
@@ -4514,16 +4517,11 @@
   window.addEventListener('orientationchange', () => setTimeout(() => { if (boosterVisible()) resize(); }, 200));
   document.addEventListener('pointerdown', () => sfx.unlock(), { capture: true });
 
-  try { for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && (/^pokebooster-pool[23]?:/.test(k) || /^pokebooster-sets:/.test(k) || /onepiece/i.test(k))) localStorage.removeItem(k); } } catch (e) {}
+  try { for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && (/^pokebooster-pool[234]?:/.test(k) || /^pokebooster-sets:/.test(k) || /onepiece/i.test(k))) localStorage.removeItem(k); } } catch (e) {}
   let firstRun = false;
   try { firstRun = !localStorage.getItem(STORAGE_KEY); } catch (e) { /* stockage indisponible */ }
   load();
   for (const gid of GAME_IDS) if (!store.sets[gid]) store.sets[gid] = MIX;
-  {
-    let gone = 0;
-    for (const id of PKM_MISSING) { const k = ownedCount(`pokemon:${id}`); for (let i = 0; i < k; i++) { removeCardCopy(`pokemon:${id}`); gone++; } }
-    if (gone) { addCoins(gone * 150, 'refund-missing'); setTimeout(() => showToast(`🔧 ${plural(gone, 'carte')} sans image retirée${gone > 1 ? 's' : ''} : +${fmtCoins(gone * 150)}`, 4000), 2500); }
-  }
   rollDay();
   updateEcoUI();
   colGame = store.game;
