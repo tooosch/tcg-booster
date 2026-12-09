@@ -249,7 +249,8 @@
   [hidden]{display:none!important}
   /* --- BOOSTER CLUB : lancement, aide, installation --- */
   #splash{position:fixed;inset:0;z-index:3000;background:radial-gradient(circle at 50% 42%,#2a1758 0%,#0a0e17 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s,visibility .5s}
-  #splash.out{opacity:0;visibility:hidden}
+  #splash.out{opacity:0;visibility:hidden;pointer-events:none}
+  #splash.out *{pointer-events:none}
   #splash img{width:112px;height:112px;border-radius:26px;box-shadow:0 18px 50px rgba(124,58,237,.45);animation:splashPop 1.2s ease-in-out infinite alternate}
   @keyframes splashPop{to{transform:translateY(-6px) rotate(-2deg)}}
   .brand{font-weight:900;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(90deg,#ffcb05,#ff8a3d 55%,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -2499,7 +2500,7 @@
   //  Classeur : doigt → glisser = tourner la page, appui long = attraper la carte
   //             souris → glisser une carte = la déplacer, glisser une case vide = tourner la page
   //  Toucher une carte du tiroir puis une case = la ranger.
-  const HOLD_MS = 280;
+  const HOLD_MS = 380;
   const ptr = { src: null, id: -1, x0: 0, y0: 0, type: '', active: false, mode: null, ghost: null, el: null, hoverEl: null, pageBtn: null, pageTimer: 0, holdTimer: 0, scroll0: 0 };
 
   function startPointer(e, src) {
@@ -2571,7 +2572,21 @@
     };
     ptr.pageTimer = setTimeout(tick, 550);
   }
-  function handleTap(src) {
+  // Toucher entre deux cases ou dans la marge du classeur : on prend la carte la plus proche
+  function nearestBinderCard(x, y) {
+    let best = null, bd = 36;
+    binderGrid.querySelectorAll('.binder-slot').forEach(slot => {
+      const r = slot.getBoundingClientRect();
+      const ddx = Math.max(r.left - x, 0, x - r.right), ddy = Math.max(r.top - y, 0, y - r.bottom);
+      const d = Math.hypot(ddx, ddy);
+      if (d < bd) { bd = d; best = slot; }
+    });
+    if (!best) return null;
+    const id = activeBinder().pages[currentPage][+best.dataset.index];
+    return id ? { from: 'binder', page: currentPage, slot: +best.dataset.index, id } : { from: 'empty', page: currentPage, slot: +best.dataset.index };
+  }
+  function handleTap(src, x, y) {
+    if (src.from === 'empty' && src.slot < 0 && x !== undefined) { const n = nearestBinderCard(x, y); if (!n) return; src = n; }
     if (src.from === 'inv') {
       selectedId = selectedId === src.id ? null : src.id;
       refreshCollectionUI();
@@ -2615,13 +2630,17 @@
     if (!ptr.src || e.pointerId !== ptr.id) return;
     const src = ptr.src, mode = ptr.mode;
     const dx = e.clientX - ptr.x0, dy = e.clientY - ptr.y0;
-    if (!mode) { resetPointer(); handleTap(src); return; }
+    const moved = Math.hypot(dx, dy);
+    if (!mode) { resetPointer(); handleTap(src, e.clientX, e.clientY); return; }
     if (mode === 'scroll') { resetPointer(); return; }
     if (mode === 'swipe') {
       resetPointer();
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) turnPage(dx < 0 ? 1 : -1);
+      else if (moved < 22) handleTap(src, e.clientX, e.clientY); // un toucher qui a un peu bougé reste un toucher
       return;
     }
+    // appui un peu long sans déplacer la carte : c'est un toucher, pas un rangement
+    if (src.from === 'binder' && moved < 14) { resetPointer(); refreshCollectionUI(); handleTap(src, e.clientX, e.clientY); return; }
     const t = dropTargetAt(e.clientX, e.clientY);
     resetPointer();
     if (t.slot) placeCard(src, currentPage, +t.slot.dataset.index);
@@ -2639,6 +2658,8 @@
 
   // Gestes sur les espaces entre les cases : glisser pour tourner la page
   binderGrid.addEventListener('pointerdown', e => { if (e.target === binderGrid) startPointer(e, { from: 'empty', page: currentPage, slot: -1 }); });
+  // autour du classeur (coins arrondis, bords de l'écran) : même comportement
+  binderGrid.parentElement.addEventListener('pointerdown', e => { if (e.target === binderGrid.parentElement) startPointer(e, { from: 'empty', page: currentPage, slot: -1 }); });
   // Molette (ou pavé tactile) sur le tiroir : défilement horizontal
   inventoryEl.addEventListener('wheel', e => {
     if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { inventoryEl.scrollLeft += e.deltaY; e.preventDefault(); }
@@ -2744,7 +2765,9 @@
   // =====================================================================
   const modalState = { rotX: 0, rotY: 0, card: null };
   let modalToken = 0;
+  let modalOpenedAt = 0;
   function openModal(card) {
+    modalOpenedAt = Date.now();
     const token = ++modalToken;
     const g = GAMES[gidOf(card.uid)];
     modalState.card = card; modalState.rotX = 0; modalState.rotY = 0;
@@ -2903,7 +2926,8 @@
   };
   modalCard.addEventListener('pointerup', e => endModalDrag(e, false));
   modalCard.addEventListener('pointercancel', e => endModalDrag(e, true));
-  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  // le « clic » que le navigateur envoie juste après le toucher qui a ouvert le zoom ne doit pas le refermer
+  modal.addEventListener('click', e => { if (e.target === modal && Date.now() - modalOpenedAt > 450) closeModal(); });
 
   // =====================================================================
   //  ÉCONOMIE — Éclats ✦, boosters gratuits, bons, objectifs, succès, boutique
