@@ -205,6 +205,7 @@
   .sheet-backdrop.show{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .2s}
   .sheet{width:100%;max-width:460px;background:#141928;border:1px solid rgba(255,255,255,.12);border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px;transform:translateY(30px);transition:transform .25s}
   .sheet-backdrop.show .sheet{transform:none}
+  .sheet-backdrop:not([data-noswipe]) .sheet::before{content:'';display:block;flex-shrink:0;width:42px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);margin:-8px auto 10px}
   .sheet h2{color:#fff;font-size:1.1rem;margin-bottom:6px}
   .opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.06);color:rgba(255,255,255,.9);font-size:.9rem;font-weight:600;cursor:pointer}
   .opt.disabled{opacity:.4}
@@ -560,7 +561,7 @@
   </div>
 
   <!-- Choix de la partie (sauvegarde en ligne) -->
-  <div class="sheet-backdrop" id="cloudSheet">
+  <div class="sheet-backdrop" id="cloudSheet" data-noswipe="1">
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cloudTitle">
       <h2 id="cloudTitle">☁️ Quelle partie garder ?</h2>
       <p class="sheet-note" style="margin-top:0">Ton compte a déjà une partie enregistrée, différente de celle de cet appareil. Celle que tu ne gardes pas sera remplacée.</p>
@@ -4409,6 +4410,58 @@
       if (ready && Date.now() - t0 > 900) { clearInterval(check); done(); }
     }, 100);
   }
+
+
+  // =====================================================================
+  //  FENÊTRES DU BAS : on peut aussi les fermer en les glissant vers le bas
+  // =====================================================================
+  function enableSheetSwipe(backdrop) {
+    const sheet = backdrop.querySelector('.sheet');
+    if (!sheet || backdrop.dataset.noswipe) return;
+    let st = null;
+    sheet.addEventListener('touchstart', e => {
+      st = null;
+      if (e.touches.length !== 1 || !backdrop.classList.contains('show')) return;
+      if (e.target.closest('input[type=range]')) return;
+      // pas pendant qu'une liste à l'intérieur est défilée vers le bas
+      for (let el = e.target; el && el !== backdrop; el = el.parentElement) if (el.scrollTop > 0) return;
+      st = { y: e.touches[0].clientY, x: e.touches[0].clientX, t: Date.now(), dy: 0, on: false };
+    }, { passive: true });
+    sheet.addEventListener('touchmove', e => {
+      if (!st) return;
+      const dy = e.touches[0].clientY - st.y, dx = e.touches[0].clientX - st.x;
+      if (!st.on) {
+        if (dy > 10 && dy > Math.abs(dx) * 1.2) { st.on = true; st.y += 10; sheet.style.transition = 'none'; }
+        else if (Math.abs(dx) > 10 || dy < -10) { st = null; return; }
+        else return;
+      }
+      e.preventDefault();
+      st.dy = Math.max(0, e.touches[0].clientY - st.y);
+      sheet.style.transform = `translateY(${st.dy}px)`;
+      backdrop.style.opacity = String(Math.max(0.35, 1 - st.dy / (sheet.offsetHeight * 1.4)));
+    }, { passive: false });
+    const end = () => {
+      if (!st) return;
+      const s0 = st; st = null;
+      if (!s0.on) return;
+      const speed = s0.dy / Math.max(1, Date.now() - s0.t);
+      sheet.style.transition = 'transform .22s ease-out';
+      if (s0.dy > Math.min(130, sheet.offsetHeight * 0.28) || speed > 0.7) {
+        sheet.style.transform = 'translateY(110%)';
+        sfx.tap();
+        setTimeout(() => {
+          backdrop.dispatchEvent(new MouseEvent('click', { bubbles: true })); // même fermeture qu'un toucher à côté
+          setTimeout(() => { sheet.style.transition = ''; sheet.style.transform = ''; backdrop.style.opacity = ''; }, 260);
+        }, 180);
+      } else {
+        sheet.style.transform = ''; backdrop.style.opacity = '';
+        setTimeout(() => { sheet.style.transition = ''; }, 230);
+      }
+    };
+    sheet.addEventListener('touchend', end);
+    sheet.addEventListener('touchcancel', end);
+  }
+  document.querySelectorAll('.sheet-backdrop').forEach(enableSheetSwipe);
 
   // =====================================================================
   //  INIT
