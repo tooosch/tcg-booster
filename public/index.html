@@ -298,6 +298,11 @@
   .on-notice.err{background:rgba(255,107,107,.12);color:#ff9b9b}
   .on-userbar{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.8);font-size:.85rem}
   .on-userbar>span{flex:1}
+  .on-cloud{display:block;color:rgba(255,255,255,.45);font-size:.68rem;font-weight:700}
+  .cloud-opt{display:flex;flex-direction:column;gap:4px;text-align:left;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;color:#fff;font:inherit;cursor:pointer;margin-top:8px}
+  .cloud-opt b{font-size:.95rem}
+  .cloud-opt span{color:rgba(255,255,255,.65);font-size:.8rem;font-weight:600}
+  .cloud-opt:hover,.cloud-opt:focus-visible{border-color:#ffcb05;outline:none}
   .on-tabs{align-self:stretch}
   .on-tabs button{flex:1}
   .on-section{color:rgba(255,255,255,.5);font-size:.7rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-top:6px}
@@ -527,9 +532,19 @@
       </ul></details>
       <details><summary>📲 Installer et sauvegarde</summary><ul>
         <li>Installe Booster Club sur ton écran d'accueil pour jouer en plein écran, comme une appli (Paramètres → Installer).</li>
-        <li>Ta progression est enregistrée <b>sur cet appareil, dans ce navigateur</b>. Le jeu installé sur iPhone a sa propre sauvegarde, séparée de Safari.</li>
+        <li>Connecte-toi (onglet Échanges) pour <b>sauvegarder ta partie sur ton compte</b> : tu retrouves ta collection et tes Éclats sur tous tes appareils (téléphone, PC, appli installée).</li>
+        <li>Sans compte, la partie reste enregistrée seulement sur cet appareil, dans ce navigateur.</li>
       </ul></details>
       <button type="button" class="btn" id="helpClose">C'est parti !</button>
+    </div>
+  </div>
+
+  <!-- Choix de la partie (sauvegarde en ligne) -->
+  <div class="sheet-backdrop" id="cloudSheet">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cloudTitle">
+      <h2 id="cloudTitle">☁️ Quelle partie garder ?</h2>
+      <p class="sheet-note" style="margin-top:0">Ton compte a déjà une partie enregistrée, différente de celle de cet appareil. Celle que tu ne gardes pas sera remplacée.</p>
+      <div id="cloudBody"></div>
     </div>
   </div>
 
@@ -3405,7 +3420,7 @@
   const AUCTION_HOURS = [1, 6, 24, 48];
   const START_PRICE = [10, 40, 150, 500];
 
-  function onlineDirty() { try { if (ON.profile) scheduleSnapshot(); } catch (e) { /* module pas encore prêt */ } }
+  function onlineDirty() { try { cloudDirty(); if (ON.profile) { scheduleSnapshot(); scheduleCloud(); } } catch (e) { /* module pas encore prêt */ } }
   const onlineActive = () => onlineView.classList.contains('active');
   const serverNow = () => Date.now() + ON.serverDelta;
   const myId = () => (ON.profile ? ON.profile.id : '');
@@ -3510,7 +3525,7 @@
       if (onlineActive()) renderOnline();
       throw new Error('Session expirée, reconnecte-toi.');
     }
-    if (!res.ok) { const err = new Error((data && data.error) || `Erreur ${res.status}`); err.status = res.status; throw err; }
+    if (!res.ok) { const err = new Error((data && data.error) || `Erreur ${res.status}`); err.status = res.status; err.data = data; throw err; }
     return data || {};
   }
 
@@ -3548,7 +3563,7 @@
     ON.err = '';
     try { const d = await api('GET', 'me'); ON.profile = d.profile || null; }
     catch (e) { ON.err = e.message; }
-    if (ON.profile) { startPoll(); syncMail(); scheduleSnapshot(1500); await refreshLists(); }
+    if (ON.profile) { await reconcileCloud(); startPoll(); syncMail(); scheduleSnapshot(1500); await refreshLists(); }
     if (onlineActive()) renderOnline();
   }
   async function logout() {
@@ -3666,7 +3681,7 @@
     if (!ON.profile) { add(ON.err ? infoCard('Serveur injoignable', ON.err + ' Vérifie que le site a bien été déployé depuis GitHub (les fonctions ne marchent pas en glisser-déposer).', true) : null, pseudoView()); return; }
 
     add(h('div', { class: 'on-userbar' },
-      h('span', null, '👤 ', h('b', null, ON.profile.pseudo)),
+      h('span', null, '👤 ', h('b', null, ON.profile.pseudo), h('small', { class: 'on-cloud', id: 'cloudState' }, cloudLabel())),
       h('button', { type: 'button', class: 'on-link', onclick: () => { sfx.tap(); refreshLists(); syncMail(); } }, '↻ Actualiser'),
       h('button', { type: 'button', class: 'on-link', onclick: logout }, 'Se déconnecter')));
     const incoming = ON.trades.filter(t => t.status === 'pending' && t.to === myId()).length;
@@ -3712,7 +3727,7 @@
       finally { submit.disabled = false; }
     } },
       h('h2', null, { login: 'Connexion', signup: 'Créer un compte', forgot: 'Mot de passe oublié' }[mode]),
-      h('p', null, mode === 'forgot' ? 'Indique ton adresse : tu recevras un lien pour choisir un nouveau mot de passe.' : 'Connecte-toi au Booster Club pour échanger des cartes et participer aux enchères avec tes amis. Ta collection reste sur cet appareil.'),
+      h('p', null, mode === 'forgot' ? 'Indique ton adresse : tu recevras un lien pour choisir un nouveau mot de passe.' : 'Connecte-toi au Booster Club pour sauvegarder ta partie sur ton compte (et la retrouver sur tous tes appareils), échanger des cartes et participer aux enchères.'),
       email, pw, submit, msg,
       h('div', { class: 'on-row center' }, mode === 'login' ? [go('signup'), go('forgot')] : go('login')));
     return form;
@@ -3734,7 +3749,7 @@
     const submit = h('button', { type: 'submit', class: 'on-primary' }, 'C\'est parti');
     return h('form', { class: 'on-card', onsubmit: async ev => {
       ev.preventDefault(); submit.disabled = true; msg.className = 'on-msg'; msg.textContent = '…';
-      try { const d = await api('POST', 'profile', { pseudo: input.value }); ON.profile = d.profile; ON.notice = ''; startPoll(); scheduleSnapshot(500); await refreshLists(); renderOnline(); }
+      try { const d = await api('POST', 'profile', { pseudo: input.value }); ON.profile = d.profile; ON.notice = ''; await reconcileCloud(); startPoll(); scheduleSnapshot(500); await refreshLists(); renderOnline(); }
       catch (e) { msg.className = 'on-msg err'; msg.textContent = e.message; submit.disabled = false; }
     } }, h('h2', null, 'Choisis ton pseudo'), h('p', null, 'C\'est le nom que verront les autres joueurs (3 à 20 caractères).'), input, submit, msg);
   }
@@ -4056,11 +4071,102 @@
     bidSheet.classList.add('show');
   }
 
+
+  // ---------- Sauvegarde en ligne : la même partie sur tous tes appareils ----------
+  const CLOUD_KEY = 'boosterclub-cloud';
+  const cloud = (() => { try { const c = JSON.parse(localStorage.getItem(CLOUD_KEY)); return c && typeof c === 'object' ? c : {}; } catch (e) { return {}; } })();
+  if (!cloud.device) cloud.device = Math.random().toString(36).slice(2, 10);
+  delete cloud.dirty;
+  let cloudT = 0, cloudBusy = false, cloudAsking = false, cloudOff = false;
+  const cloudSheet = $('cloudSheet'), cloudBody = $('cloudBody');
+  function saveCloudMeta() { try { localStorage.setItem(CLOUD_KEY, JSON.stringify(cloud)); } catch (e) { /* stockage plein */ } }
+  function cloudDirty() { /* la comparaison se fait sur le contenu, voir isDirty() */ }
+  // Empreinte de la partie, sans les réglages propres à l'appareil
+  function hashOf(save) {
+    if (!save) return '';
+    const str = JSON.stringify({ ...save, settings: undefined, view: undefined });
+    let h1 = 0x811c9dc5, h2 = 0;
+    for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 16777619); h2 = (h2 * 31 + c) | 0; }
+    return (h1 >>> 0).toString(36) + (h2 >>> 0).toString(36) + str.length.toString(36);
+  }
+  const isDirty = () => hashOf(localSave()) !== cloud.hash;
+  function scheduleCloud(ms = 15000) { if (cloud.uid !== myId() || cloudAsking) return; clearTimeout(cloudT); cloudT = setTimeout(() => pushCloud(), ms); }
+  function cloudLabel() {
+    if (cloud.uid !== myId() || !cloud.base) return '☁️ Sauvegarde en ligne…';
+    return `☁️ Partie sauvegardée ${ago(cloud.base)}`;
+  }
+  function paintCloud() { const el = document.getElementById('cloudState'); if (el) el.textContent = cloudLabel(); }
+  function summarize(save) {
+    let kinds = 0, total = 0;
+    for (const g of Object.values((save && save.games) || {})) for (const c of (g && Array.isArray(g.cards) ? g.cards : [])) { kinds++; total += Math.max(1, (Array.isArray(c) ? c[1] : c.count) | 0); }
+    return { kinds, total, coins: Math.floor((save && save.eco && save.eco.coins) || 0) };
+  }
+  const localSave = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; } };
+  async function pushCloud(force) {
+    if (!ON.profile || cloudBusy || cloudAsking || cloud.uid !== myId()) return;
+    const save = localSave(); if (!save) return;
+    const hash = hashOf(save);
+    if (!force && hash === cloud.hash) return; // rien de nouveau
+    cloudBusy = true;
+    try {
+      const d = await api('PUT', 'save', { save, base: cloud.base || null, device: cloud.device, force: !!force });
+      cloud.base = d.updatedAt; cloud.hash = hash;
+      saveCloudMeta(); paintCloud();
+    } catch (e) {
+      if (e.status === 409) { cloudBusy = false; return reconcileCloud(); }
+      scheduleCloud(30000); // réseau : on réessaie plus tard
+    } finally { cloudBusy = false; }
+  }
+  // Compare la partie du compte et celle de l'appareil, puis synchronise ou demande laquelle garder
+  async function reconcileCloud(quiet) {
+    if (!ON.profile || cloudBusy || cloudAsking) return;
+    const me = myId();
+    cloudBusy = true;
+    let srv;
+    try {
+      if (quiet && cloud.uid === me && cloud.base) {
+        const meta = await api('GET', 'save?meta=1');
+        if (meta.updatedAt === cloud.base) { cloudBusy = false; pushCloud(); return; }
+      }
+      srv = await api('GET', 'save');
+    } catch (e) { cloudBusy = false; return; }
+    cloudBusy = false;
+    if (!srv.save) { cloud.uid = me; cloud.base = null; saveCloudMeta(); return pushCloud(true); }
+    if (cloud.uid === me && cloud.base === srv.updatedAt) { pushCloud(); paintCloud(); return; }
+    const local = summarize(localSave());
+    if ((cloud.uid === me && !isDirty()) || local.kinds === 0 || hashOf(localSave()) === hashOf(srv.save)) return adoptCloud(srv);
+    askCloud(srv, local);
+  }
+  function adoptCloud(srv) {
+    const save = srv.save;
+    save.settings = store.settings; // réglages propres à l'appareil (son, plein écran…)
+    cloudOff = true; storageOK = false; // plus aucune écriture de l'ancienne partie
+    clearTimeout(cloudT);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(save)); } catch (e) { /* plein */ }
+    cloud.uid = myId(); cloud.base = srv.updatedAt; cloud.hash = hashOf(save); saveCloudMeta();
+    try { sessionStorage.setItem('boosterclub-cloud-loaded', '1'); } catch (e) { /* ignoré */ }
+    location.reload();
+  }
+  function askCloud(srv, local) {
+    cloudAsking = true;
+    const remote = summarize(srv.save);
+    const opt = (title, sum, when, onPick) => h('button', { type: 'button', class: 'cloud-opt', onclick: onPick },
+      h('b', null, title), h('span', null, `${plural(sum.kinds, 'carte')} différente${sum.kinds > 1 ? 's' : ''} · ${fmtCoins(sum.coins)}`), when ? h('span', null, when) : null);
+    cloudBody.textContent = '';
+    cloudBody.append(
+      opt('☁️ La partie de mon compte', remote, `Sauvegardée ${ago(srv.updatedAt)}`, () => { cloudSheet.classList.remove('show'); cloudAsking = false; adoptCloud(srv); }),
+      opt('📱 La partie de cet appareil', local, 'Elle remplacera celle du compte', () => {
+        cloudSheet.classList.remove('show'); cloudAsking = false;
+        cloud.uid = myId(); cloud.base = srv.updatedAt; saveCloudMeta(); pushCloud(true).then(() => showToast('☁️ Partie de cet appareil enregistrée sur ton compte', 3000));
+      }));
+    cloudSheet.classList.add('show');
+  }
+  try { if (sessionStorage.getItem('boosterclub-cloud-loaded')) { sessionStorage.removeItem('boosterclub-cloud-loaded'); setTimeout(() => showToast('☁️ Partie de ton compte récupérée !', 3500), 1500); } } catch (e) { /* ignoré */ }
   tabOnline.addEventListener('click', () => { sfx.tap(); showOnline(); });
   for (const [sheet, close] of [[tradeSheet, closeComposer], [pickSheet, closePicker], [bidSheet, closeBid]]) {
     sheet.addEventListener('click', e => { if (e.target === sheet) close(); });
   }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && ON.profile) { syncMail(); if (onlineActive()) refreshLists(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && ON.profile) { syncMail(); reconcileCloud(true); if (onlineActive()) refreshLists(); } else if (document.hidden && ON.profile) pushCloud(); });
 
 
   // =====================================================================
