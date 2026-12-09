@@ -747,6 +747,8 @@
     return out;
   }
   // Extensions sans aucune image chez TCGdex, ni en français ni en anglais (vérifié le 9 décembre 2026)
+  // Cartes annoncées par TCGdex mais dont l'image n'existe pas (vérification complète des 17 442 cartes)
+  const PKM_MISSING = new Set(['30th-B', '30th-G', '30th-R']);
   const PKM_NO_IMAGES = new Set(['30th-c', 'swsh12.5gg', 'swsh12tg', 'swsh11tg', 'swsh10tg', 'swsh9tg', 'swsh4.5sv', 'sm7.5', 'sm3.5', 'jumbo']);
   async function pokemonSets() {
     try {
@@ -792,6 +794,7 @@
       if (secret) r = 'ar';
       else if (known) r = common.has(c.id) ? 'common' : rare.has(c.id) ? 'rare' : 'ultra';
       else r = (!isNaN(num) && official && num > official * 0.85) ? 'rare' : 'common'; // repli si les filtres échouent
+      if (PKM_MISSING.has(c.id)) return null;
       const frBase = isHttps(c.image) ? c.image : null;
       const enBase = frBase ? frBase.replace('/fr/', '/en/') : (enImg && enImg.get(c.localId)) || null;
       if (!frBase && !enBase) return null;
@@ -1013,7 +1016,7 @@
     if (poolMem.has(key)) return poolMem.get(key);
     let pool = null;
     const c = lsGet(`pokebooster-pool4:${key}`);
-    if (c && Date.now() - c.t < CONFIG.poolTTL && Array.isArray(c.cards) && c.cards.length) pool = c.cards;
+    if (c && Date.now() - c.t < CONFIG.poolTTL && Array.isArray(c.cards) && c.cards.length) pool = gid === 'pokemon' ? c.cards.filter(x => !PKM_MISSING.has(x.uid.slice(8))) : c.cards;
     if (!pool) {
       pool = await GAMES[gid].pool(set);
       if (!pool.length) throw new Error('empty');
@@ -1466,6 +1469,22 @@
     const loads = state.cards.map(c => fetchCardImage(c).then(res => { if (res) c.img = res.img; }));
     await Promise.race([Promise.all(loads), sleep(CONFIG.openWaitMax)]);
     if (token !== packToken) return;
+    // Une carte dont l'image n'existe pas (et pas seulement lente) est remplacée par une autre de même rareté
+    const everyCard = pools.flat();
+    for (let i = 0; i < state.cards.length; i++) {
+      const c = state.cards[i];
+      const ce = imageCache.get(c.uid);
+      if (c.img || !ce || ce.img || ce.retryMs === 3000) continue;
+      for (let k = 0; k < 4; k++) {
+        const cands = everyCard.filter(x => x.t === c.t && !state.cards.some(y => y.uid === x.uid));
+        if (!cands.length) break;
+        const meta = cands[Math.floor(Math.random() * cands.length)];
+        const res = await fetchCardImage(meta);
+        if (token !== packToken) return;
+        if (res) { const nc = makeCard(meta, c.x, c.y); nc.img = res.img; state.cards[i] = nc; break; }
+      }
+    }
+    layoutCards();
     state.loading = false;
     if (state.cards.every(c => !c.img) && state.cards.every(c => imageCache.has(c.uid))) {
       hintEl.textContent = FRAMED ? BLOCKED_MSG : '⚠️ Les images ne chargent pas. Vérifie ta connexion.';
@@ -4476,6 +4495,11 @@
   try { firstRun = !localStorage.getItem(STORAGE_KEY); } catch (e) { /* stockage indisponible */ }
   load();
   for (const gid of GAME_IDS) if (!store.sets[gid]) store.sets[gid] = MIX;
+  {
+    let gone = 0;
+    for (const id of PKM_MISSING) { const k = ownedCount(`pokemon:${id}`); for (let i = 0; i < k; i++) { removeCardCopy(`pokemon:${id}`); gone++; } }
+    if (gone) { addCoins(gone * 150, 'refund-missing'); setTimeout(() => showToast(`🔧 ${plural(gone, 'carte')} sans image retirée${gone > 1 ? 's' : ''} : +${fmtCoins(gone * 150)}`, 4000), 2500); }
+  }
   rollDay();
   updateEcoUI();
   colGame = store.game;
