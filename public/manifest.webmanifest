@@ -1,6 +1,6 @@
 {
-  "name": "TCG Booster",
-  "short_name": "TCG Booster",
+  "name": "Booster Club",
+  "short_name": "Booster Club",
   "description": "Ouvre des boosters Pokémon, Magic et Lorcana, complète tes classeurs et échange avec tes amis.",
   "lang": "fr",
   "start_url": "/",

@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>TCG Booster - Collection Pro</title>
+<title>Booster Club</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0e17">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="TCG Booster">
+<meta name="apple-mobile-web-app-title" content="Booster Club">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="/icon-192.png">
 <style>
@@ -201,8 +201,8 @@
   .recycle-btn{flex:0 0 auto}
 
   /* --- PARAMÈTRES --- */
-  .sheet-backdrop{position:fixed;inset:0;background:rgba(5,8,15,.8);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;z-index:1100;opacity:0;pointer-events:none;transition:opacity .2s}
-  .sheet-backdrop.show{opacity:1;pointer-events:auto}
+  .sheet-backdrop{position:fixed;inset:0;background:rgba(5,8,15,.8);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;z-index:1100;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+  .sheet-backdrop.show{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .2s}
   .sheet{width:100%;max-width:460px;background:#141928;border:1px solid rgba(255,255,255,.12);border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px;transform:translateY(30px);transition:transform .25s}
   .sheet-backdrop.show .sheet{transform:none}
   .sheet h2{color:#fff;font-size:1.1rem;margin-bottom:6px}
@@ -230,6 +230,36 @@
   .ghost-btn.confirm{background:#ff6b6b;color:#fff;border-color:#ff6b6b}
   .ghost-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
   [hidden]{display:none!important}
+  /* --- BOOSTER CLUB : lancement, aide, installation --- */
+  #splash{position:fixed;inset:0;z-index:3000;background:radial-gradient(circle at 50% 42%,#2a1758 0%,#0a0e17 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s,visibility .5s}
+  #splash.out{opacity:0;visibility:hidden}
+  #splash img{width:112px;height:112px;border-radius:26px;box-shadow:0 18px 50px rgba(124,58,237,.45);animation:splashPop 1.2s ease-in-out infinite alternate}
+  @keyframes splashPop{to{transform:translateY(-6px) rotate(-2deg)}}
+  .brand{font-weight:900;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(90deg,#ffcb05,#ff8a3d 55%,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #splash .brand{font-size:2.3rem;line-height:1}
+  #splash .tag{color:rgba(255,255,255,.6);font-size:.82rem;font-weight:700;letter-spacing:1px}
+  #splash .dots{display:flex;gap:6px;margin-top:10px}
+  #splash .dots i{width:8px;height:8px;border-radius:50%;background:#ffcb05;animation:dot 1s infinite ease-in-out}
+  #splash .dots i:nth-child(2){animation-delay:.15s}#splash .dots i:nth-child(3){animation-delay:.3s}
+  @keyframes dot{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+  .on-brand{display:block;font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:900}
+  .help-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .help-head img{width:52px;height:52px;border-radius:13px}
+  .help-head .brand{font-size:1.35rem;display:block}
+  .help-head p{color:rgba(255,255,255,.6);font-size:.78rem;font-weight:600}
+  .help details{border-bottom:1px solid rgba(255,255,255,.07)}
+  .help summary{cursor:pointer;list-style:none;padding:12px 4px;color:#fff;font-weight:800;font-size:.92rem;display:flex;justify-content:space-between;gap:8px}
+  .help summary::-webkit-details-marker{display:none}
+  .help summary::after{content:'▾';color:#ffcb05;transition:transform .2s}
+  .help details[open] summary::after{transform:rotate(180deg)}
+  .help ul{margin:0 0 12px;padding-left:20px;color:rgba(255,255,255,.75);font-size:.82rem;line-height:1.5;display:flex;flex-direction:column;gap:4px}
+  .help b{color:#ffcb05}
+  .inst-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+  .inst-card img{width:84px;height:84px;border-radius:20px;box-shadow:0 12px 32px rgba(124,58,237,.4)}
+  .inst-card .brand{font-size:1.5rem}
+  .inst-card p{color:rgba(255,255,255,.75);font-size:.86rem;line-height:1.45}
+  .inst-steps{background:rgba(255,255,255,.06);border-radius:14px;padding:10px 14px;color:#fff;font-size:.84rem;font-weight:700;line-height:1.6;text-align:left;align-self:stretch}
+  .inst-actions{display:flex;flex-direction:column;gap:6px;align-self:stretch;margin-top:4px}
   .install-tip{color:rgba(255,255,255,.7);font-size:.78rem;line-height:1.45;padding:2px 4px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
   .sheet-note{color:rgba(255,255,255,.45);font-size:.72rem;margin-top:8px;line-height:1.4}
 
@@ -322,6 +352,12 @@
 </style>
 </head>
 <body>
+<div id="splash" role="status" aria-label="Chargement de Booster Club">
+  <img src="icon-192.png" alt="">
+  <div class="brand">Booster Club</div>
+  <div class="tag">Pokémon · Magic · Lorcana</div>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+</div>
 <div id="app">
 
   <!-- Vue Booster -->
@@ -344,7 +380,7 @@
       </div>
     </div>
     <div class="bottom">
-      <div class="hint" id="hint">Chargement...</div>
+      <div class="hint" id="hint">Booster Club · chargement…</div>
       <button type="button" class="btn hide" id="resetBtn">Nouveau booster</button>
     </div>
   </div>
@@ -443,7 +479,75 @@
           <button type="button" data-v="tap" role="radio">D'un toucher</button>
         </div>
       </div>
+      <button type="button" class="ghost-btn" id="helpBtn" style="margin-top:12px">❓ Aide et règles du jeu</button>
       <button type="button" class="btn" id="settingsClose">OK</button>
+    </div>
+  </div>
+
+  <!-- Aide -->
+  <div class="sheet-backdrop" id="helpSheet">
+    <div class="sheet help" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="help-head"><img src="icon-192.png" alt=""><div><span class="brand" id="helpTitle">Booster Club</span><p>Ouvre, collectionne, échange.</p></div></div>
+      <details open><summary>📦 Ouvrir des boosters</summary><ul>
+        <li>Fais glisser les boosters en haut pour choisir ton jeu : <b>Pokémon</b>, <b>Magic</b> ou <b>Lorcana</b>, puis touche le nom de l'extension pour en changer (ou prends le <b>Mix aléatoire</b>).</li>
+        <li>Touche (ou secoue, selon tes paramètres) le booster pour l'ouvrir, puis retourne les cartes une à une. Touche une carte pour la voir en grand et la faire pivoter.</li>
+        <li>Chaque booster coûte <b>100 ✦</b>. Tu en reçois <b>un gratuit toutes les 6 h</b> (2 en réserve au maximum).</li>
+        <li>Le <b>premier booster du jour</b> contient une 7ᵉ carte bonus.</li>
+        <li><b>Garantie</b> : après 15 boosters sans carte ultra rare, le suivant en contient une.</li>
+      </ul></details>
+      <details><summary>✦ Éclats, boutique et bonus</summary><ul>
+        <li>Les <b>Éclats ✦</b> sont la monnaie du jeu. Ils se gagnent en jouant, jamais avec de l'argent réel.</li>
+        <li>Touche ton solde en haut pour ouvrir la <b>boutique du jour</b>, renouvelée chaque nuit à minuit : booster en promo, lot de 3 boosters, carte vedette, boîte mystère.</li>
+        <li><b>Série de connexion</b> : reviens chaque jour pour gagner de plus en plus d'Éclats ; au 7ᵉ jour, un booster est offert.</li>
+        <li><b>Page parfaite</b> : remplis une page de classeur avec 16 cartes d'une même extension pour gagner 50 ✦.</li>
+      </ul></details>
+      <details><summary>🎯 Objectifs et succès</summary><ul>
+        <li>Touche 🎯 pour voir tes <b>3 objectifs du jour</b> (récompenses doublées le week-end). Réussis les trois pour un booster bonus.</li>
+        <li>Les <b>succès</b> récompensent tes grandes étapes : nombre de boosters, cartes rares, collection…</li>
+        <li>Une pastille rouge signale une récompense à récupérer.</li>
+      </ul></details>
+      <details><summary>🗂️ Classeur et collection</summary><ul>
+        <li>Les cartes obtenues arrivent dans le tiroir <b>Non classées</b>, en bas de l'onglet Classeur.</li>
+        <li>Appuie longuement sur une carte puis fais-la glisser pour la ranger ; glisse le classeur vers la gauche ou la droite pour tourner les pages.</li>
+        <li><b>⇅ Trier</b> : tri par extension, valeur, rareté, quantité… et rangement automatique du classeur.</li>
+        <li>Le zoom d'une carte affiche son <b>prix Cardmarket</b> et un lien vers les offres en français.</li>
+        <li><b>Recycler</b> un doublon le transforme en Éclats (2 à 150 ✦ selon la rareté).</li>
+      </ul></details>
+      <details><summary>🤝 Échanges entre joueurs</summary><ul>
+        <li>Onglet <b>Échanges</b> : crée ton compte (e-mail + mot de passe) et choisis un pseudo.</li>
+        <li>Propose un échange : choisis un joueur, ce que tu donnes (cartes et Éclats) et ce que tu veux dans sa collection. 12 cartes maximum de chaque côté.</li>
+        <li>Ce que tu proposes est <b>mis de côté</b> ; si l'autre refuse ou si tu annules, tout te revient.</li>
+        <li>Pour qu'on puisse te demander des cartes, connecte-toi au moins une fois : ta collection est alors visible des autres joueurs.</li>
+      </ul></details>
+      <details><summary>🔨 Enchères</summary><ul>
+        <li>Mets une carte en vente avec un prix de départ et une durée (1 h, 6 h, 24 h ou 48 h).</li>
+        <li>Chaque mise doit dépasser la précédente d'au moins <b>5 %</b>. Ta mise est réservée ; si quelqu'un fait mieux, elle te revient.</li>
+        <li>Une mise dans les <b>2 dernières minutes</b> prolonge l'enchère de 2 minutes.</li>
+        <li>Le vendeur paie une taxe de <b>5 %</b>. Sans offre, la carte revient au vendeur.</li>
+        <li>Les cartes et Éclats gagnés arrivent par <b>courrier</b>, automatiquement.</li>
+      </ul></details>
+      <details><summary>📲 Installer et sauvegarde</summary><ul>
+        <li>Installe Booster Club sur ton écran d'accueil pour jouer en plein écran, comme une appli (Paramètres → Installer).</li>
+        <li>Ta progression est enregistrée <b>sur cet appareil, dans ce navigateur</b>. Le jeu installé sur iPhone a sa propre sauvegarde, séparée de Safari.</li>
+      </ul></details>
+      <button type="button" class="btn" id="helpClose">C'est parti !</button>
+    </div>
+  </div>
+
+  <!-- Proposition d'installation -->
+  <div class="sheet-backdrop" id="installSheet">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+      <div class="inst-card">
+        <img src="icon-192.png" alt="">
+        <div class="brand" id="installTitle">Booster Club</div>
+        <p>Installe le jeu sur ton écran d'accueil : il s'ouvrira en plein écran, sans les barres du navigateur, comme une vraie appli.</p>
+        <div class="inst-steps" id="installSteps"></div>
+        <div class="inst-actions">
+          <button type="button" class="on-primary wide" id="installGo">Installer</button>
+          <button type="button" class="ghost-btn" id="installLater">Plus tard</button>
+          <button type="button" class="on-link" id="installNever">Ne plus me le proposer</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1221,7 +1325,7 @@
     closeModal();
     state.loading = true;
     hintEl.classList.remove('hide');
-    hintEl.textContent = '⏳ Chargement de l\'extension…';
+    hintEl.textContent = '⏳ Booster Club · chargement de l\'extension…';
 
     let pools;
     try {
@@ -2618,7 +2722,7 @@
   //  journalisées (eco.log) : c'est ce qu'un serveur reprendra plus tard.
   // =====================================================================
   const ECO = {
-    start: 300, boosterCost: 100, mixCost: 100,
+    start: 3000, boosterCost: 100, mixCost: 100, clubGift: 3000,
     freeEvery: 6 * 3600e3, freeMax: 2,
     pityAfter: 15, pageBonus: 50,
     recycle: [2, 10, 40, 150],               // gain par doublon recyclé, selon le palier de rareté
@@ -2665,7 +2769,7 @@
     coins: ECO.start, free: { stock: ECO.freeMax, since: Date.now() }, tickets: [],
     streak: { day: 0, last: '', best: 0 }, daily: null, shop: null,
     stats: { packs: 0, perGame: {}, t1: 0, t2: 0, t3: 0, recycled: 0, quests: 0, pages: 0, bestPct: 0 },
-    ach: {}, pity: {}, pageAwards: {}, log: [], mailSeen: [],
+    ach: {}, pity: {}, pageAwards: {}, log: [], mailSeen: [], club: true,
   });
   store.eco = ecoDefault();
 
@@ -2693,6 +2797,7 @@
     if (x.pity && typeof x.pity === 'object') for (const g of GAME_IDS) e.pity[g] = Math.max(0, Math.floor(n(x.pity[g])));
     if (x.pageAwards && typeof x.pageAwards === 'object') for (const [k, v] of Object.entries(x.pageAwards).slice(0, 500)) e.pageAwards[k] = Math.max(0, Math.floor(n(v)));
     if (Array.isArray(x.log)) e.log = x.log.slice(-100);
+    e.club = x.club === true; // les anciennes sauvegardes n'ont pas encore reçu le cadeau Booster Club
     if (Array.isArray(x.mailSeen)) e.mailSeen = x.mailSeen.filter(s => typeof s === 'string').slice(-500);
     return e;
   }
@@ -3175,7 +3280,7 @@
   // Le navigateur n'autorise le plein écran qu'après un toucher : on le relance au premier toucher de chaque visite
   document.addEventListener('pointerup', () => { if (store.settings.fullscreen && !isAppMode()) enterFullscreen(); }, { capture: true });
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; syncScreenUI(); });
-  window.addEventListener('appinstalled', () => { installPrompt = null; syncScreenUI(); showToast('📲 Jeu installé : lance-le depuis ton écran d\'accueil !', 3500); });
+  window.addEventListener('appinstalled', () => { installPrompt = null; syncScreenUI(); showToast('📲 Booster Club est installé : lance-le depuis ton écran d\'accueil !', 3500); });
   installBtn.addEventListener('click', async () => {
     if (!installPrompt) return;
     const p = installPrompt; installPrompt = null;
@@ -3256,6 +3361,8 @@
   window.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (modal.classList.contains('show')) closeModal();
+    else if (helpSheet.classList.contains('show')) closeHelp();
+    else if (installSheet.classList.contains('show')) closeInstallSheet();
     else if (pickSheet.classList.contains('show')) closePicker();
     else if (bidSheet.classList.contains('show')) closeBid();
     else if (tradeSheet.classList.contains('show')) closeComposer();
@@ -3528,7 +3635,7 @@
   function renderOnline() {
     onBody.textContent = '';
     const add = (...els) => onBody.append(...els.filter(Boolean));
-    add(h('div', { class: 'on-head' }, h('h1', null, '🤝 Échanges'), h('span', { class: 'on-coins' }, fmtCoins(store.eco.coins))));
+    add(h('div', { class: 'on-head' }, h('h1', null, '🤝 Échanges', h('small', { class: 'on-brand' }, 'Booster Club')), h('span', { class: 'on-coins' }, fmtCoins(store.eco.coins))));
     if (ON.notice) add(h('div', { class: 'on-notice' + (ON.noticeErr ? ' err' : '') }, ON.notice));
     if (!ONLINE_OK) {
       add(infoCard('Mode en ligne indisponible ici', FRAMED
@@ -3590,7 +3697,7 @@
       finally { submit.disabled = false; }
     } },
       h('h2', null, { login: 'Connexion', signup: 'Créer un compte', forgot: 'Mot de passe oublié' }[mode]),
-      h('p', null, mode === 'forgot' ? 'Indique ton adresse : tu recevras un lien pour choisir un nouveau mot de passe.' : 'Connecte-toi pour échanger des cartes et participer aux enchères avec tes amis. Ta collection reste sur cet appareil.'),
+      h('p', null, mode === 'forgot' ? 'Indique ton adresse : tu recevras un lien pour choisir un nouveau mot de passe.' : 'Connecte-toi au Booster Club pour échanger des cartes et participer aux enchères avec tes amis. Ta collection reste sur cet appareil.'),
       email, pw, submit, msg,
       h('div', { class: 'on-row center' }, mode === 'login' ? [go('signup'), go('forgot')] : go('login')));
     return form;
@@ -3940,6 +4047,77 @@
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && ON.profile) { syncMail(); if (onlineActive()) refreshLists(); } });
 
+
+  // =====================================================================
+  //  BOOSTER CLUB : écran de lancement, cadeau de bienvenue, aide, installation
+  // =====================================================================
+  const splashEl = $('splash'), helpSheet = $('helpSheet'), installSheet = $('installSheet');
+  const INSTALL_KEY = 'boosterclub-install';
+  let afterHelp = null;
+  function openHelp(then) { afterHelp = then || null; helpSheet.classList.add('show'); sfx.tap(); }
+  function closeHelp() { helpSheet.classList.remove('show'); const f = afterHelp; afterHelp = null; if (f) setTimeout(f, 350); }
+  $('helpBtn').addEventListener('click', () => { closeSettings(); openHelp(); });
+  $('helpClose').addEventListener('click', closeHelp);
+  helpSheet.addEventListener('click', e => { if (e.target === helpSheet) closeHelp(); });
+
+  function giveClubGift() {
+    const e = store.eco;
+    if (e.club) return false;
+    e.club = true;
+    addCoins(ECO.clubGift, 'gift-club');
+    return true;
+  }
+
+  function installState() { try { return localStorage.getItem(INSTALL_KEY) || ''; } catch (e) { return 'never'; } }
+  function shouldOfferInstall() {
+    if (isAppMode() || FRAMED || !/^https?:$/.test(location.protocol)) return false;
+    if (!matchMedia('(pointer: coarse)').matches) return false; // téléphones et tablettes seulement
+    if (installState() === 'never') return false;
+    try { if (sessionStorage.getItem(INSTALL_KEY)) return false; } catch (e) { /* ignoré */ }
+    return true;
+  }
+  function renderInstallSheet() {
+    const steps = $('installSteps'), go = $('installGo');
+    go.hidden = !installPrompt;
+    steps.hidden = !!installPrompt;
+    steps.innerHTML = IS_IOS
+      ? '1. Touche le bouton <b>Partager</b> de Safari (le carré avec une flèche ⬆️)<br>2. Choisis <b>« Sur l\'écran d\'accueil »</b><br>3. Lance Booster Club depuis sa nouvelle icône'
+      : '1. Ouvre le menu du navigateur <b>⋮</b><br>2. Choisis <b>« Installer l\'application »</b> ou <b>« Ajouter à l\'écran d\'accueil »</b><br>3. Lance Booster Club depuis sa nouvelle icône';
+  }
+  function openInstallSheet() {
+    try { sessionStorage.setItem(INSTALL_KEY, '1'); } catch (e) { /* ignoré */ }
+    renderInstallSheet();
+    installSheet.classList.add('show');
+  }
+  function closeInstallSheet() { installSheet.classList.remove('show'); }
+  $('installGo').addEventListener('click', async () => {
+    const p = installPrompt; if (!p) return;
+    installPrompt = null; closeInstallSheet();
+    try { await p.prompt(); await p.userChoice; } catch (e) { /* annulé */ }
+    syncScreenUI();
+  });
+  $('installLater').addEventListener('click', closeInstallSheet);
+  $('installNever').addEventListener('click', () => { try { localStorage.setItem(INSTALL_KEY, 'never'); } catch (e) { /* ignoré */ } closeInstallSheet(); });
+  installSheet.addEventListener('click', e => { if (e.target === installSheet) closeInstallSheet(); });
+  window.addEventListener('beforeinstallprompt', () => { if (installSheet.classList.contains('show')) renderInstallSheet(); });
+
+  // Au lancement : écran Booster Club le temps que la première extension charge
+  function startupFlow(firstRun) {
+    const t0 = Date.now();
+    const done = () => {
+      splashEl.classList.add('out');
+      setTimeout(() => splashEl.remove(), 600);
+      const gift = giveClubGift();
+      const offer = () => { if (shouldOfferInstall()) setTimeout(openInstallSheet, 600); };
+      if (firstRun) setTimeout(() => { showToast(`🎁 Bienvenue ! ${fmtCoins(ECO.clubGift)} offerts`, 4000); openHelp(offer); }, 450);
+      else { if (gift) setTimeout(() => showToast(`🎁 Cadeau Booster Club : +${fmtCoins(ECO.clubGift)} !`, 4000), 450); offer(); }
+    };
+    const check = setInterval(() => {
+      const ready = !state.loading || Date.now() - t0 > 6000;
+      if (ready && Date.now() - t0 > 900) { clearInterval(check); done(); }
+    }, 100);
+  }
+
   // =====================================================================
   //  INIT
   // =====================================================================
@@ -3949,6 +4127,8 @@
   document.addEventListener('pointerdown', () => sfx.unlock(), { capture: true });
 
   try { for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && /^pokebooster-pool2?:/.test(k)) localStorage.removeItem(k); } } catch (e) {}
+  let firstRun = false;
+  try { firstRun = !localStorage.getItem(STORAGE_KEY); } catch (e) { /* stockage indisponible */ }
   load();
   rollDay();
   updateEcoUI();
@@ -3961,6 +4141,7 @@
   resetGame();
   startLoop();
   initOnline();
+  startupFlow(firstRun);
   // charge en arrière-plan la liste d'extensions des autres jeux (pour les étiquettes du carrousel)
   (async () => { for (const gid of GAME_IDS) { if (gid !== store.game) { try { await getSets(gid); } catch (e) {} } } })();
 })();

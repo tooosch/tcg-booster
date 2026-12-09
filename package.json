@@ -1,5 +1,5 @@
 {
-  "name": "tcg-booster",
+  "name": "booster-club",
   "private": true,
   "type": "module",
   "description": "Jeu d'ouverture de boosters (Pokémon, Magic, Lorcana) avec échanges et enchères entre joueurs",

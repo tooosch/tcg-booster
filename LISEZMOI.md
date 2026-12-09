@@ -1,4 +1,4 @@
-# TCG Booster : mise en ligne sur Netlify
+# Booster Club : mise en ligne sur Netlify
 
 Ce dossier contient le jeu et un petit serveur pour jouer entre amis : **échanges de cartes** et **enchères**.
 Tout est hébergé chez Netlify : le site, les fonctions serveur, le stockage (Netlify Blobs) et les comptes (Netlify Identity).
