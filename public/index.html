@@ -229,6 +229,24 @@
   .ghost-btn.danger{color:#ff9b9b;border-color:rgba(255,107,107,.4)}
   .ghost-btn.confirm{background:#ff6b6b;color:#fff;border-color:#ff6b6b}
   .ghost-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  /* --- Sélecteur de jeu sous les boosters --- */
+  .gswitch{position:absolute;left:50%;transform:translateX(-50%);z-index:12;display:flex;align-items:center;gap:4px;padding:5px;border-radius:40px;background:rgba(10,14,23,.82);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.45);backdrop-filter:blur(10px);transition:opacity .25s;touch-action:pan-y}
+  .gswitch.off{opacity:0;pointer-events:none}
+  .gs-arrow{width:30px;height:34px;border:none;background:transparent;color:rgba(255,255,255,.6);font:inherit;font-size:1.5rem;line-height:1;cursor:pointer;border-radius:20px;flex-shrink:0}
+  .gs-arrow:disabled{opacity:.2;cursor:default}
+  .gs-track{display:flex;gap:4px}
+  .gs-item{display:flex;align-items:center;gap:6px;height:34px;padding:0 9px;border:none;border-radius:20px;background:transparent;color:rgba(255,255,255,.55);font:inherit;font-weight:900;font-size:.78rem;cursor:pointer;transition:background .25s,color .25s,padding .25s;white-space:nowrap}
+  .gs-item .gs-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+  .gs-item .gs-name{max-width:0;overflow:hidden;transition:max-width .3s}
+  .gs-item.on{background:var(--gs);color:#0a0e17;padding:0 12px}
+  .gs-item.on .gs-dot{box-shadow:inset 0 0 0 2px rgba(10,14,23,.5)}
+  .gs-item.on .gs-name{max-width:110px}
+  .gs-item:focus-visible,.gs-arrow:focus-visible{outline:2px solid #fff;outline-offset:1px}
+  .swipe-hint{position:absolute;left:50%;transform:translateX(-50%);z-index:12;display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.75);font-size:.74rem;font-weight:800;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+  .swipe-hint.off{opacity:0}
+  .sh-hand{display:inline-block;font-size:1.1rem;animation:shSwipe 1.8s ease-in-out infinite}
+  @keyframes shSwipe{0%,100%{transform:translateX(-14px) rotate(-8deg)}50%{transform:translateX(14px) rotate(8deg)}}
+  @media (prefers-reduced-motion:reduce){.sh-hand{animation:none}}
   [hidden]{display:none!important}
   /* --- BOOSTER CLUB : lancement, aide, installation --- */
   #splash{position:fixed;inset:0;z-index:3000;background:radial-gradient(circle at 50% 42%,#2a1758 0%,#0a0e17 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s,visibility .5s}
@@ -383,6 +401,12 @@
         <button type="button" class="icon-btn" id="settingsBtn" aria-label="Paramètres">⚙️</button>
       </div>
     </div>
+    <div class="gswitch" id="gameSwitch" role="tablist" aria-label="Choisir le jeu">
+      <button type="button" class="gs-arrow" data-d="-1" aria-label="Jeu précédent">‹</button>
+      <div class="gs-track" id="gsTrack"></div>
+      <button type="button" class="gs-arrow" data-d="1" aria-label="Jeu suivant">›</button>
+    </div>
+    <div class="swipe-hint" id="swipeHint" aria-hidden="true"><span class="sh-hand">👆</span><span class="sh-txt">Glisse pour changer de jeu</span></div>
     <div class="bottom">
       <div class="hint" id="hint">Booster Club · chargement…</div>
       <button type="button" class="btn hide" id="resetBtn">Nouveau booster</button>
@@ -1381,8 +1405,8 @@
   }
 
   const idleHint = () => store.settings.openMode === 'tap'
-    ? '👆 Touche le booster · ◀ ▶ change de jeu'
-    : '👆 Secoue le booster · ◀ ▶ change de jeu';
+    ? '👆 Touche le booster pour l\'ouvrir'
+    : '👆 Secoue le booster pour l\'ouvrir';
 
   async function resetGame() {
     const token = ++packToken;
@@ -1526,6 +1550,7 @@
     if (gid === store.game) return;
     store.game = gid;
     save();
+    paintSwitch();
     setSelect.textContent = '';
     const o = document.createElement('option'); o.textContent = 'Chargement…'; setSelect.appendChild(o);
     updateSetBtn();
@@ -1563,6 +1588,12 @@
       if (!c.out) continue;
       const hw = c.w * c.scale * 0.5, hh = c.h * c.scale * 0.5;
       if (Math.abs(p.x - c.x) < hw && Math.abs(p.y - c.y) < hh) return c;
+    }
+    // sinon : la case de la grille autour de la carte (bords de l'écran compris)
+    const d = computeGridDims();
+    for (const c of state.cards) {
+      if (!c.out || c.idleX === undefined) continue;
+      if (Math.abs(p.x - c.idleX) <= d.cellW / 2 && Math.abs(p.y - c.idleY) <= d.cellH / 2) return c;
     }
     return null;
   }
@@ -1629,7 +1660,7 @@
       target = p.x < state.W / 2 - half ? sel - 1 : p.x > state.W / 2 + half ? sel + 1 : sel;
     }
     target = clamp(target, 0, GAME_IDS.length - 1);
-    if (target !== sel) { sfx.swipe(); vibrate(8); selectGame(GAME_IDS[target]); }
+    if (target !== sel) { sfx.swipe(); vibrate(8); selectGame(GAME_IDS[target]); noteSwiped(); }
   }
   const endBoosterDrag = e => {
     if (car.drag && e.pointerId === car.drag.id) { endCarouselDrag(e, e.type === 'pointercancel'); return; }
@@ -1990,12 +2021,8 @@
       const off = sel - car.x, k = Math.min(1, Math.abs(off));
       drawBooster(store.game, b.x + b.shakeX + off * sp, b.y + b.shakeY, b.rotation, b.scale * (1 - 0.4 * k), b.open, state.setName);
     }
-    // points indicateurs
-    const dy = home.y + CONFIG.boosterH / 2 + 22;
-    GAME_IDS.forEach((gid, i) => {
-      ctx.fillStyle = i === sel ? '#ffcb05' : 'rgba(255,255,255,0.3)';
-      ctx.beginPath(); ctx.arc(state.W / 2 + (i - (GAME_IDS.length - 1) / 2) * 16, dy, i === sel ? 4.5 : 3.5, 0, Math.PI * 2); ctx.fill();
-    });
+    const dy = home.y + CONFIG.boosterH / 2 + 10;
+    placeSwitch(dy + 46);
     // prix du booster (ou « gratuit »)
     const cl = costLabel();
     ctx.font = `800 13px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -2011,6 +2038,7 @@
     pokemon: 'https://d1i787aglh9bmb.cloudfront.net/assets/img/global/tcg-card-back.jpg',
     magic: 'https://backs.scryfall.io/large/0/a/0aeebaf5-8c7d-4636-9e82-8c27447861f7.jpg',
     lorcana: 'https://static.lorcards.fr/cards/original/back.webp',
+    riftbound: 'https://static.lolcards.fr/cards/common/back-black.webp',
   };
   const backImgs = {};
   for (const [gid, url] of Object.entries(CARD_BACKS)) { const im = new Image(); im.decoding = 'async'; im.src = url; backImgs[gid] = im; }
@@ -2118,6 +2146,7 @@
   }
   function draw() {
     drawBackground();
+    if (state.phase !== 'idle') placeSwitch(gsTop);
     if (state.phase === 'idle') drawCarousel();
     else if (state.phase === 'opening' && state.booster) {
       const b = state.booster;
@@ -4280,6 +4309,56 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden && ON.profile) { syncMail(); reconcileCloud(true); if (onlineActive()) refreshLists(); } else if (document.hidden && ON.profile) pushCloud(); });
 
 
+
+  // ---------- Sélecteur de jeu (sous les boosters) ----------
+  const gameSwitch = $('gameSwitch'), gsTrack = $('gsTrack'), swipeHint = $('swipeHint');
+  const GS_COLORS = { pokemon: '#ffcb05', magic: '#e8c27a', lorcana: '#b794f6', riftbound: '#5fd3e6' };
+  const SWIPE_KEY = 'boosterclub-swiped';
+  let swipes = 0; try { swipes = +localStorage.getItem(SWIPE_KEY) || 0; } catch (e) { /* ignoré */ }
+  function noteSwiped() { swipes++; try { localStorage.setItem(SWIPE_KEY, String(swipes)); } catch (e) { /* ignoré */ } }
+  for (const gid of GAME_IDS) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'gs-item'; b.dataset.gid = gid; b.setAttribute('role', 'tab');
+    b.style.setProperty('--gs', GS_COLORS[gid] || '#ffcb05');
+    const dot = document.createElement('span'); dot.className = 'gs-dot'; dot.style.background = GS_COLORS[gid] || '#ffcb05';
+    const nm = document.createElement('span'); nm.className = 'gs-name'; nm.textContent = GAMES[gid].name;
+    b.append(dot, nm);
+    b.setAttribute('aria-label', GAMES[gid].name);
+    b.addEventListener('click', () => { if (gid !== store.game && state.phase === 'idle') { sfx.swipe(); vibrate(8); selectGame(gid); noteSwiped(); } });
+    gsTrack.appendChild(b);
+  }
+  gameSwitch.querySelectorAll('.gs-arrow').forEach(a => a.addEventListener('click', () => {
+    const i = clamp(selIndex() + (+a.dataset.d), 0, GAME_IDS.length - 1);
+    if (i !== selIndex() && state.phase === 'idle') { sfx.swipe(); vibrate(8); selectGame(GAME_IDS[i]); noteSwiped(); }
+  }));
+  // glisser sur le sélecteur change aussi de jeu
+  let gsDrag = null;
+  gameSwitch.addEventListener('pointerdown', e => { gsDrag = { x: e.clientX, id: e.pointerId }; });
+  gameSwitch.addEventListener('pointerup', e => {
+    if (!gsDrag || e.pointerId !== gsDrag.id) return;
+    const dx = e.clientX - gsDrag.x; gsDrag = null;
+    if (Math.abs(dx) < 40 || state.phase !== 'idle') return;
+    const i = clamp(selIndex() + (dx < 0 ? 1 : -1), 0, GAME_IDS.length - 1);
+    if (i !== selIndex()) { sfx.swipe(); vibrate(8); selectGame(GAME_IDS[i]); noteSwiped(); }
+  });
+  function paintSwitch() {
+    const sel = selIndex();
+    gsTrack.querySelectorAll('.gs-item').forEach((b, i) => { b.classList.toggle('on', i === sel); b.setAttribute('aria-selected', i === sel ? 'true' : 'false'); });
+    const [prev, next] = gameSwitch.querySelectorAll('.gs-arrow');
+    prev.disabled = sel === 0; next.disabled = sel === GAME_IDS.length - 1;
+  }
+  let gsTop = -1, gsOff = null, hintOff = null;
+  let gsSel = -1;
+  function placeSwitch(y) {
+    if (selIndex() !== gsSel) { gsSel = selIndex(); paintSwitch(); }
+    const top = Math.round(y);
+    if (top !== gsTop) { gsTop = top; gameSwitch.style.top = `${top}px`; swipeHint.style.top = `${top + 52}px`; }
+    const off = state.phase !== 'idle';
+    if (off !== gsOff) { gsOff = off; gameSwitch.classList.toggle('off', off); }
+    const hOff = off || swipes >= 3;
+    if (hOff !== hintOff) { hintOff = hOff; swipeHint.classList.toggle('off', hOff); }
+  }
+  paintSwitch();
   // =====================================================================
   //  BOOSTER CLUB : écran de lancement, cadeau de bienvenue, aide, installation
   // =====================================================================
