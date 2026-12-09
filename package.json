@@ -1,0 +1,13 @@
+{
+  "name": "tcg-booster",
+  "private": true,
+  "type": "module",
+  "description": "Jeu d'ouverture de boosters (Pokémon, Magic, Lorcana) avec échanges et enchères entre joueurs",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.12",
+    "@netlify/identity": "2.0.1"
+  }
+}

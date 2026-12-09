@@ -1,0 +1,14 @@
+[build]
+  # Pas d'étape de construction : le jeu est prêt à l'emploi dans le dossier public.
+  publish = "public"
+  command = ""
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Le fichier de connexion (Netlify Identity) peut être mis en cache longtemps
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
