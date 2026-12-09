@@ -493,7 +493,7 @@
     <div class="sheet help" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
       <div class="help-head"><img src="icon-192.png" alt=""><div><span class="brand" id="helpTitle">Booster Club</span><p>Ouvre, collectionne, échange.</p></div></div>
       <details open><summary>📦 Ouvrir des boosters</summary><ul>
-        <li>Fais glisser les boosters en haut pour choisir ton jeu : <b>Pokémon</b>, <b>Magic</b> ou <b>Lorcana</b>, puis touche le nom de l'extension pour en changer (ou prends le <b>Mix aléatoire</b>).</li>
+        <li>Fais glisser les boosters en haut pour choisir ton jeu : <b>Pokémon</b>, <b>Magic</b>, <b>Lorcana</b> ou <b>Riftbound</b>, puis touche le nom de l'extension pour en changer (ou prends le <b>Mix aléatoire</b>).</li>
         <li>Touche (ou secoue, selon tes paramètres) le booster pour l'ouvrir, puis retourne les cartes une à une. Touche une carte pour la voir en grand et la faire pivoter.</li>
         <li>Chaque booster coûte <b>100 ✦</b>. Tu en reçois <b>un gratuit toutes les 6 h</b> (2 en réserve au maximum).</li>
         <li>Le <b>premier booster du jour</b> contient une 7ᵉ carte bonus.</li>
@@ -681,7 +681,7 @@
   const num = x => { const v = typeof x === 'string' ? parseFloat(x) : x; return typeof v === 'number' && isFinite(v) && v >= 0 ? v : null; };
   const gidOf = uid => uid.slice(0, uid.indexOf(':'));
   // Liens Cardmarket (version française du site, filtre de langue « français » = language=2)
-  const CM_GAME = { pokemon: 'Pokemon', magic: 'Magic', lorcana: 'Lorcana' };
+  const CM_GAME = { pokemon: 'Pokemon', magic: 'Magic', lorcana: 'Lorcana', riftbound: 'Riftbound' };
   function cmSearchUrl(gid, name) {
     const u = new URL(`https://www.cardmarket.com/fr/${CM_GAME[gid]}/Products/Search`);
     u.searchParams.set('searchString', String(name || '').slice(0, 100));
@@ -902,6 +902,41 @@
       .map(s => ({ code: s.code, name: `${s.code}. ${(fr && fr.sets.get(String(+s.code))) || s.name}` }));
   }
 
+  // ---------- Riftbound (Riftcodex, images servies par Riot) ----------
+  const RIFT_TIER = { Common: 0, Uncommon: 0, Rare: 1, Epic: 2, Showcase: 3 };
+  const RIFTCODEX = 'https://api.riftcodex.com';
+  async function riftboundSets() {
+    const d = await fetchJSON(`${RIFTCODEX}/sets`);
+    const today = new Date().toISOString().slice(0, 10);
+    return (d.items || [])
+      .filter(s => s && s.set_id && s.card_count >= 100 && !/promo/i.test(s.name) && (s.published_on || '').slice(0, 10) <= today)
+      .sort((a, b) => (b.published_on || '').localeCompare(a.published_on || ''))
+      .map(s => ({ code: s.set_id.toLowerCase(), name: s.name }));
+  }
+  async function riftboundPool(set) {
+    const items = [];
+    for (let page = 1; page <= 10; page++) {
+      const d = await fetchJSON(`${RIFTCODEX}/cards?set_id=${encodeURIComponent(set.toUpperCase())}&size=100&page=${page}`);
+      items.push(...(d.items || []));
+      if (page >= (d.pages || 1)) break;
+    }
+    const seen = new Set();
+    return items
+      .filter(c => c && c.orientation !== 'landscape' && c.classification && c.classification.type !== 'Rune' && c.media && /^https:\/\/cmsassets\.rgpub\.io\//.test(c.media.image_url))
+      .map(c => {
+        const m = c.metadata || {};
+        const r = (m.alternate_art || m.overnumbered || m.signature) ? 'Showcase' : (RIFT_TIER[c.classification.rarity] !== undefined ? c.classification.rarity : 'Common');
+        const id = String(c.riftbound_id || `${set}-${c.collector_number}`).toLowerCase().replace(/\*/g, 's').replace(/[^\w.-]/g, '');
+        if (seen.has(id)) return null; seen.add(id);
+        const sep = c.media.image_url.includes('?') ? '&' : '?';
+        return {
+          uid: `riftbound:${id}`, r, t: RIFT_TIER[r], n: String(c.name || id).slice(0, 120),
+          v: [{ lo: `${c.media.image_url}${sep}w=360&fm=webp`, hi: `${c.media.image_url}${sep}w=744&fm=webp`, fr: 0 }],
+          p: null, cur: '', ne: c.name,
+        };
+      }).filter(Boolean);
+  }
+
   const GAMES = {
     pokemon: {
       name: 'Pokémon', overlay: true, defaultSet: 'sv03.5',
@@ -923,6 +958,13 @@
       slots: () => [[['Common', 1]], [['Common', 1]], [['Common', 1]], [['Uncommon', 1]], [['Uncommon', 1]], [['Rare', .62], ['Super_rare', .25], ['Legendary', .1], ['Enchanted', .03]]],
       labels: { Common: 'Commune', Uncommon: 'Peu commune', Rare: 'Rare', Super_rare: 'Super rare', Legendary: 'Légendaire', Enchanted: 'Enchantée' },
       theme: { g: ['#2a1b4d', '#3d2a6b', '#120b24'], band: '#6d28d9', stripe: '#e6c36a', accent: '#e6c36a', title: 'LORCANA', emblem: 'hex' },
+    },
+    riftbound: {
+      name: 'Riftbound', overlay: true, defaultSet: null,
+      sets: riftboundSets, pool: riftboundPool, tiers: RIFT_TIER,
+      slots: () => [[['Common', 1]], [['Common', 1]], [['Common', 1]], [['Uncommon', 1]], [['Uncommon', 1]], [['Rare', .68], ['Epic', .27], ['Showcase', .05]]],
+      labels: { Common: 'Commune', Uncommon: 'Peu commune', Rare: 'Rare', Epic: 'Épique', Showcase: 'Showcase' },
+      theme: { g: ['#0b3140', '#0f4a5c', '#061820'], band: '#0e7490', stripe: '#d9b65f', accent: '#d9b65f', title: 'RIFTBOUND', emblem: 'rift' },
     },
   };
   const GAME_IDS = Object.keys(GAMES);
@@ -1049,7 +1091,7 @@
     onlineDirty();
   }
   // Seules les images des sources officielles des trois jeux sont acceptées (sauvegardes, boutique, échanges)
-  const IMG_HOST = /^https:\/\/(assets\.tcgdex\.net|cards\.scryfall\.io|cards\.lorcast\.io|([\w-]+\.)*ravensburger\.com)\//;
+  const IMG_HOST = /^https:\/\/(assets\.tcgdex\.net|cards\.scryfall\.io|cards\.lorcast\.io|([\w-]+\.)*ravensburger\.com|cmsassets\.rgpub\.io)\//;
   function sanitizeVariants(v) {
     if (!Array.isArray(v)) return null;
     const out = v.filter(x => x && IMG_HOST.test(x.lo) && IMG_HOST.test(x.hi)).map(x => ({ lo: x.lo, hi: x.hi, fr: x.fr ? 1 : 0 }));
@@ -1832,6 +1874,15 @@
         ctx.beginPath(); ctx.arc(Math.cos(a) * r * 0.62, Math.sin(a) * r * 0.62, r * 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
       ctx.fillStyle = '#e8c27a'; ctx.beginPath(); ctx.arc(0, 0, r * 0.14, 0, Math.PI * 2); ctx.fill();
+    } else if (kind === 'rift') {
+      // emblème original : losange de faille et éclat central
+      const g = ctx.createLinearGradient(-r, -r, r, r); g.addColorStop(0, '#f6e3a8'); g.addColorStop(1, '#b98a2e');
+      ctx.strokeStyle = g; ctx.lineWidth = Math.max(2, r * 0.12);
+      ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(r * 0.8, 0); ctx.lineTo(0, r); ctx.lineTo(-r * 0.8, 0); ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = 'rgba(34,211,238,0.45)';
+      ctx.beginPath(); ctx.moveTo(0, -r * 0.7); ctx.lineTo(r * 0.55, 0); ctx.lineTo(0, r * 0.7); ctx.lineTo(-r * 0.55, 0); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#e0fbff'; ctx.lineWidth = Math.max(1.5, r * 0.08);
+      ctx.beginPath(); ctx.moveTo(-r * 0.12, -r * 0.5); ctx.lineTo(r * 0.12, -r * 0.05); ctx.lineTo(-r * 0.1, r * 0.08); ctx.lineTo(r * 0.12, r * 0.5); ctx.stroke();
     } else if (kind === 'hex') {
       const hex = rr => { ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; ctx[i ? 'lineTo' : 'moveTo'](Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); };
       const g = ctx.createLinearGradient(-r, -r, r, r); g.addColorStop(0, '#f3e2a9'); g.addColorStop(1, '#b8892f');
@@ -2824,6 +2875,7 @@
     game_pokemon: { txt: 'Ouvre 2 boosters Pokémon', goal: 2, reward: 50, icon: '🔴' },
     game_magic: { txt: 'Ouvre 2 boosters Magic', goal: 2, reward: 50, icon: '🟤' },
     game_lorcana: { txt: 'Ouvre 2 boosters Lorcana', goal: 2, reward: 50, icon: '🟣' },
+    game_riftbound: { txt: 'Ouvre 2 boosters Riftbound', goal: 2, reward: 50, icon: '🔷' },
   };
   const ACH = [
     { id: 'pack1', icon: '📦', name: 'Premier booster', desc: 'Ouvre ton premier booster', goal: 1, val: s => s.packs, reward: 50 },
@@ -2838,7 +2890,7 @@
     { id: 't2', icon: '🌟', name: 'Ça brille !', desc: 'Obtiens une carte ultra rare (ou équivalent)', goal: 1, val: s => s.t2 + s.t3, reward: 100 },
     { id: 't3', icon: '💎', name: 'Le Graal', desc: 'Obtiens une carte du plus haut niveau de rareté', goal: 1, val: s => s.t3, reward: 250 },
     { id: 't3x10', icon: '👑', name: 'Chasseur de trésors', desc: 'Obtiens 10 cartes du plus haut niveau de rareté', goal: 10, val: s => s.t3, reward: 1000 },
-    { id: 'allgames', icon: '🎴', name: 'Touche-à-tout', desc: 'Ouvre un booster de chaque jeu', goal: 3, val: s => GAME_IDS.filter(g => (s.perGame[g] || 0) > 0).length, reward: 150 },
+    { id: 'allgames', icon: '🎴', name: 'Touche-à-tout', desc: 'Ouvre un booster de chaque jeu', goal: 4, val: s => GAME_IDS.filter(g => (s.perGame[g] || 0) > 0).length, reward: 150 },
     { id: 'streak7', icon: '🔥', name: 'Une semaine de suite', desc: 'Joue 7 jours d’affilée', goal: 7, val: () => store.eco.streak.best, reward: 300 },
     { id: 'streak30', icon: '☄️', name: 'Un mois de suite', desc: 'Joue 30 jours d’affilée', goal: 30, val: () => store.eco.streak.best, reward: 1000 },
     { id: 'page1', icon: '📄', name: 'Page parfaite', desc: 'Remplis une page de classeur avec une seule extension', goal: 1, val: s => s.pages, reward: 100 },
