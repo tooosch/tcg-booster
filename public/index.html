@@ -1852,36 +1852,10 @@
     }
   }
 
-  // Illustration du booster : une vraie carte rare de l'extension choisie (comme sur les vrais sachets)
-  const covers = new Map();
-  function coverFor(gid) {
-    const set = store.sets[gid];
-    if (!set) return null;
-    const key = `${gid}|${set}`;
-    const c = covers.get(key);
-    if (c) return c.img || null;
-    let cards = null;
-    if (gid === store.game && state.pools && state.pools.length) cards = state.pools.flat();
-    else if (set !== MIX && poolMem.has(key)) cards = poolMem.get(key);
-    else if (set === MIX) for (const [k, pool] of poolMem) if (k.startsWith(gid + '|')) { cards = pool; break; }
-    if (!cards || !cards.length) return null;
-    const top = Math.max(...cards.map(x => x.t));
-    const cands = cards.filter(x => x.t === top);
-    const rnd = set === MIX ? Math.random() : seededRng(key)();
-    const card = cands[Math.floor(rnd * cands.length)];
-    const entry = { img: null };
-    covers.set(key, entry);
-    (async () => {
-      for (const v of card.v) {
-        try { entry.img = await loadImage(v.hi || v.lo, 8000); return; } catch (e) { /* variante suivante */ }
-      }
-      setTimeout(() => covers.delete(key), 30000); // on retentera plus tard
-    })();
-    return null;
-  }
   function drawBooster(gid, x, y, rot, scale, open, label) {
     const th = GAMES[gid].theme;
-    const cover = coverFor(gid);
+    const bk = backImgs[gid];
+    if (bk && bk.complete && bk.naturalWidth) return drawBackBooster(gid, bk, x, y, rot, scale, open, label);
     ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(scale, scale);
     const w = CONFIG.boosterW, h = CONFIG.boosterH;
     ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 16;
@@ -1891,29 +1865,14 @@
     ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
     ctx.strokeStyle = th.accent; ctx.lineWidth = 4; roundRect(-w / 2 + 2, -h / 2 + 2, w - 4, h - 4, 14); ctx.stroke();
     ctx.save(); roundRect(-w / 2, -h / 2, w, h, 16); ctx.clip();
-    const bandH = cover ? h * 0.15 : h * 0.12;
+    const bandH = h * 0.12;
     ctx.fillStyle = th.band; ctx.fillRect(-w / 2, -h / 2, w, bandH);
     ctx.fillStyle = th.stripe; ctx.fillRect(-w / 2, -h / 2 + bandH, w, h * 0.02);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    if (cover) {
-      // halo + carte inclinée
-      ctx.fillStyle = 'rgba(255,255,255,0.10)'; ctx.beginPath(); ctx.arc(0, -h * 0.03, w * 0.42, 0, Math.PI * 2); ctx.fill();
-      const ch = h * 0.56, cw = ch * 63 / 88;
-      ctx.save(); ctx.translate(0, -h * 0.03); ctx.rotate(-0.07);
-      ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6;
-      ctx.fillStyle = '#ffffff'; roundRect(-cw / 2 - 2, -ch / 2 - 2, cw + 4, ch + 4, 6); ctx.fill();
-      ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-      ctx.save(); roundRect(-cw / 2, -ch / 2, cw, ch, 5); ctx.clip();
-      ctx.drawImage(cover, -cw / 2, -ch / 2, cw, ch);
-      ctx.restore(); ctx.restore();
-      ctx.fillStyle = '#ffffff'; ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 4;
-      fitText(th.title, 900, 18, w * 0.86); ctx.fillText(th.title, 0, -h / 2 + bandH / 2 + 1);
-    } else {
-      ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.beginPath(); ctx.arc(0, 0, w * 0.35, 0, Math.PI * 2); ctx.fill();
-      drawEmblem(th.emblem, w * 0.22);
-      ctx.fillStyle = '#ffffff'; ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 4;
-      fitText(th.title, 900, 20, w * 0.86); ctx.fillText(th.title, 0, -h * 0.28);
-    }
+    ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.beginPath(); ctx.arc(0, 0, w * 0.35, 0, Math.PI * 2); ctx.fill();
+    drawEmblem(th.emblem, w * 0.22);
+    ctx.fillStyle = '#ffffff'; ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 4;
+    fitText(th.title, 900, 20, w * 0.86); ctx.fillText(th.title, 0, -h * 0.28);
     ctx.font = `900 11px ${FONT}`; ctx.fillStyle = th.accent; ctx.fillText('BOOSTER', 0, h * 0.33);
     ctx.fillStyle = '#ffffff';
     const sub = fitText((label || '').toUpperCase(), 700, 8, w * 0.86); ctx.fillText(sub, 0, h * 0.42);
@@ -1930,6 +1889,37 @@
       }
     }
     ctx.restore(); ctx.restore();
+  }
+
+  // Booster au dos de carte officiel du jeu (Magic : fourni par Scryfall)
+  function drawBackBooster(gid, img, x, y, rot, scale, open, label) {
+    const th = GAMES[gid].theme;
+    const w = CONFIG.boosterW, h = CONFIG.boosterH;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(scale, scale);
+    ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 16;
+    ctx.fillStyle = '#111'; roundRect(-w / 2, -h / 2, w, h, 12); ctx.fill();
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.save(); roundRect(-w / 2, -h / 2, w, h, 12); ctx.clip();
+    ctx.drawImage(img, -w / 2, -h / 2, w, h);
+    // bandeau du nom de l'extension
+    ctx.fillStyle = 'rgba(8,10,18,0.78)'; ctx.fillRect(-w / 2, h * 0.3, w, h * 0.2);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `900 11px ${FONT}`; ctx.fillStyle = th.accent; ctx.fillText('BOOSTER', 0, h * 0.355);
+    ctx.fillStyle = '#ffffff'; const sub = fitText((label || '').toUpperCase(), 700, 8, w * 0.86); ctx.fillText(sub, 0, h * 0.44);
+    const shimmer = (Math.sin(state.t * 1.5) * 0.5 + 0.5) * w * 2;
+    const sg = ctx.createLinearGradient(-w / 2 + shimmer - 40, 0, -w / 2 + shimmer + 40, h);
+    sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, 'rgba(255,255,255,0.22)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sg; ctx.fillRect(-w / 2, -h / 2, w, h);
+    if (open) {
+      ctx.fillStyle = '#0a0e17';
+      for (let i = 0; i < 8; i++) {
+        const dx = -w / 2 + (i + 0.5) * (w / 8);
+        ctx.beginPath(); ctx.moveTo(dx - w / 16, -h / 2); ctx.lineTo(dx, -h / 2 - 8); ctx.lineTo(dx + w / 16, -h / 2); ctx.closePath(); ctx.fill();
+      }
+    }
+    ctx.restore();
+    ctx.strokeStyle = th.accent; ctx.lineWidth = 3; roundRect(-w / 2 + 1.5, -h / 2 + 1.5, w - 3, h - 3, 11); ctx.stroke();
+    ctx.restore();
   }
 
   // Carrousel : le jeu sélectionné au centre, les deux autres sur les côtés
@@ -4323,16 +4313,7 @@
   initOnline();
   startupFlow(firstRun);
   // charge en arrière-plan la liste d'extensions des autres jeux (pour les étiquettes du carrousel)
-  (async () => {
-    for (const gid of GAME_IDS) {
-      if (gid === store.game) continue;
-      try {
-        const sets = await getSets(gid), cur = store.sets[gid];
-        // une extension chargée suffit pour illustrer le booster voisin dans le carrousel
-        await getPool(gid, cur && cur !== MIX && sets.some(x => x.code === cur) ? cur : sets[Math.floor(Math.random() * Math.min(6, sets.length))].code);
-      } catch (e) { /* le booster garde son emblème */ }
-    }
-  })();
+  (async () => { for (const gid of GAME_IDS) { if (gid !== store.game) { try { await getSets(gid); } catch (e) {} } } })();
 })();
 </script>
 </body>
