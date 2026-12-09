@@ -1016,7 +1016,7 @@
     for (const [gid, c] of Object.entries(store.games)) {
       games[gid] = { cards: [...c.cards.values()].map(e => [e.uid, e.count, e.r, e.t, e.n, e.v, e.at || 0, e.p ?? null, e.cur || '', e.pAt || 0, e.cm || '', e.ne || '']), binders: c.binders, active: c.activeBinderIndex };
     }
-    if (!lsSet(STORAGE_KEY, { v: SAVE_VERSION, game: store.game, sets: store.sets, settings: store.settings, view: store.view, eco: store.eco, games })) {
+    if (!lsSet(STORAGE_KEY, { v: SAVE_VERSION, game: store.game, sets: store.sets, mixDefault: true, settings: store.settings, view: store.view, eco: store.eco, games })) {
       storageOK = false;
       showToast('⚠️ Sauvegarde impossible sur ce navigateur', 3500);
     }
@@ -1070,7 +1070,8 @@
     }
     if (!data || data.v !== SAVE_VERSION) return;
     if (GAMES[data.game]) store.game = data.game;
-    if (data.sets && typeof data.sets === 'object') for (const gid of GAME_IDS) if (typeof data.sets[gid] === 'string') store.sets[gid] = data.sets[gid].slice(0, 40);
+    // Une seule fois : les extensions choisies automatiquement avant le passage au Mix par défaut repassent en Mix
+    if (data.mixDefault === true && data.sets && typeof data.sets === 'object') for (const gid of GAME_IDS) if (typeof data.sets[gid] === 'string') store.sets[gid] = data.sets[gid].slice(0, 40);
     loadSettings(data.settings);
     store.eco = loadEco(data.eco);
     if (data.view && typeof data.view === 'object') {
@@ -1334,7 +1335,7 @@
       const wanted = store.sets[gid];
       let set;
       if (wanted === MIX || (wanted && sets.some(s => s.code === wanted))) set = wanted;
-      else set = GAMES[gid].defaultSet && sets.some(s => s.code === GAMES[gid].defaultSet) ? GAMES[gid].defaultSet : sets[0].code;
+      else set = MIX; // par défaut : Mix aléatoire
       store.sets[gid] = set;
       state.setName = setLabel(gid);
       fillSetSelect(sets, set);
@@ -4130,6 +4131,7 @@
   let firstRun = false;
   try { firstRun = !localStorage.getItem(STORAGE_KEY); } catch (e) { /* stockage indisponible */ }
   load();
+  for (const gid of GAME_IDS) if (!store.sets[gid]) store.sets[gid] = MIX;
   rollDay();
   updateEcoUI();
   colGame = store.game;
