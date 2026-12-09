@@ -355,7 +355,6 @@
 <div id="splash" role="status" aria-label="Chargement de Booster Club">
   <img src="icon-192.png" alt="">
   <div class="brand">Booster Club</div>
-  <div class="tag">Pokémon · Magic · Lorcana</div>
   <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
 </div>
 <div id="app">
@@ -630,7 +629,7 @@
   };
   const STORAGE_KEY = 'pokebooster-save';
   const SAVE_VERSION = 2;
-  const DEFAULT_SETTINGS = { sound: true, volume: 60, vibrate: true, reduced: false, autoFlip: false, openMode: 'shake', fullscreen: false };
+  const DEFAULT_SETTINGS = { sound: true, volume: 60, vibrate: true, reduced: false, autoFlip: true, openMode: 'shake', fullscreen: false };
 
   // =====================================================================
   //  OUTILS
@@ -1016,7 +1015,7 @@
     for (const [gid, c] of Object.entries(store.games)) {
       games[gid] = { cards: [...c.cards.values()].map(e => [e.uid, e.count, e.r, e.t, e.n, e.v, e.at || 0, e.p ?? null, e.cur || '', e.pAt || 0, e.cm || '', e.ne || '']), binders: c.binders, active: c.activeBinderIndex };
     }
-    if (!lsSet(STORAGE_KEY, { v: SAVE_VERSION, game: store.game, sets: store.sets, mixDefault: true, settings: store.settings, view: store.view, eco: store.eco, games })) {
+    if (!lsSet(STORAGE_KEY, { v: SAVE_VERSION, game: store.game, sets: store.sets, mixDefault: true, autoFlipDefault: true, settings: store.settings, view: store.view, eco: store.eco, games })) {
       storageOK = false;
       showToast('⚠️ Sauvegarde impossible sur ce navigateur', 3500);
     }
@@ -1073,6 +1072,7 @@
     // Une seule fois : les extensions choisies automatiquement avant le passage au Mix par défaut repassent en Mix
     if (data.mixDefault === true && data.sets && typeof data.sets === 'object') for (const gid of GAME_IDS) if (typeof data.sets[gid] === 'string') store.sets[gid] = data.sets[gid].slice(0, 40);
     loadSettings(data.settings);
+    if (data.autoFlipDefault !== true) store.settings.autoFlip = true;
     store.eco = loadEco(data.eco);
     if (data.view && typeof data.view === 'object') {
       for (const gid of GAME_IDS) {
