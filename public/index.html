@@ -1954,8 +1954,13 @@
     ctx.fillStyle = cl.ok ? '#ffcb05' : '#ff9b9b'; ctx.fillText(cl.txt, state.W / 2, cy + 1);
   }
 
-  // Dos officiels, fournis par la source de données du jeu (Scryfall pour Magic)
-  const CARD_BACKS = { magic: 'https://backs.scryfall.io/large/0/a/0aeebaf5-8c7d-4636-9e82-8c27447861f7.jpg' };
+  // Dos officiels des cartes (Magic : Scryfall ; Pokémon et Lorcana : adresses choisies par le propriétaire du jeu).
+  // Si une image ne charge pas, le jeu garde son dos dessiné aux couleurs du jeu.
+  const CARD_BACKS = {
+    pokemon: 'https://d1i787aglh9bmb.cloudfront.net/assets/img/global/tcg-card-back.jpg',
+    magic: 'https://backs.scryfall.io/large/0/a/0aeebaf5-8c7d-4636-9e82-8c27447861f7.jpg',
+    lorcana: 'https://static.lorcards.fr/cards/original/back.webp',
+  };
   const backImgs = {};
   for (const [gid, url] of Object.entries(CARD_BACKS)) { const im = new Image(); im.decoding = 'async'; im.src = url; backImgs[gid] = im; }
   function drawCardBack(card, w, h) {
