@@ -710,12 +710,14 @@
     }
     return out;
   }
+  // Extensions sans aucune image chez TCGdex, ni en français ni en anglais (vérifié le 9 décembre 2026)
+  const PKM_NO_IMAGES = new Set(['30th-c', 'swsh12.5gg', 'swsh12tg', 'swsh11tg', 'swsh10tg', 'swsh9tg', 'swsh4.5sv', 'sm7.5', 'sm3.5', 'jumbo']);
   async function pokemonSets() {
     try {
       const list = await fetchJSON(`${TCGDEX}/sets`);
       const sets = (Array.isArray(list) ? list : [])
         .filter(s => s && s.id && s.name && s.cardCount && (s.cardCount.total || 0) >= 30
-          && !/promo|mcdonald|pocket/i.test(s.name) && !/^(A|B)\d|^P-|p$/i.test(s.id))
+          && !/promo|mcdonald|pocket/i.test(s.name) && !/^(A|B)\d|^P-|p$|^tk-/i.test(s.id) && !PKM_NO_IMAGES.has(s.id))
         .reverse()
         .map(s => ({ code: s.id, name: s.name }));
       if (sets.length) return sets;
@@ -739,21 +741,31 @@
     const common = new Set([...await ids('eq:Commune'), ...await ids('eq:Peu Commune')]);
     const rare = new Set([...await ids('eq:Rare'), ...await ids('eq:Rare Holo'), ...await ids('eq:Holo Rare')]);
     const known = common.size > 0;
-    return cards.map(c => {
+    // Images : la version française quand elle existe, sinon l'anglaise (jamais d'adresse devinée)
+    let enImg = null;
+    if (cards.some(c => !isHttps(c.image))) {
+      try {
+        const e = await fetchJSON(`https://api.tcgdex.net/v2/en/sets/${encodeURIComponent(set)}`);
+        enImg = new Map((Array.isArray(e.cards) ? e.cards : []).filter(c => isHttps(c.image)).map(c => [c.localId, c.image]));
+      } catch (e) { enImg = new Map(); }
+    }
+    const pool = cards.map(c => {
       const num = parseInt(c.localId, 10);
       const secret = official > 0 && !isNaN(num) && num > official;
       let r;
       if (secret) r = 'ar';
       else if (known) r = common.has(c.id) ? 'common' : rare.has(c.id) ? 'rare' : 'ultra';
       else r = (!isNaN(num) && official && num > official * 0.85) ? 'rare' : 'common'; // repli si les filtres échouent
-      const base = c.image || (serie ? `https://assets.tcgdex.net/fr/${serie}/${set}/${c.localId}` : null);
-      if (!isHttps(base)) return null;
-      const en = base.replace('/fr/', '/en/');
-      return {
-        uid: `pokemon:${c.id}`, r, t: PKM_TIERS[r], n: c.name || c.id,
-        v: [{ lo: base + '/low.webp', hi: base + '/high.webp', fr: 1 }, { lo: en + '/low.webp', hi: en + '/high.webp', fr: 0 }],
-      };
+      const frBase = isHttps(c.image) ? c.image : null;
+      const enBase = frBase ? frBase.replace('/fr/', '/en/') : (enImg && enImg.get(c.localId)) || null;
+      if (!frBase && !enBase) return null;
+      const v = [];
+      if (frBase) v.push({ lo: frBase + '/low.webp', hi: frBase + '/high.webp', fr: 1 });
+      if (enBase) v.push({ lo: enBase + '/low.webp', hi: enBase + '/high.webp', fr: 0 });
+      return { uid: `pokemon:${c.id}`, r, t: PKM_TIERS[r], n: c.name || c.id, v };
     }).filter(Boolean);
+    if (pool.length < Math.min(30, cards.length * 0.5)) throw new Error('noimg'); // extension sans images : ignorée
+    return pool;
   }
 
   // ---------- Magic (Scryfall) ----------
@@ -907,11 +919,11 @@
   async function getSets(gid) {
     if (setsMem.has(gid)) return setsMem.get(gid);
     let list = null;
-    const c = lsGet(`pokebooster-sets:${gid}`);
+    const c = lsGet(`pokebooster-sets2:${gid}`);
     if (c && Date.now() - c.t < CONFIG.setsTTL && Array.isArray(c.list) && c.list.length) list = c.list;
     if (!list) {
       list = await GAMES[gid].sets();
-      lsSet(`pokebooster-sets:${gid}`, { t: Date.now(), list });
+      lsSet(`pokebooster-sets2:${gid}`, { t: Date.now(), list });
     }
     setsMem.set(gid, list);
     return list;
@@ -920,12 +932,12 @@
     const key = `${gid}|${set}`;
     if (poolMem.has(key)) return poolMem.get(key);
     let pool = null;
-    const c = lsGet(`pokebooster-pool3:${key}`);
+    const c = lsGet(`pokebooster-pool4:${key}`);
     if (c && Date.now() - c.t < CONFIG.poolTTL && Array.isArray(c.cards) && c.cards.length) pool = c.cards;
     if (!pool) {
       pool = await GAMES[gid].pool(set);
       if (!pool.length) throw new Error('empty');
-      lsSet(`pokebooster-pool3:${key}`, { t: Date.now(), cards: pool });
+      lsSet(`pokebooster-pool4:${key}`, { t: Date.now(), cards: pool });
     }
     poolMem.set(key, pool);
     return pool;
@@ -1021,9 +1033,11 @@
     }
     onlineDirty();
   }
+  // Seules les images des sources officielles des trois jeux sont acceptées (sauvegardes, boutique, échanges)
+  const IMG_HOST = /^https:\/\/(assets\.tcgdex\.net|cards\.scryfall\.io|cards\.lorcast\.io|([\w-]+\.)*ravensburger\.com)\//;
   function sanitizeVariants(v) {
     if (!Array.isArray(v)) return null;
-    const out = v.filter(x => x && isHttps(x.lo) && isHttps(x.hi)).map(x => ({ lo: x.lo, hi: x.hi, fr: x.fr ? 1 : 0 }));
+    const out = v.filter(x => x && IMG_HOST.test(x.lo) && IMG_HOST.test(x.hi)).map(x => ({ lo: x.lo, hi: x.hi, fr: x.fr ? 1 : 0 }));
     return out.length ? out : null;
   }
   function loadBinders(c, binders) {
@@ -4127,7 +4141,7 @@
   window.addEventListener('orientationchange', () => setTimeout(() => { if (boosterVisible()) resize(); }, 200));
   document.addEventListener('pointerdown', () => sfx.unlock(), { capture: true });
 
-  try { for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && /^pokebooster-pool2?:/.test(k)) localStorage.removeItem(k); } } catch (e) {}
+  try { for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && (/^pokebooster-pool[23]?:/.test(k) || /^pokebooster-sets:/.test(k) || /onepiece/i.test(k))) localStorage.removeItem(k); } } catch (e) {}
   let firstRun = false;
   try { firstRun = !localStorage.getItem(STORAGE_KEY); } catch (e) { /* stockage indisponible */ }
   load();
