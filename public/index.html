@@ -55,63 +55,97 @@
   .btn.hide{display:none}
 
   /* --- VUE COLLECTION --- */
-  #collection-view{position:absolute;inset:0;display:flex;flex-direction:column;background:#0a0e17;padding:calc(12px + env(safe-area-inset-top)) 16px var(--nav-space);transition:opacity .3s,transform .3s;opacity:0;pointer-events:none;transform:scale(1.05);z-index:100;overflow:hidden}
+  #collection-view{position:absolute;inset:0;background:#0a0e17;transition:opacity .3s,transform .3s;opacity:0;pointer-events:none;transform:scale(1.05);z-index:100;overflow:hidden}
   #collection-view.active{opacity:1;pointer-events:auto;transform:scale(1)}
-  #colGameChips{margin-bottom:10px;flex-shrink:0}
-
-  .collection-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-shrink:0;gap:10px}
-  .binder-selector{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);padding:6px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.1);cursor:pointer;color:#fff;font-weight:700;font-size:.9rem;flex:1;min-width:0}
-  .binder-selector select{background:transparent;border:none;color:#ffcb05;font-weight:700;font-size:.9rem;outline:none;cursor:pointer;width:100%;text-overflow:ellipsis;font-family:inherit}
-  .binder-selector select option{background:#141928;color:#fff}
-  .binder-actions{display:flex;gap:6px}
-  .action-btn{background:rgba(255,255,255,.1);border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
-  .action-btn:active{background:rgba(255,255,255,.2)}
-  .add-binder-btn{background:#ffcb05;color:#000;border:none;width:30px;height:30px;border-radius:50%;font-size:1.2rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
-  .collection-stats{color:rgba(255,255,255,.55);font-size:.75rem;text-align:center;margin-bottom:8px;flex-shrink:0}
-
-  .binder-container{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;margin-bottom:10px}
-  .binder-grid{width:100%;max-width:500px;max-height:100%;aspect-ratio:1/1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:8px;background:rgba(255,255,255,.02);border:2px solid rgba(255,255,255,.05);border-radius:16px;padding:12px;box-shadow:inset 0 0 20px rgba(0,0,0,.5);touch-action:none}
-  .binder-grid.in-r{animation:inR .22s ease-out}
-  .binder-grid.in-l{animation:inL .22s ease-out}
-  @keyframes inR{from{transform:translateX(50px);opacity:.15}to{transform:none;opacity:1}}
-  @keyframes inL{from{transform:translateX(-50px);opacity:.15}to{transform:none;opacity:1}}
-  .binder-slot{position:relative;border-radius:8px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s,opacity .2s;overflow:hidden;cursor:pointer}
-  .binder-grid.placing .binder-slot{border:1px dashed rgba(255,203,5,.55)}
-  .binder-slot.drag-over{border-color:#ffcb05;border-style:solid;background:rgba(255,203,5,.15)}
-  .binder-slot.holding{outline:2px solid #ffcb05;outline-offset:-2px}
-  .binder-slot img{width:100%;height:100%;object-fit:contain;border-radius:6px;pointer-events:none;-webkit-user-drag:none}
-
-  .binder-controls{display:flex;justify-content:space-between;align-items:center;padding:0 8px;flex-shrink:0;margin-bottom:10px}
-  .page-btn{background:rgba(255,255,255,.1);border:none;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;font-size:1.2rem}
-  .page-btn:active{background:rgba(255,255,255,.2)}
-  .page-btn:disabled{opacity:.3;pointer-events:none}
-  .page-indicator{color:#ffcb05;font-weight:700;font-size:.9rem;letter-spacing:1px;text-align:center}
-  .page-indicator small{display:block;color:rgba(255,255,255,.4);font-weight:600;font-size:.65rem;letter-spacing:0}
-
-  /* Tiroir des cartes */
-  .inventory-wrapper{height:180px;flex-shrink:0;background:rgba(0,0,0,.2);border-top:1px solid rgba(255,255,255,.1);padding:12px 0;margin:0 -16px -16px;transition:background .2s;position:relative;z-index:10}
-  .inventory-wrapper.drag-over{background:rgba(255,203,5,.1);border-top-color:#ffcb05}
-  .inventory-title{color:rgba(255,255,255,.5);font-size:.75rem;font-weight:700;margin-bottom:0;flex-shrink:0;letter-spacing:1px;text-transform:uppercase;padding:0 16px}
-  .inventory{height:120px;overflow-x:auto;overflow-y:hidden;display:flex;gap:8px;align-items:center;padding:0 16px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-  @media (pointer:coarse){.inventory{scrollbar-width:none}.inventory::-webkit-scrollbar{display:none}}
-  @media (pointer:fine){.inventory{scrollbar-width:thin;scrollbar-color:rgba(255,203,5,.45) transparent}.inventory::-webkit-scrollbar{height:6px}.inventory::-webkit-scrollbar-thumb{background:rgba(255,203,5,.45);border-radius:3px}}
-  .inventory-empty{color:rgba(255,255,255,.3);font-size:.8rem;font-style:italic;width:100%;text-align:center}
-  .inv-card{flex-shrink:0;width:65px;height:91px;border-radius:6px;position:relative;cursor:grab;transition:transform .15s,box-shadow .15s;border:2px solid rgba(255,255,255,.1);background:#1a1e2b;touch-action:pan-x}
-  .inv-card img{width:100%;height:100%;object-fit:contain;border-radius:4px;pointer-events:none;-webkit-user-drag:none}
-  .inv-card.t1{border-color:#c0c0ff}
-  .inv-card.t2{border-color:#ffd700;box-shadow:0 0 8px rgba(255,215,0,.4)}
-  .inv-card.t3{border-color:#ff69b4;box-shadow:0 0 12px rgba(255,105,180,.6)}
-  .inv-card.selected{border-color:#ffcb05;transform:translateY(-6px);box-shadow:0 0 0 2px #ffcb05,0 8px 16px rgba(0,0,0,.6)}
-  .drag-source{opacity:.3}
-  .count-badge{position:absolute;bottom:3px;right:3px;background:#ffcb05;color:#0a0e17;font-size:.6rem;font-weight:900;padding:1px 5px;border-radius:8px;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.5)}
-
-  .drag-ghost{position:fixed;left:0;top:0;width:72px;aspect-ratio:5/7;border-radius:6px;overflow:hidden;pointer-events:none;z-index:2000;box-shadow:0 12px 30px rgba(0,0,0,.7);border:2px solid #ffcb05;background:#1a1e2b;will-change:transform}
-  .drag-ghost img{width:100%;height:100%;object-fit:contain;display:block}
+  .col-pane{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(14px + env(safe-area-inset-top)) 16px calc(var(--nav-space) + 14px)}
+  .col-pane[hidden]{display:none}
+  .col-in{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .col-head{display:flex;align-items:center;gap:10px;min-height:44px}
+  .col-head h1{flex:1;min-width:0;margin:0;color:#ffcb05;font-size:1.5rem;font-weight:900;letter-spacing:.2px}
+  .round-btn{width:44px;height:44px;border-radius:50%;background:#141928;border:1.5px solid rgba(255,203,5,.55);color:#ffcb05;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;font:inherit;font-size:1.05rem}
+  .round-btn.plain{border-color:rgba(255,255,255,.14);color:#fff}
+  .round-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .round-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  #colGameChips{justify-content:flex-start;flex-shrink:0}
+  .col-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .stat{background:#141928;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px;min-width:0}
+  .stat b{display:block;font-size:1.15rem;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat b.g{color:#7cffb2}.stat b.y{color:#ffcb05}
+  .stat small{font-size:.68rem;font-weight:700;color:rgba(255,255,255,.6)}
+  .col-sec{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+  .col-sec h2{margin:0;font-size:.76rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.7)}
+  .col-sec .note{font-size:.7rem;font-weight:700;color:rgba(255,255,255,.45)}
+  .sort-sel{background:#141928;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.15);border-radius:10px;font:inherit;font-size:.75rem;font-weight:800;padding:7px 8px;max-width:55%}
+  .sort-sel option{background:#141928}
+  .vitrine{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  .vit{position:relative;aspect-ratio:5/7;border-radius:7px;overflow:hidden;background:#111624;border:1.5px dashed rgba(255,255,255,.16);padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.3);font:inherit;font-size:1.3rem;font-weight:300}
+  .vit.full{border:1.5px solid #ffcb05;box-shadow:0 0 12px rgba(255,203,5,.22);background:#1a1e2b}
+  .vit img{width:100%;height:100%;object-fit:contain;display:block}
+  .sell-dupes{display:flex;align-items:center;gap:12px;width:100%;background:linear-gradient(135deg,rgba(255,203,5,.16),rgba(20,25,40,.95) 70%);border:1.5px solid rgba(255,203,5,.5);border-radius:14px;padding:10px 12px;color:#fff;font:inherit;text-align:left;cursor:pointer}
+  .sell-dupes .ic{width:40px;height:40px;border-radius:10px;background:rgba(255,203,5,.18);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+  .sell-dupes b{display:block;font-size:.9rem;font-weight:900}
+  .sell-dupes small{display:block;font-size:.72rem;font-weight:700;color:rgba(255,255,255,.6);margin-top:2px}
+  .sell-dupes:disabled{opacity:.5;cursor:default}
+  .tiles{display:flex;flex-direction:column;gap:8px}
+  .tile{display:flex;align-items:center;gap:12px;background:#141928;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px;color:#fff;font:inherit;text-align:left;cursor:pointer;width:100%}
+  .tile:active{background:#1a2033}
+  .tile:focus-visible,.sell-dupes:focus-visible,.cg:focus-visible,.vit:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .tile-logo{width:44px;height:44px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:900;color:#fff;text-transform:uppercase;text-align:center;line-height:1.1;padding:3px;overflow:hidden;word-break:break-all;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+  .tile-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+  .tile-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .tile-name{font-size:.88rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tile-count{font-size:.74rem;font-weight:800;color:rgba(255,255,255,.6);white-space:nowrap}
+  .tile-sub{font-size:.62rem;font-weight:800;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.6px}
+  .tile-chev{width:18px;height:18px;fill:none;stroke:rgba(255,255,255,.4);stroke-width:2.5;stroke-linecap:round;flex-shrink:0}
+  .pbar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;position:relative}
+  .pbar i{display:block;height:100%;border-radius:3px;background:#ffcb05;transition:width .4s}
+  .pbar i.hi{background:#7cffb2}
+  .pbar.load i{width:30%!important;background:rgba(255,255,255,.2);animation:pload 1.2s infinite ease-in-out}
+  @keyframes pload{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+  .pbar.big{height:8px;border-radius:4px}
+  .col-empty{color:rgba(255,255,255,.5);font-size:.85rem;text-align:center;padding:26px 12px;line-height:1.5;background:#141928;border-radius:14px;border:1px dashed rgba(255,255,255,.12)}
+  .col-empty .on-primary{margin-top:12px}
+  .set-head{display:flex;align-items:center;gap:10px}
+  .set-title{flex:1;min-width:0}
+  .set-title h1{margin:0;font-size:1.2rem;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .set-title small{display:block;font-size:.74rem;font-weight:700;color:rgba(255,255,255,.6)}
+  .set-pct{text-align:right;flex-shrink:0}
+  .set-pct b{display:block;font-size:1.15rem;font-weight:900;color:#ffcb05}
+  .set-pct small{font-size:.7rem;font-weight:700;color:rgba(255,255,255,.6)}
+  .seg.tabs4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:4px;border-radius:14px;background:#141928}
+  .seg.tabs4 button{padding:6px 2px;min-height:44px;line-height:1.15;border-radius:10px;font-size:.74rem}
+  .seg.tabs4 button small{display:block;font-size:.64rem;font-weight:800;opacity:.75}
+  .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+  .cg{position:relative;aspect-ratio:5/7;border-radius:7px;overflow:hidden;background:#1a1e2b;border:2px solid rgba(255,255,255,.08);padding:0;cursor:pointer;font:inherit;color:#fff;display:block;width:100%}
+  .cg.t1{border-color:#c0c0ff}.cg.t2{border-color:#ffd700;box-shadow:0 0 8px rgba(255,215,0,.35)}.cg.t3{border-color:#ff69b4;box-shadow:0 0 10px rgba(255,105,180,.5)}
+  .cg img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
+  .cg .qty{position:absolute;top:3px;right:3px;background:#ffcb05;color:#0a0e17;font-size:.62rem;font-weight:900;padding:1px 5px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.5);pointer-events:none}
+  .cg .fav{position:absolute;top:2px;left:3px;color:#ffcb05;font-size:.8rem;text-shadow:0 1px 3px #000;pointer-events:none}
+  .cg .val{position:absolute;bottom:3px;left:3px;background:rgba(10,14,23,.85);color:#7cffb2;font-size:.55rem;font-weight:800;padding:1px 4px;border-radius:6px;pointer-events:none}
+  .cg.miss{background:#111624;border:1.5px dashed rgba(255,255,255,.2)}
+  .cg .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px;text-align:center;pointer-events:none}
+  .cg .ph b{font-size:.85rem;font-weight:900;color:rgba(255,255,255,.55);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cg .ph span{font-size:.6rem;font-weight:700;color:rgba(255,255,255,.6);line-height:1.15;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .col-hint{text-align:center;color:rgba(255,255,255,.5);font-size:.72rem;font-weight:700}
+  .col-search{flex:1;min-width:0;background:#141928;border:1px solid rgba(255,255,255,.15);border-radius:22px;color:#fff;padding:11px 14px;font:inherit;font-size:.9rem;outline:none}
+  .col-search:focus{border-color:#ffcb05}
+  .col-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .col-tools .chips{flex:1;min-width:0;justify-content:flex-start}
+  /* Vente des doublons */
+  .dup-sum{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px;margin-top:10px;color:#fff;font-size:.82rem;font-weight:700;display:flex;flex-direction:column;gap:4px}
+  .dup-sum .ln{display:flex;justify-content:space-between;gap:10px}
+  .dup-sum .ln span:last-child{color:#ffcb05;white-space:nowrap}
+  .dup-sum .tot{border-top:1px solid rgba(255,255,255,.1);padding-top:6px;margin-top:2px;font-size:.92rem;font-weight:900}
+  .dup-prev{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0 2px}
+  .dup-prev .cg{width:52px;flex-shrink:0;cursor:default}
+  .sheet-note.warn{color:#ffb4b4}
+  .dup-go{margin-top:12px;width:100%;padding:14px}
+  .dup-go.confirm{background:#ff6b6b;color:#fff}
 
   /* --- MODAL ZOOM --- */
-  .modal{position:fixed;inset:0;background:rgba(5,8,15,.94);backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;z-index:1150;opacity:0;pointer-events:none;transition:opacity .25s}
+  .modal{position:fixed;inset:0;background:rgba(5,8,15,.94);backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:safe center;overflow-y:auto;padding:calc(10px + env(safe-area-inset-top)) 0 calc(10px + env(safe-area-inset-bottom));z-index:1150;opacity:0;pointer-events:none;transition:opacity .25s}
   .modal.show{opacity:1;pointer-events:auto}
-  .modal-card{height:min(476px,calc(100vh - 210px));width:auto;max-width:88vw;aspect-ratio:5/7;border-radius:16px;position:relative;transform:scale(.7);transition:transform .35s cubic-bezier(.34,1.56,.64,1);box-shadow:0 30px 60px rgba(0,0,0,.7),0 0 80px rgba(255,203,5,.1);overflow:hidden;border:2px solid rgba(255,255,255,.2);background:#1a1e2b;cursor:grab;touch-action:none}
+  .modal-card{height:min(476px,calc(100dvh - 330px));min-height:240px;width:auto;max-width:88vw;aspect-ratio:5/7;border-radius:16px;position:relative;transform:scale(.7);transition:transform .35s cubic-bezier(.34,1.56,.64,1);box-shadow:0 30px 60px rgba(0,0,0,.7),0 0 80px rgba(255,203,5,.1);overflow:hidden;border:2px solid rgba(255,255,255,.2);background:#1a1e2b;cursor:grab;touch-action:none}
   .modal.show .modal-card{transform:scale(1)}
   .modal-card.dragging{transition:none}
   .modal-card.t1{border-color:#c0c0ff}
@@ -129,6 +163,22 @@
   .price-line small{display:block;color:rgba(255,255,255,.5);font-weight:600;font-size:.7rem;margin-top:3px}
   .cm-link{display:inline-flex;align-items:center;gap:6px;background:#12306b;color:#fff;text-decoration:none;border-radius:22px;padding:10px 18px;font-weight:800;font-size:.82rem;border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 16px rgba(0,0,0,.4)}
   .cm-link:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .modal-row{display:flex;align-items:center;gap:4px;pointer-events:none;max-width:100vw}
+  .modal.show .modal-row>*{pointer-events:auto}
+  .modal-card{max-width:calc(100vw - 104px)}
+  .nav-arrow{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0}
+  .nav-arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .nav-arrow.off{visibility:hidden}
+  .nav-arrow:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .modal-title{text-align:center;color:#fff;display:flex;flex-direction:column;gap:2px}
+  .modal-title b{font-size:1.05rem;font-weight:900}
+  .modal-title small{font-size:.74rem;font-weight:700;color:rgba(255,255,255,.6)}
+  .modal-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%}
+  .modal-acts .ghost-btn{flex:1 1 auto;min-height:44px}
+  #favBtn.on{border-color:#ffcb05;color:#ffcb05;background:rgba(255,203,5,.12)}
+  .modal-card.missing img{filter:grayscale(1) brightness(.55)}
+  .miss-tag{position:absolute;left:10px;right:10px;top:50%;transform:translateY(-50%);text-align:center;background:rgba(10,14,23,.85);color:#fff;font-weight:800;font-size:.8rem;padding:8px;border-radius:10px;border:1px dashed rgba(255,255,255,.35);pointer-events:none}
+  #collection-view .chip{padding:9px 14px}
 
   /* Shader Holo (désactivé pour Magic : les règles de Scryfall interdisent de modifier les images) */
   .shine-layer{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:0;transition:opacity .3s;border-radius:14px;overflow:hidden}
@@ -139,20 +189,7 @@
   .shine-layer::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.35) 0%, transparent 60%);mix-blend-mode:overlay}
   @keyframes holo {0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 
-  /* Tiroir : barre d'outils et groupes */
   input{user-select:text;-webkit-user-select:text}
-  .inv-head{display:flex;align-items:center;gap:8px;padding:0 16px;margin-bottom:8px}
-  .inv-head .inventory-title{padding:0;white-space:nowrap}
-  .inv-search{flex:1;min-width:0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;color:#fff;padding:6px 10px;font:inherit;font-size:.8rem;outline:none}
-  .inv-search:focus{border-color:#ffcb05}
-  .tool-btn{flex-shrink:0;background:rgba(255,203,5,.12);border:1px solid rgba(255,203,5,.5);color:#ffcb05;border-radius:16px;padding:6px 10px;font:inherit;font-weight:800;font-size:.78rem;cursor:pointer;white-space:nowrap}
-  .tool-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
-  .tool-btn span:not(:empty){background:#ffcb05;color:#0a0e17;border-radius:8px;padding:0 5px;margin-left:3px;font-size:.65rem}
-  .inv-group{display:flex;flex-direction:column;gap:4px;flex-shrink:0;padding-right:10px;border-right:1px solid rgba(255,255,255,.08)}
-  .inv-group:last-child{border-right:none}
-  .inv-group-label{color:#ffcb05;font-size:.68rem;font-weight:800;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;letter-spacing:.3px;height:14px}
-  .inv-group-cards{display:flex;gap:8px}
-  .price-badge{position:absolute;top:3px;left:3px;background:rgba(10,14,23,.85);color:#7cffb2;font-size:.55rem;font-weight:800;padding:1px 4px;border-radius:6px;pointer-events:none}
 
   /* --- CHOIX DE L'EXTENSION --- */
   .set-btn{--acc:#ffcb05;flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;text-align:left;background:rgba(10,14,23,.92);border:1.5px solid rgba(255,203,5,.5);background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 22%,transparent),rgba(10,14,23,.92) 65%);border:1.5px solid color-mix(in srgb,var(--acc) 60%,transparent);border-radius:16px;padding:4px 12px 5px;cursor:pointer;font:inherit;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .1s}
@@ -198,7 +235,6 @@
   .shop-thumb{width:40px;height:56px;object-fit:cover;border-radius:4px;cursor:pointer}
   .hub-note{color:rgba(255,255,255,.5);font-size:.74rem;text-align:center;margin-top:10px}
   .banner{background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;font-weight:800;font-size:.8rem;border-radius:12px;padding:8px 12px;margin-top:8px;text-align:center}
-  .recycle-btn{flex:0 0 auto}
 
   /* --- PARAMÈTRES --- */
   .sheet-backdrop{position:fixed;inset:0;background:rgba(5,8,15,.8);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;z-index:1100;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
@@ -413,37 +449,45 @@
 
   <!-- Vue Collection -->
   <div id="collection-view">
-    <div class="chips" id="colGameChips" role="tablist" aria-label="Collection"></div>
-    <div class="collection-header">
-      <div class="binder-selector">
-        <select id="binderSelect" aria-label="Classeur actif"></select>
+    <section class="col-pane" id="paneHome" aria-label="Ma collection">
+      <div class="col-in">
+        <div class="col-head">
+          <h1>Ma collection</h1>
+          <button type="button" class="round-btn" id="colSearchBtn" aria-label="Chercher dans toutes mes cartes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+          <button type="button" class="round-btn plain" id="settingsBtn2" aria-label="Paramètres">⚙️</button>
+        </div>
+        <div class="chips" id="colGameChips" role="tablist" aria-label="Jeu"></div>
+        <div class="col-stats" id="colStats"></div>
+        <div class="col-sec"><h2>Ma vitrine</h2><span class="note" id="vitNote"></span></div>
+        <div class="vitrine" id="vitrine"></div>
+        <button type="button" class="sell-dupes" id="sellDupesBtn"><span class="ic" aria-hidden="true">💰</span><span><b>Vendre les doublons</b><small id="sellDupesSub"></small></span></button>
+        <div class="col-sec"><h2 id="setsTitle">Mes extensions</h2>
+          <select class="sort-sel" id="setSort" aria-label="Trier les extensions">
+            <option value="recent">Récentes</option><option value="pct">Les plus complètes</option><option value="count">Le plus de cartes</option><option value="name">Nom</option>
+          </select></div>
+        <div class="tiles" id="setTiles"></div>
       </div>
-      <div class="binder-actions">
-        <button type="button" class="action-btn" id="editBinderBtn" title="Renommer" aria-label="Renommer le classeur">✎</button>
-        <button type="button" class="add-binder-btn" id="addBinderBtn" title="Nouveau classeur" aria-label="Nouveau classeur">+</button>
-        <button type="button" class="action-btn" id="settingsBtn2" title="Paramètres" aria-label="Paramètres">⚙️</button>
+    </section>
+    <section class="col-pane" id="paneSet" hidden aria-label="Extension">
+      <div class="col-in" id="setBody"></div>
+    </section>
+    <section class="col-pane" id="paneSearch" hidden aria-label="Toutes mes cartes">
+      <div class="col-in">
+        <div class="col-head">
+          <button type="button" class="round-btn plain" id="searchBack" aria-label="Retour à la collection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <input type="search" class="col-search" id="colSearch" placeholder="Nom, extension ou numéro" aria-label="Chercher une carte" autocomplete="off">
+        </div>
+        <div class="chips" id="searchChips" role="tablist" aria-label="Jeu"></div>
+        <div class="col-tools">
+          <div class="chips" id="searchFilters"></div>
+          <select class="sort-sel" id="searchSort" aria-label="Trier les cartes">
+            <option value="recent">Récentes</option><option value="rarity">Rareté</option><option value="value">Valeur</option><option value="count">Quantité</option><option value="name">Nom</option><option value="ext">Extension</option>
+          </select>
+        </div>
+        <div class="col-sec"><h2 id="searchTitle">Toutes mes cartes</h2></div>
+        <div class="cgrid" id="searchGrid"></div>
       </div>
-    </div>
-    <div class="collection-stats" id="collectionStats"></div>
-
-    <div class="binder-container">
-      <div class="binder-grid" id="binderGrid"></div>
-    </div>
-
-    <div class="binder-controls">
-      <button type="button" class="page-btn" id="prevPage" aria-label="Page précédente" disabled>◀</button>
-      <div class="page-indicator" id="pageIndicator">Page 1 / 5</div>
-      <button type="button" class="page-btn" id="nextPage" aria-label="Page suivante">▶</button>
-    </div>
-
-    <div class="inventory-wrapper" id="inventoryWrapper">
-      <div class="inv-head">
-        <div class="inventory-title">Non classées <span id="invCount"></span></div>
-        <input type="search" id="invSearch" class="inv-search" placeholder="🔍 Rechercher" aria-label="Rechercher une carte" autocomplete="off">
-        <button type="button" class="tool-btn" id="sortBtn">⇅ Trier <span id="filterBadge"></span></button>
-      </div>
-      <div class="inventory" id="inventory"></div>
-    </div>
+    </section>
   </div>
 
   <!-- Vue Échanges (en ligne) -->
@@ -455,9 +499,9 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H3V6h18v12zM7 10h10v2H7z"/></svg>
       <span>Booster</span>
     </button>
-    <button type="button" class="nav-tab" id="tabCollection" aria-label="Classeur">
+    <button type="button" class="nav-tab" id="tabCollection" aria-label="Collection">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 9h-2v3h-2v-3h-2V9h2V6h2v3h2v2z"/></svg>
-      <span>Classeur</span>
+      <span>Collection</span>
     </button>
     <button type="button" class="nav-tab" id="tabOnline" aria-label="Échanges et enchères">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></svg>
@@ -472,17 +516,27 @@
 
   <!-- Modal -->
   <div class="modal" id="modal">
-    <div class="modal-card" id="modalCard">
-      <div class="loading" id="modalLoading">Chargement...</div>
-      <img id="modalImg" style="display:none" alt="Carte">
-      <div class="shine-layer" id="shineLayer"></div>
-      <div class="badge rarity-badge" id="rarityBadge" style="display:none"></div>
-      <div class="badge lang-badge" id="langBadge" style="display:none">FR</div>
-      <div class="close-hint">Glisse pour tourner · Touche le fond pour fermer</div>
+    <div class="modal-row">
+      <button type="button" class="nav-arrow" id="mPrev" aria-label="Carte précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="modal-card" id="modalCard">
+        <div class="loading" id="modalLoading">Chargement...</div>
+        <img id="modalImg" style="display:none" alt="Carte">
+        <div class="shine-layer" id="shineLayer"></div>
+        <div class="badge rarity-badge" id="rarityBadge" style="display:none"></div>
+        <div class="badge lang-badge" id="langBadge" style="display:none">FR</div>
+        <div class="miss-tag" id="missTag" hidden>Pas encore dans ta collection</div>
+        <div class="close-hint">Glisse pour tourner · Touche le fond pour fermer</div>
+      </div>
+      <button type="button" class="nav-arrow" id="mNext" aria-label="Carte suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="modal-info" id="modalInfo">
+      <div class="modal-title"><b id="mName"></b><small id="mSub"></small></div>
       <div class="price-line" id="priceLine"></div>
-      <button type="button" class="ghost-btn recycle-btn" id="recycleBtn" hidden></button>
+      <div class="modal-acts">
+        <button type="button" class="ghost-btn" id="favBtn" aria-pressed="false"></button>
+        <button type="button" class="ghost-btn" id="recycleBtn" hidden></button>
+        <button type="button" class="ghost-btn" id="aucBtn" hidden>🔨 Enchères</button>
+      </div>
       <a class="cm-link" id="cmLink" href="https://www.cardmarket.com/fr" target="_blank" rel="noopener noreferrer">🇫🇷 Voir les offres FR sur Cardmarket ↗</a>
     </div>
   </div>
@@ -525,19 +579,19 @@
         <li>Les <b>Éclats ✦</b> sont la monnaie du jeu. Ils se gagnent en jouant, jamais avec de l'argent réel.</li>
         <li>Touche ton solde en haut pour ouvrir la <b>boutique du jour</b>, renouvelée chaque nuit à minuit : booster en promo, lot de 3 boosters, carte vedette, boîte mystère.</li>
         <li><b>Série de connexion</b> : reviens chaque jour pour gagner de plus en plus d'Éclats ; au 7ᵉ jour, un booster est offert.</li>
-        <li><b>Page parfaite</b> : remplis une page de classeur avec 16 cartes d'une même extension pour gagner 50 ✦.</li>
       </ul></details>
       <details><summary>🎯 Objectifs et succès</summary><ul>
         <li>Touche 🎯 pour voir tes <b>3 objectifs du jour</b> (récompenses doublées le week-end). Réussis les trois pour un booster bonus.</li>
         <li>Les <b>succès</b> récompensent tes grandes étapes : nombre de boosters, cartes rares, collection…</li>
         <li>Une pastille rouge signale une récompense à récupérer.</li>
       </ul></details>
-      <details><summary>🗂️ Classeur et collection</summary><ul>
-        <li>Les cartes obtenues arrivent dans le tiroir <b>Non classées</b>, en bas de l'onglet Classeur.</li>
-        <li>Appuie longuement sur une carte puis fais-la glisser pour la ranger ; glisse le classeur vers la gauche ou la droite pour tourner les pages.</li>
-        <li><b>⇅ Trier</b> : tri par extension, valeur, rareté, quantité… et rangement automatique du classeur.</li>
-        <li>Le zoom d'une carte affiche son <b>prix Cardmarket</b> et un lien vers les offres en français.</li>
-        <li><b>Recycler</b> un doublon le transforme en Éclats (2 à 150 ✦ selon la rareté).</li>
+      <details><summary>🗂️ Ta collection</summary><ul>
+        <li>Les cartes obtenues se rangent toutes seules dans l'onglet <b>Collection</b>, extension par extension.</li>
+        <li>Touche une extension pour voir <b>toutes ses cartes</b> dans l'ordre : en couleur celles que tu as, en pointillé celles qui te manquent. Filtre par <b>Possédées</b>, <b>Manquantes</b>, <b>Doublons</b> ou par rareté.</li>
+        <li>Touche une carte pour la voir en grand, passer à la suivante avec les flèches et voir son <b>prix Cardmarket</b>.</li>
+        <li>⭐ <b>Vitrine</b> : mets jusqu'à 10 cartes préférées en avant en haut de ta collection.</li>
+        <li><b>Vendre</b> un doublon le transforme en Éclats (2 à 150 ✦ selon la rareté). <b>Vendre les doublons</b> les vend en une fois : choisis les jeux, les raretés et combien d'exemplaires garder.</li>
+        <li>🔍 cherche une carte parmi toutes celles que tu possèdes.</li>
       </ul></details>
       <details><summary>🤝 Échanges entre joueurs</summary><ul>
         <li>Onglet <b>Échanges</b> : crée ton compte (e-mail + mot de passe) et choisis un pseudo.</li>
@@ -611,30 +665,8 @@
     </div>
   </div>
 
-  <!-- Trier et filtrer -->
-  <div class="sheet-backdrop" id="sortSheet">
-    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sortTitle">
-      <h2 id="sortTitle">Trier et filtrer</h2>
-      <div class="opt"><span>Trier par</span><select class="sheet-select" id="sortBy" aria-label="Trier par"></select></div>
-      <div class="opt"><span>Ordre</span>
-        <div class="seg" id="sortDir" role="radiogroup" aria-label="Ordre"><button type="button" data-v="0" role="radio">Normal</button><button type="button" data-v="1" role="radio">Inversé</button></div>
-      </div>
-      <div class="opt"><span>Regrouper</span>
-        <div class="seg" id="sortGroup" role="radiogroup" aria-label="Regrouper"><button type="button" data-v="none" role="radio">Non</button><button type="button" data-v="ext" role="radio">Extension</button><button type="button" data-v="rarity" role="radio">Rareté</button></div>
-      </div>
-      <div class="opt-block"><span>Raretés</span><div class="chips wrap" id="fRarity"></div></div>
-      <div class="opt-block"><span>Extensions</span><div class="chips wrap" id="fSets"></div></div>
-      <label class="opt"><span>Seulement les doublons</span><input type="checkbox" class="switch" id="fDupes"></label>
-      <div class="sheet-actions">
-        <button type="button" class="ghost-btn" id="fReset">↺ Réinitialiser</button>
-        <button type="button" class="ghost-btn" id="arrangeBtn">📥 Ranger le classeur</button>
-        <button type="button" class="ghost-btn danger" id="clearBtn">📤 Vider le classeur</button>
-        <button type="button" class="ghost-btn" id="recycleAllBtn">♻️ Recycler tous les doublons</button>
-      </div>
-      <p class="sheet-note">« Ranger le classeur » remplace le contenu du classeur actif par toutes les cartes qui correspondent aux filtres, dans l'ordre du tri. « Vider » remet toutes ses cartes dans le tiroir.</p>
-      <button type="button" class="btn" id="sortClose">OK</button>
-    </div>
-  </div>
+  <!-- Vendre les doublons -->
+  <div class="sheet-backdrop" id="dupSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dupTitle" id="dupBody"></div></div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
@@ -1121,7 +1153,7 @@
   //  COLLECTION + SAUVEGARDE
   // =====================================================================
   const MIN_PAGES = 5, MAX_PAGES = 300;
-  const store = { game: 'pokemon', sets: {}, games: {}, settings: { ...DEFAULT_SETTINGS }, view: {} };
+  const store = { game: 'pokemon', sets: {}, games: {}, settings: { ...DEFAULT_SETTINGS }, view: {}, fav: [] };
   const emptyPage = () => new Array(16).fill(null);
   const newBinder = name => ({ name, pages: Array.from({ length: MIN_PAGES }, emptyPage) });
   function gcol(gid) {
@@ -1137,7 +1169,7 @@
     for (const [gid, c] of Object.entries(store.games)) {
       games[gid] = { cards: [...c.cards.values()].map(e => [e.uid, e.count, e.r, e.t, e.n, e.v, e.at || 0, e.p ?? null, e.cur || '', e.pAt || 0, e.cm || '', e.ne || '']), binders: c.binders, active: c.activeBinderIndex };
     }
-    if (!lsSet(STORAGE_KEY, { v: SAVE_VERSION, game: store.game, sets: store.sets, mixDefault: true, autoFlipDefault: true, settings: store.settings, view: store.view, eco: store.eco, games })) {
+    if (!lsSet(STORAGE_KEY, { v: SAVE_VERSION, game: store.game, sets: store.sets, mixDefault: true, autoFlipDefault: true, settings: store.settings, view: store.view, eco: store.eco, fav: store.fav, games })) {
       storageOK = false;
       showToast('⚠️ Sauvegarde impossible sur ce navigateur', 3500);
     }
@@ -1228,6 +1260,7 @@
       const a = g.active | 0;
       c.activeBinderIndex = a >= 0 && a < c.binders.length ? a : 0;
     }
+    if (Array.isArray(data.fav)) store.fav = [...new Set(data.fav.filter(u => typeof u === 'string' && GAMES[gidOf(u)] && gcol(gidOf(u)).cards.has(u)))].slice(0, 10);
   }
   function addToCollection(card) {
     const c = gcol(gidOf(card.uid));
@@ -1313,10 +1346,7 @@
   const modalLoading = $('modalLoading'), shineLayer = $('shineLayer'), langBadge = $('langBadge'), rarityBadge = $('rarityBadge');
   const boosterView = $('booster-view'), collectionView = $('collection-view');
   const tabBooster = $('tabBooster'), tabCollection = $('tabCollection');
-  const binderGrid = $('binderGrid'), prevBtn = $('prevPage'), nextBtn = $('nextPage'), pageIndicator = $('pageIndicator');
-  const inventoryEl = $('inventory'), inventoryWrapper = $('inventoryWrapper'), collectionStats = $('collectionStats');
-  const toastEl = $('toast'), binderSelect = $('binderSelect'), addBinderBtn = $('addBinderBtn'), editBinderBtn = $('editBinderBtn');
-  const invCount = $('invCount'), filterBadge = $('filterBadge'), invSearch = $('invSearch');
+  const toastEl = $('toast');
 
   let toastTimer = 0;
   function showToast(msg, ms = 2000) {
@@ -2240,21 +2270,38 @@
   });
 
   // =====================================================================
-  //  CLASSEUR
+  //  COLLECTION : accueil (vitrine, extensions), une extension, recherche
   // =====================================================================
-  let colGame = 'pokemon';
-  let currentPage = 0;
-  let selectedId = null;
-  const ccol = () => gcol(colGame);
-  const activeBinder = () => ccol().binders[ccol().activeBinderIndex];
+  const COLUI_KEY = 'boosterclub-colui';
+  const colUI = (() => {
+    const d = { game: 'all', sort: 'recent', ssort: 'recent', sell: null };
+    try {
+      const x = JSON.parse(localStorage.getItem(COLUI_KEY));
+      if (x && typeof x === 'object') {
+        if (x.game === 'all' || GAMES[x.game]) d.game = x.game;
+        if (['recent', 'pct', 'count', 'name'].includes(x.sort)) d.sort = x.sort;
+        if (['recent', 'rarity', 'value', 'count', 'name', 'ext'].includes(x.ssort)) d.ssort = x.ssort;
+        if (x.sell && typeof x.sell === 'object') d.sell = x.sell;
+      }
+    } catch (e) { /* rien d'enregistré */ }
+    return d;
+  })();
+  const saveColUI = () => { try { localStorage.setItem(COLUI_KEY, JSON.stringify(colUI)); } catch (e) { /* stockage plein */ } };
+  let colGame = colUI.game;              // 'all' ou un jeu
+  const scopeGames = () => (colGame === 'all' ? GAME_IDS : [colGame]);
+  const pane = { name: 'home', gid: null, set: null, tab: 'all', rar: '', q: '', sgame: 'all', dupOnly: false };
+  const FAV_MAX = 10;
+  const isFav = uid => store.fav.includes(uid);
+  const paneHome = $('paneHome'), paneSet = $('paneSet'), paneSearch = $('paneSearch'), setBody = $('setBody');
+  const colStats = $('colStats'), vitrineEl = $('vitrine'), vitNote = $('vitNote'), setTiles = $('setTiles'), setSort = $('setSort'), setsTitle = $('setsTitle');
+  const sellDupesBtn = $('sellDupesBtn'), sellDupesSub = $('sellDupesSub');
+  const colSearch = $('colSearch'), searchChips = $('searchChips'), searchFilters = $('searchFilters'), searchSort = $('searchSort'), searchGrid = $('searchGrid'), searchTitle = $('searchTitle');
+  const SVG_BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  const svgEl = html => { const t = document.createElement('template'); t.innerHTML = html; return t.content.firstChild; };
 
-  // ---------- Tri, regroupement, filtres ----------
-  const SORTS = { ext: 'Extension et numéro', rarity: 'Rareté', count: 'Quantité', value: 'Valeur', name: 'Nom', recent: 'Obtenues récemment' };
-  const GROUPS = ['none', 'ext', 'rarity'];
-  const viewOf = gid => store.view[gid] || (store.view[gid] = { sort: 'ext', rev: false, group: 'ext', rarities: [], sets: [], dupes: false });
-  let searchText = '';
-  const setOf = uid => { const id = uid.slice(uid.indexOf(':') + 1); const i = id.lastIndexOf('-'); return i > 0 ? id.slice(0, i) : id; };
-  const numOf = uid => { const id = uid.slice(uid.indexOf(':') + 1); return id.slice(id.lastIndexOf('-') + 1); };
+  // Riftbound : identifiant « unl-193-298 » (extension-numéro-total) ; les autres : « extension-numéro »
+  const setOf = uid => { const id = uid.slice(uid.indexOf(':') + 1); const i = gidOf(uid) === 'riftbound' ? id.indexOf('-') : id.lastIndexOf('-'); return i > 0 ? id.slice(0, i) : id; };
+  const numOf = uid => { const id = uid.slice(uid.indexOf(':') + 1); return gidOf(uid) === 'riftbound' ? (id.split('-')[1] || id) : id.slice(id.lastIndexOf('-') + 1); };
   function setName(gid, code) {
     const list = setsMem.get(gid);
     const f = list && list.find(s => s.code === code);
@@ -2262,52 +2309,14 @@
   }
   function setRanker(gid) {
     const m = new Map((setsMem.get(gid) || []).map((s, i) => [s.code, i]));
-    return code => m.has(code) ? m.get(code) : 1e6;
+    return code => (m.has(code) ? m.get(code) : 1e6);
   }
   const collator = new Intl.Collator('fr', { numeric: true, sensitivity: 'base' });
   const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  const fmtPrice = (p, cur) => p == null ? '' : new Intl.NumberFormat('fr-FR', { style: 'currency', currency: cur === '$' ? 'USD' : 'EUR', maximumFractionDigits: p < 100 ? 2 : 0 }).format(p);
-  const activeFilterCount = gid => { const v = viewOf(gid); return (v.rarities.length ? 1 : 0) + (v.sets.length ? 1 : 0) + (v.dupes ? 1 : 0); };
+  const fmtPrice = (p, cur) => (p == null ? '' : new Intl.NumberFormat('fr-FR', { style: 'currency', currency: cur === '$' ? 'USD' : 'EUR', maximumFractionDigits: p < 100 ? 2 : 0 }).format(p));
+  const rarLabel = (gid, r) => GAMES[gid].labels[r] || r;
 
-  function filteredSorted(gid, list) {
-    const v = viewOf(gid);
-    const q = norm(searchText.trim());
-    const out = list.filter(e =>
-      (!v.rarities.length || v.rarities.includes(e.r)) &&
-      (!v.sets.length || v.sets.includes(setOf(e.uid))) &&
-      (!v.dupes || e.count > 1) &&
-      (!q || norm(e.n).includes(q) || norm(setName(gid, setOf(e.uid))).includes(q) || norm(numOf(e.uid)) === q));
-    const rank = setRanker(gid);
-    const byExt = (a, b) => rank(setOf(a.uid)) - rank(setOf(b.uid)) || collator.compare(setOf(a.uid), setOf(b.uid)) || collator.compare(numOf(a.uid), numOf(b.uid));
-    const cmp = {
-      ext: byExt,
-      rarity: (a, b) => b.t - a.t || collator.compare(a.r, b.r) || byExt(a, b),
-      count: (a, b) => b.count - a.count || byExt(a, b),
-      value: (a, b) => (b.p ?? -1) - (a.p ?? -1) || byExt(a, b),
-      name: (a, b) => collator.compare(a.n, b.n) || byExt(a, b),
-      recent: (a, b) => (b.at || 0) - (a.at || 0) || byExt(a, b),
-    }[v.sort] || byExt;
-    out.sort(cmp);
-    if (v.rev) {
-      out.reverse();
-      if (v.sort === 'value') { const known = out.filter(e => e.p != null); return known.concat(out.filter(e => e.p == null)); } // sans prix : toujours à la fin
-    }
-    return out;
-  }
-  // Regroupe sans casser l'ordre : chaque groupe apparaît à la place de sa première carte
-  function groupList(gid, list) {
-    const v = viewOf(gid);
-    if (v.group === 'none') return [{ key: '', label: '', items: list }];
-    const map = new Map();
-    for (const e of list) {
-      const key = v.group === 'ext' ? setOf(e.uid) : e.r;
-      if (!map.has(key)) map.set(key, { key, label: v.group === 'ext' ? setName(gid, key) : (GAMES[gid].labels[key] || key), items: [] });
-      map.get(key).items.push(e);
-    }
-    return [...map.values()];
-  }
-
-  // Prix : Magic et Lorcana les ont dans leur liste ; Pokémon carte par carte (TCGdex, Cardmarket)
+  // Prix : Magic, Lorcana… les ont dans leur liste ; Pokémon carte par carte (TCGdex, Cardmarket)
   const PRICE_TTL = 7 * 24 * 3600e3;
   let pricing = null;
   function ensurePrices(gid) {
@@ -2342,438 +2351,436 @@
               const x = m.get(e.uid);
               e.p = x && x.p != null ? x.p : null; e.cur = (x && x.cur) || ''; e.pAt = Date.now();
             }
-          } catch (err) {}
+          } catch (err) { /* extension indisponible */ }
         }
       }
       save();
-    })().finally(() => { pricing = null; if (colGame === gid) refreshCollectionUI(); });
+    })().finally(() => { pricing = null; refreshCollectionUI(); });
     return pricing;
   }
+  async function ensurePricesFor(games) { for (const g of games) { try { await ensurePrices(g); } catch (e) { /* on continue */ } } }
 
-  function updateCollectionStats() {
-    const c = ccol();
-    let total = 0, value = 0, cur = '';
-    for (const e of c.cards.values()) { total += e.count; if (e.p != null) { value += e.p * e.count; cur = cur || e.cur; } }
-    let txt = `${plural(c.cards.size, 'carte')} différente${c.cards.size > 1 ? 's' : ''} · ${total} au total`;
-    const set = store.sets[colGame];
-    const pool = set && set !== MIX && poolMem.get(`${colGame}|${set}`);
-    if (pool) {
-      const owned = pool.filter(p => c.cards.has(p.uid)).length;
-      txt += ` · ${setLabel(colGame) || set} : ${owned}/${pool.length}`;
-    }
-    if (value > 0) txt += ` · ≈ ${fmtPrice(value, cur)}`;
-    collectionStats.textContent = txt;
+  // ---------- Listes complètes des extensions (chargées en arrière-plan, 2 à la fois) ----------
+  const poolQueue = [], poolFailed = new Set();
+  let poolRunning = 0, poolRenderT = 0;
+  function wantPool(gid, set) {
+    const key = `${gid}|${set}`;
+    if (poolMem.has(key) || poolFailed.has(key) || poolQueue.includes(key)) return;
+    poolQueue.push(key);
+    pumpPools();
   }
-  function binderIdSet() {
-    const set = new Set();
-    for (const page of activeBinder().pages) for (const id of page) if (id) set.add(id);
-    return set;
-  }
-  function addCountBadge(el, e) {
-    if (e && e.count > 1) {
-      const badge = document.createElement('span');
-      badge.className = 'count-badge';
-      badge.textContent = `×${e.count}`;
-      el.appendChild(badge);
-    }
-  }
-  function addPriceBadge(el, e) {
-    if (e && e.p != null) {
-      const badge = document.createElement('span');
-      badge.className = 'price-badge';
-      badge.textContent = fmtPrice(e.p, e.cur);
-      el.appendChild(badge);
+  function pumpPools() {
+    while (poolRunning < 2 && poolQueue.length) {
+      const key = poolQueue.shift();
+      if (poolMem.has(key)) continue;
+      const [gid, set] = key.split('|');
+      poolRunning++;
+      getPool(gid, set).catch(() => { poolFailed.add(key); }).finally(() => {
+        poolRunning--;
+        clearTimeout(poolRenderT);
+        poolRenderT = setTimeout(() => { if (pane.name === 'home' && collectionView.classList.contains('active')) renderHome(); checkAchievements(); }, 300);
+        pumpPools();
+      });
     }
   }
 
-  function updateInventoryUI() {
-    const keepScroll = inventoryEl.scrollLeft;
-    inventoryEl.textContent = '';
-    const c = ccol();
-    const v = viewOf(colGame);
-    const nf = activeFilterCount(colGame);
-    filterBadge.textContent = nf ? String(nf) : '';
-    const empty = msg => { const d = document.createElement('div'); d.className = 'inventory-empty'; d.textContent = msg; inventoryEl.appendChild(d); };
-    if (c.cards.size === 0) { invCount.textContent = ''; empty(`Ouvre des boosters ${GAMES[colGame].name} pour remplir ta collection`); return; }
-    const placed = binderIdSet();
-    const all = [...c.cards.values()].filter(e => !placed.has(e.uid));
-    const list = filteredSorted(colGame, all);
-    invCount.textContent = list.length === all.length ? `(${all.length})` : `(${list.length} / ${all.length})`;
-    if (!all.length) { empty('Toutes tes cartes sont classées !'); return; }
-    if (!list.length) { empty('Aucune carte ne correspond à la recherche ou aux filtres'); return; }
-    if (selectedId && !list.some(e => e.uid === selectedId)) selectedId = null;
-    for (const g of groupList(colGame, list)) {
-      const groupEl = document.createElement('div');
-      groupEl.className = 'inv-group';
-      if (g.label) {
-        const lab = document.createElement('div');
-        lab.className = 'inv-group-label';
-        lab.textContent = `${g.label} · ${g.items.length}`;
-        groupEl.appendChild(lab);
+  // Une ligne par extension entamée
+  function setGroups(games) {
+    const out = [];
+    for (const gid of games) {
+      const c = gcol(gid), by = new Map();
+      for (const e of c.cards.values()) {
+        const s = setOf(e.uid);
+        let g = by.get(s);
+        if (!g) by.set(s, g = { gid, set: s, owned: 0, dupes: 0, at: 0 });
+        g.owned++; g.dupes += e.count - 1; g.at = Math.max(g.at, e.at || 0);
       }
-      const row = document.createElement('div');
-      row.className = 'inv-group-cards';
-      for (const e of g.items) {
-        const div = document.createElement('div');
-        div.className = `inv-card t${e.t}` + (e.uid === selectedId ? ' selected' : '');
-        div.title = e.n;
-        div.appendChild(cardImgEl(e));
-        addCountBadge(div, e);
-        if (v.sort === 'value') addPriceBadge(div, e);
-        div.addEventListener('pointerdown', ev => startPointer(ev, { from: 'inv', id: e.uid }));
-        row.appendChild(div);
+      for (const g of by.values()) {
+        const key = `${gid}|${g.set}`, pool = poolMem.get(key);
+        g.total = pool ? pool.length : 0;
+        g.have = pool ? pool.filter(p => c.cards.has(p.uid)).length : g.owned;
+        g.failed = !pool && poolFailed.has(key);
+        g.name = setName(gid, g.set);
+        if (!pool) wantPool(gid, g.set);
+        out.push(g);
       }
-      groupEl.appendChild(row);
-      inventoryEl.appendChild(groupEl);
     }
-    inventoryEl.scrollLeft = keepScroll;
+    const pct = g => (g.total ? g.have / g.total : -1);
+    const cmp = {
+      recent: (a, b) => b.at - a.at,
+      pct: (a, b) => pct(b) - pct(a) || b.have - a.have,
+      count: (a, b) => b.owned - a.owned,
+      name: (a, b) => collator.compare(a.name, b.name),
+    }[colUI.sort] || ((a, b) => b.at - a.at);
+    return out.sort((a, b) => cmp(a, b) || collator.compare(a.name, b.name));
   }
 
-  const pageCount = () => activeBinder().pages.length;
-  const pageHasCards = i => activeBinder().pages[i].some(Boolean);
-  function renderBinderPage(dir) {
-    binderGrid.textContent = '';
-    binderGrid.classList.toggle('placing', !!selectedId);
-    const c = ccol();
-    if (currentPage >= pageCount()) currentPage = pageCount() - 1;
-    const page = activeBinder().pages[currentPage];
-    const showPrice = viewOf(colGame).sort === 'value';
-    for (let i = 0; i < 16; i++) {
-      const id = page[i];
-      const e = id && c.cards.get(id);
-      const slot = document.createElement('div');
-      slot.className = 'binder-slot';
-      slot.dataset.index = i;
-      if (e) {
-        slot.title = e.n;
-        slot.appendChild(cardImgEl(e));
-        addCountBadge(slot, e);
-        if (showPrice) addPriceBadge(slot, e);
-        if (ptr.active && ptr.src && ptr.src.from === 'binder' && ptr.src.page === currentPage && ptr.src.slot === i) slot.classList.add('drag-source');
-        slot.addEventListener('pointerdown', ev => startPointer(ev, { from: 'binder', page: currentPage, slot: i, id }));
-      } else {
-        slot.addEventListener('pointerdown', ev => startPointer(ev, { from: 'empty', page: currentPage, slot: i }));
-      }
-      binderGrid.appendChild(slot);
+  // ---------- Images au fil du défilement ----------
+  const lazyIO = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const en of entries) if (en.isIntersecting) { lazyIO.unobserve(en.target); const f = en.target._load; en.target._load = null; if (f) f(); }
+  }, { rootMargin: '400px 0px' }) : null;
+  function lazyImg(el, card) {
+    el._load = () => el.prepend(cardImgEl(card));
+    if (lazyIO) lazyIO.observe(el); else { el._load(); el._load = null; }
+  }
+  function cardTile(card, count, onOpen, no, showVal) {
+    const owned = count > 0;
+    const b = h('button', { type: 'button', class: owned ? `cg t${card.t}` : 'cg miss', 'aria-label': `${card.n}${owned ? (count > 1 ? `, ${count} exemplaires` : '') : ', pas encore obtenue'}`, onclick: onOpen });
+    if (owned) {
+      lazyImg(b, card);
+      if (count > 1) b.append(h('span', { class: 'qty' }, '×' + count));
+      if (isFav(card.uid)) b.append(h('span', { class: 'fav', 'aria-hidden': 'true' }, '★'));
+      if (showVal && card.p != null) b.append(h('span', { class: 'val' }, fmtPrice(card.p, card.cur)));
+    } else {
+      b.append(h('span', { class: 'ph' }, h('b', null, no ? '#' + no : '?'), h('span', null, card.n)));
     }
-    const last = currentPage === pageCount() - 1;
-    pageIndicator.innerHTML = '';
-    pageIndicator.append(`Page ${currentPage + 1} / ${pageCount()}`);
-    const small = document.createElement('small');
-    small.textContent = last && pageHasCards(currentPage) ? '▶ ajoute une page' : 'glisse ◀ ▶ pour tourner';
-    pageIndicator.appendChild(small);
-    prevBtn.disabled = currentPage === 0;
-    nextBtn.disabled = last && (!pageHasCards(currentPage) || pageCount() >= MAX_PAGES);
-    if (dir) {
-      binderGrid.classList.remove('in-r', 'in-l');
-      void binderGrid.offsetWidth;
-      binderGrid.classList.add(dir > 0 ? 'in-r' : 'in-l');
+    return b;
+  }
+
+  // ---------- Panneaux ----------
+  function showPane(name) {
+    pane.name = name;
+    paneHome.hidden = name !== 'home';
+    paneSet.hidden = name !== 'set';
+    paneSearch.hidden = name !== 'search';
+  }
+  function gameChips(container, active, onPick) {
+    container.textContent = '';
+    for (const gid of ['all', ...GAME_IDS]) {
+      const on = gid === active;
+      container.append(h('button', { type: 'button', role: 'tab', class: 'chip' + (on ? ' active' : ''), 'aria-selected': on ? 'true' : 'false', onclick: () => onPick(gid) }, gid === 'all' ? 'Tous' : GAMES[gid].name));
     }
   }
-  function turnPage(dir) {
-    const next = currentPage + dir;
-    if (next < 0) return false;
-    if (next >= pageCount()) {
-      // au-delà de la dernière page : on en ajoute une si la dernière contient déjà des cartes
-      if (dir > 0 && pageHasCards(currentPage) && pageCount() < MAX_PAGES) { activeBinder().pages.push(emptyPage()); save(); }
-      else return false;
+  function selectColGame(gid) {
+    colGame = gid === 'all' || GAMES[gid] ? gid : 'all';
+    colUI.game = colGame; saveColUI();
+    for (const g of scopeGames()) if (!setsMem.has(g)) getSets(g).then(() => { if (pane.name === 'home') renderHome(); }, () => {});
+    renderHome();
+    sfx.tap();
+  }
+
+  function stat(value, label, cls) { return h('div', { class: 'stat' }, h('b', { class: cls || null }, value), h('small', null, label)); }
+  function valueText(games) {
+    const sums = { '€': 0, '$': 0 };
+    for (const gid of games) for (const e of gcol(gid).cards.values()) if (e.p != null) sums[e.cur === '$' ? '$' : '€'] += e.p * e.count;
+    const parts = [];
+    if (sums['€'] > 0) parts.push(fmtPrice(sums['€'], '€'));
+    if (sums['$'] > 0) parts.push(fmtPrice(sums['$'], '$'));
+    return parts.length ? parts.join(' + ') : '—';
+  }
+  function dupesTotal(games) { let n = 0; for (const gid of games) for (const e of gcol(gid).cards.values()) n += e.count - 1; return n; }
+
+  function renderHome() {
+    const games = scopeGames();
+    gameChips(colGameChips, colGame, selectColGame);
+    let uniq = 0;
+    for (const gid of games) uniq += gcol(gid).cards.size;
+    const groups = setGroups(games);
+    let have = 0, tot = 0;
+    for (const g of groups) if (g.total) { have += g.have; tot += g.total; }
+    colStats.textContent = '';
+    colStats.append(
+      stat(new Intl.NumberFormat('fr-FR').format(uniq), uniq > 1 ? 'cartes uniques' : 'carte unique'),
+      stat(tot ? `${Math.floor(100 * have / tot)} %` : '—', 'complétion', 'g'),
+      stat(valueText(games), 'valeur estimée', 'y'));
+    renderVitrine();
+    const dupes = dupesTotal(GAME_IDS);
+    sellDupesBtn.disabled = !dupes;
+    sellDupesSub.textContent = dupes ? `${plural(dupes, 'doublon')} en tout · choisis les jeux et les raretés` : 'Aucun doublon pour le moment';
+    setSort.value = colUI.sort;
+    setsTitle.textContent = groups.length ? `Mes extensions (${groups.length})` : 'Mes extensions';
+    setTiles.textContent = '';
+    if (!groups.length) {
+      setTiles.append(h('div', { class: 'col-empty' }, `Tu n'as encore aucune carte${colGame === 'all' ? '' : ' ' + GAMES[colGame].name}.`, h('br'), 'Ouvre des boosters pour commencer ta collection !',
+        h('br'), h('button', { type: 'button', class: 'on-primary', onclick: () => showBooster() }, 'Ouvrir un booster')));
+      return;
     }
-    currentPage = next;
-    renderBinderPage(dir);
-    sfx.page();
+    for (const g of groups) {
+      const th = GAMES[g.gid].theme;
+      const pct = g.total ? Math.min(100, Math.round(100 * g.have / g.total)) : 0;
+      const bar = h('div', { class: 'pbar' + (!g.total && !g.failed ? ' load' : '') }, h('i', { class: pct >= 60 ? 'hi' : null, style: `width:${pct}%` }));
+      const count = g.total ? `${g.have} / ${g.total}` : `${g.owned} carte${g.owned > 1 ? 's' : ''}`;
+      const sub = [colGame === 'all' ? GAMES[g.gid].name : '', g.total ? `${pct} %` : (g.failed ? 'liste indisponible' : 'chargement…'), g.dupes ? `${g.dupes} doublon${g.dupes > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
+      const chev = svgEl('<svg class="tile-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>');
+      setTiles.append(h('button', { type: 'button', class: 'tile', onclick: () => openSet(g.gid, g.set) },
+        h('span', { class: 'tile-logo', style: `background:linear-gradient(145deg,${th.band},${th.g[2]})`, 'aria-hidden': 'true' }, g.set.slice(0, 7)),
+        h('span', { class: 'tile-main' },
+          h('span', { class: 'tile-top' }, h('span', { class: 'tile-name' }, g.name), h('span', { class: 'tile-count' }, count)),
+          bar,
+          h('span', { class: 'tile-sub' }, sub)),
+        chev));
+    }
+  }
+
+  function renderVitrine() {
+    store.fav = store.fav.filter(u => ownedCount(u) > 0);
+    const favs = store.fav.map(ownedEntry).filter(Boolean);
+    vitNote.textContent = favs.length ? `${favs.length} / ${FAV_MAX}` : 'touche ☆ sur une carte';
+    vitrineEl.textContent = '';
+    favs.forEach((e, i) => {
+      const b = h('button', { type: 'button', class: 'vit full', 'aria-label': `${e.n}, dans ta vitrine`, onclick: () => openModal(e, { list: favs, i }) });
+      b.append(cardImgEl(e));
+      vitrineEl.append(b);
+    });
+    const slots = favs.length < 5 ? 5 : favs.length < FAV_MAX ? 10 : FAV_MAX;
+    for (let i = favs.length; i < slots; i++) {
+      vitrineEl.append(h('button', { type: 'button', class: 'vit', 'aria-label': 'Emplacement libre : choisis une carte', onclick: () => { openSearch(); showToast('Touche une carte puis ☆ Vitrine pour l\'ajouter', 3000); } }, '+'));
+    }
+  }
+
+  // ---------- Une extension ----------
+  function setCards(gid, set) {
+    const c = gcol(gid), pool = poolMem.get(`${gid}|${set}`) || [];
+    const seen = new Set();
+    const list = pool.map((p, i) => { seen.add(p.uid); const e = c.cards.get(p.uid); return { card: e || p, count: e ? e.count : 0, idx: i }; });
+    for (const e of c.cards.values()) if (setOf(e.uid) === set && !seen.has(e.uid)) list.push({ card: e, count: e.count, idx: 1e6 });
+    if (gid === 'yugioh') list.sort((a, b) => a.idx - b.idx || collator.compare(a.card.n, b.card.n));
+    else list.sort((a, b) => collator.compare(numOf(a.card.uid), numOf(b.card.uid)) || a.idx - b.idx);
+    list.forEach((x, i) => { x.no = gid === 'yugioh' ? String(i + 1) : numOf(x.card.uid); });
+    return list;
+  }
+  async function openSet(gid, set) {
+    Object.assign(pane, { gid, set, tab: 'all', rar: '' });
+    showPane('set');
+    paneSet.scrollTop = 0;
+    renderSet();
+    sfx.tap();
+    const key = `${gid}|${set}`;
+    if (!poolMem.has(key)) {
+      try { await getPool(gid, set); } catch (e) { poolFailed.add(key); }
+      if (pane.name === 'set' && pane.gid === gid && pane.set === set) renderSet();
+    }
+  }
+  function renderSet() {
+    const { gid, set } = pane;
+    const key = `${gid}|${set}`, pool = poolMem.get(key), loading = !pool && !poolFailed.has(key);
+    const list = setCards(gid, set);
+    const have = list.filter(x => x.count).length, dupes = list.reduce((n, x) => n + Math.max(0, x.count - 1), 0);
+    const total = pool ? list.length : 0;
+    const pct = total ? Math.floor(100 * have / total) : 0;
+    setBody.textContent = '';
+    const back = h('button', { type: 'button', class: 'round-btn plain', 'aria-label': 'Retour à la collection', onclick: () => { showPane('home'); renderHome(); sfx.tap(); } });
+    back.append(svgEl(SVG_BACK));
+    setBody.append(h('div', { class: 'set-head' }, back,
+      h('div', { class: 'set-title' }, h('h1', null, setName(gid, set)), h('small', null, `${GAMES[gid].name} · ${set.toUpperCase()}`)),
+      h('div', { class: 'set-pct' }, h('b', null, total ? `${pct} %` : '—'), h('small', null, total ? `${have} / ${total}` : `${have} carte${have > 1 ? 's' : ''}`))));
+    setBody.append(h('div', { class: 'pbar big' + (loading ? ' load' : '') }, h('i', { class: pct >= 60 ? 'hi' : null, style: `width:${pct}%` })));
+    const counts = { all: list.length, own: have, miss: list.filter(x => !x.count).length, dup: list.filter(x => x.count > 1).length };
+    const tabs = h('div', { class: 'seg tabs4', role: 'radiogroup', 'aria-label': 'Afficher' });
+    for (const [id, label] of [['all', 'Toutes'], ['own', 'Possédées'], ['miss', 'Manquantes'], ['dup', 'Doublons']]) {
+      const on = pane.tab === id;
+      tabs.append(h('button', { type: 'button', role: 'radio', class: on ? 'on' : null, 'aria-checked': on ? 'true' : 'false', onclick: () => { pane.tab = id; sfx.tap(); renderSet(); } },
+        label, h('small', null, id === 'miss' && !total ? '…' : String(counts[id]))));
+    }
+    setBody.append(tabs);
+    // raretés de l'extension, de la plus courante à la plus rare
+    const rar = new Map();
+    for (const x of list) if (!rar.has(x.card.r)) rar.set(x.card.r, x.card.t);
+    if (rar.size > 1) {
+      const chips = h('div', { class: 'chips', style: 'justify-content:flex-start' });
+      const chip = (r, label) => { const on = pane.rar === r; return h('button', { type: 'button', class: 'chip' + (on ? ' active' : ''), 'aria-pressed': on ? 'true' : 'false', onclick: () => { pane.rar = on && r ? '' : r; sfx.tap(); renderSet(); } }, label); };
+      chips.append(chip('', 'Toutes raretés'));
+      [...rar.entries()].sort((a, b) => a[1] - b[1] || collator.compare(rarLabel(gid, a[0]), rarLabel(gid, b[0]))).forEach(([r]) => chips.append(chip(r, rarLabel(gid, r))));
+      setBody.append(chips);
+    }
+    const shown = list.filter(x => (pane.tab === 'all' || (pane.tab === 'own' && x.count) || (pane.tab === 'miss' && !x.count) || (pane.tab === 'dup' && x.count > 1)) && (!pane.rar || x.card.r === pane.rar));
+    const grid = h('div', { class: 'cgrid' });
+    const nav = shown.map(x => x.card);
+    shown.forEach((x, i) => grid.append(cardTile(x.card, x.count, () => openModal(x.card, { list: nav, i }), x.no)));
+    if (shown.length) setBody.append(grid);
+    else setBody.append(h('div', { class: 'col-empty' },
+      loading ? 'Chargement de la liste de l\'extension…'
+        : pane.tab === 'miss' && !total ? 'La liste complète de cette extension n\'est pas disponible pour le moment.'
+          : pane.tab === 'miss' ? '🏆 Il ne te manque aucune carte ici !'
+            : pane.tab === 'dup' ? 'Aucun doublon dans cette extension.' : 'Aucune carte ne correspond.'));
+    if (dupes) setBody.append(h('button', { type: 'button', class: 'ghost-btn', style: 'margin-top:4px', onclick: () => openDupSheet(gid) }, `💰 Vendre les doublons (${dupes})`));
+    setBody.append(h('div', { class: 'col-hint' }, 'Touche une carte pour la voir en grand'));
+  }
+
+  // ---------- Toutes mes cartes ----------
+  function openSearch() {
+    pane.sgame = colGame;
+    showPane('search');
+    paneSearch.scrollTop = 0;
+    renderSearch();
+    sfx.tap();
+  }
+  let searchT = 0;
+  function renderSearch() {
+    gameChips(searchChips, pane.sgame, gid => { pane.sgame = gid; sfx.tap(); if (colUI.ssort === 'value') ensurePricesFor(gid === 'all' ? GAME_IDS : [gid]); renderSearch(); });
+    searchFilters.textContent = '';
+    searchFilters.append(h('button', { type: 'button', class: 'chip' + (pane.dupOnly ? ' active' : ''), 'aria-pressed': pane.dupOnly ? 'true' : 'false', onclick: () => { pane.dupOnly = !pane.dupOnly; sfx.tap(); renderSearch(); } }, 'Doublons'));
+    searchSort.value = colUI.ssort;
+    const games = pane.sgame === 'all' ? GAME_IDS : [pane.sgame];
+    const q = norm(pane.q.trim());
+    let list = [];
+    for (const gid of games) for (const e of gcol(gid).cards.values()) {
+      if (pane.dupOnly && e.count < 2) continue;
+      if (q && !(norm(e.n).includes(q) || norm(setName(gid, setOf(e.uid))).includes(q) || norm(numOf(e.uid)) === q)) continue;
+      list.push(e);
+    }
+    const rankers = {};
+    const rank = e => { const g = gidOf(e.uid); return (rankers[g] || (rankers[g] = setRanker(g)))(setOf(e.uid)); };
+    const byExt = (a, b) => GAME_IDS.indexOf(gidOf(a.uid)) - GAME_IDS.indexOf(gidOf(b.uid)) || rank(a) - rank(b) || collator.compare(setOf(a.uid), setOf(b.uid)) || collator.compare(numOf(a.uid), numOf(b.uid));
+    const cmp = {
+      recent: (a, b) => (b.at || 0) - (a.at || 0) || byExt(a, b),
+      rarity: (a, b) => b.t - a.t || byExt(a, b),
+      value: (a, b) => (b.p ?? -1) - (a.p ?? -1) || byExt(a, b),
+      count: (a, b) => b.count - a.count || byExt(a, b),
+      name: (a, b) => collator.compare(a.n, b.n) || byExt(a, b),
+      ext: byExt,
+    }[colUI.ssort] || byExt;
+    list.sort(cmp);
+    searchTitle.textContent = q || pane.dupOnly ? `${plural(list.length, 'carte')} trouvée${list.length > 1 ? 's' : ''}` : `Toutes mes cartes (${list.length})`;
+    searchGrid.textContent = '';
+    if (!list.length) { searchGrid.append(h('div', { class: 'col-empty', style: 'grid-column:1/-1' }, q ? 'Aucune carte ne correspond à ta recherche.' : 'Aucune carte ici pour le moment.')); return; }
+    const LIMIT = 400, shown = list.slice(0, LIMIT);
+    shown.forEach((e, i) => searchGrid.append(cardTile(e, e.count, () => openModal(e, { list: shown, i }), '', colUI.ssort === 'value')));
+    if (list.length > LIMIT) searchGrid.append(h('div', { class: 'col-empty', style: 'grid-column:1/-1' }, `+ ${list.length - LIMIT} cartes : affine la recherche.`));
+  }
+  colSearch.addEventListener('input', () => { clearTimeout(searchT); searchT = setTimeout(() => { pane.q = colSearch.value; renderSearch(); }, 150); });
+  searchSort.addEventListener('change', () => { colUI.ssort = searchSort.value; saveColUI(); if (colUI.ssort === 'value') ensurePricesFor(pane.sgame === 'all' ? GAME_IDS : [pane.sgame]); renderSearch(); });
+  $('searchBack').addEventListener('click', () => { showPane('home'); renderHome(); sfx.tap(); });
+  $('colSearchBtn').addEventListener('click', () => { pane.q = ''; colSearch.value = ''; openSearch(); });
+  setSort.addEventListener('change', () => { colUI.sort = setSort.value; saveColUI(); renderHome(); });
+  sellDupesBtn.addEventListener('click', () => openDupSheet());
+
+  // Vitrine
+  function toggleFav(uid) {
+    const i = store.fav.indexOf(uid);
+    if (i >= 0) { store.fav.splice(i, 1); showToast('Retirée de ta vitrine'); }
+    else {
+      if (!ownedCount(uid)) return false;
+      if (store.fav.length >= FAV_MAX) { sfx.deny(); showToast(`Ta vitrine est pleine (${FAV_MAX} cartes)`, 2500); return false; }
+      store.fav.push(uid);
+      showToast('⭐ Ajoutée à ta vitrine');
+      track('fav');
+    }
+    save();
     return true;
   }
 
-  // Ranger : remplace le contenu du classeur par les cartes triées et filtrées
-  function arrangeBinder() {
-    const list = filteredSorted(colGame, [...ccol().cards.values()]);
-    if (!list.length) { showToast('Aucune carte à ranger avec ces filtres'); return; }
-    const b = activeBinder();
-    const n = Math.min(list.length, MAX_PAGES * 16);
-    b.pages = Array.from({ length: clamp(Math.ceil(n / 16), MIN_PAGES, MAX_PAGES) }, emptyPage);
-    list.slice(0, n).forEach((e, i) => { b.pages[Math.floor(i / 16)][i % 16] = e.uid; });
-    currentPage = 0; selectedId = null;
-    save(); refreshCollectionUI(); sfx.page();
-    showToast(`📥 ${plural(n, 'carte')} rangée${n > 1 ? 's' : ''} sur ${plural(Math.ceil(n / 16), 'page')}`, 3000);
-    setTimeout(() => checkPageBonus(colGame), 1200);
-  }
-  function clearBinder() {
-    activeBinder().pages = Array.from({ length: MIN_PAGES }, emptyPage);
-    currentPage = 0; selectedId = null;
-    save(); refreshCollectionUI(); sfx.place();
-    showToast('📤 Classeur vidé : tes cartes sont dans le tiroir', 3000);
+  // Redessine ce qui est affiché (après un booster, une vente, un échange…)
+  let refreshT = 0;
+  function refreshCollectionUI() {
+    clearTimeout(refreshT);
+    refreshT = setTimeout(() => {
+      if (!collectionView.classList.contains('active')) return;
+      const keep = { home: paneHome, set: paneSet, search: paneSearch }[pane.name];
+      const top = keep ? keep.scrollTop : 0;
+      if (pane.name === 'set') renderSet(); else if (pane.name === 'search') renderSearch(); else renderHome();
+      if (keep) keep.scrollTop = top;
+    }, 30);
   }
 
-  function refreshCollectionUI() { renderBinderPage(); updateInventoryUI(); updateCollectionStats(); }
-
-  function placeCard(src, pageIdx, slotIdx) {
-    const pages = activeBinder().pages;
-    const existing = pages[pageIdx][slotIdx];
-    if (src.from === 'binder') {
-      if (src.page === pageIdx && src.slot === slotIdx) { refreshCollectionUI(); return; }
-      pages[src.page][src.slot] = existing;
+  // =====================================================================
+  //  VENDRE LES DOUBLONS (choix des jeux, des raretés, du nombre gardé)
+  // =====================================================================
+  const dupSheet = $('dupSheet'), dupBody = $('dupBody');
+  const TIER_NAMES = ['Communes', 'Rares', 'Ultra rares', 'Les plus rares'];
+  let dupOpts = null;
+  function sellPrefs(gid) {
+    const s = colUI.sell || {};
+    const p = {
+      games: Array.isArray(s.games) ? s.games.filter(g => GAMES[g]) : [...GAME_IDS],
+      tiers: Array.isArray(s.tiers) ? s.tiers.filter(t => t === 0 || t === 1 || t === 2 || t === 3) : [0, 1],
+      keep: s.keep === 2 ? 2 : 1,
+      set: null,
+    };
+    if (gid) { p.games = [gid]; p.set = pane.name === 'set' ? pane.set : null; }
+    return p;
+  }
+  function dupPlan(p) {
+    const rows = [], perGame = {};
+    let cards = 0, coins = 0;
+    for (const gid of p.games) for (const e of gcol(gid).cards.values()) {
+      if (!p.tiers.includes(e.t) || (p.set && setOf(e.uid) !== p.set)) continue;
+      const k = e.count - p.keep;
+      if (k <= 0) continue;
+      const gain = k * ECO.recycle[e.t];
+      rows.push([e, k]); cards += k; coins += gain;
+      const pg = perGame[gid] || (perGame[gid] = { cards: 0, coins: 0 });
+      pg.cards += k; pg.coins += gain;
     }
-    pages[pageIdx][slotIdx] = src.id;
-    selectedId = null;
-    if (src.from === 'inv') track('place');
-    save();
-    checkPageBonus(colGame);
-    refreshCollectionUI();
-    vibrate(10);
-    sfx.place();
-    showToast(existing ? (src.from === 'binder' ? 'Cartes échangées !' : 'Carte remplacée, l\'autre retourne dans le tiroir') : 'Carte classée !');
+    rows.sort((a, b) => b[0].t - a[0].t || b[1] - a[1]);
+    return { rows, cards, coins, perGame };
   }
-  function removeFromBinder(src) {
-    activeBinder().pages[src.page][src.slot] = null;
-    save();
-    refreshCollectionUI();
-    sfx.place();
-    showToast('Carte retirée du classeur');
-  }
-
-  // ---------- Gestes du classeur ----------
-  //  Tiroir :   doigt → glisser horizontal = défiler, vers le haut = attraper la carte
-  //             souris → glisser horizontal = défiler, vers le haut = attraper ; molette = défiler
-  //  Classeur : doigt → glisser = tourner la page, appui long = attraper la carte
-  //             souris → glisser une carte = la déplacer, glisser une case vide = tourner la page
-  //  Toucher une carte du tiroir puis une case = la ranger.
-  const HOLD_MS = 380;
-  const ptr = { src: null, id: -1, x0: 0, y0: 0, type: '', active: false, mode: null, ghost: null, el: null, hoverEl: null, pageBtn: null, pageTimer: 0, holdTimer: 0, scroll0: 0 };
-
-  function startPointer(e, src) {
-    if (ptr.src) return;
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    Object.assign(ptr, { src, id: e.pointerId, x0: e.clientX, y0: e.clientY, type: e.pointerType, active: false, mode: null, el: e.currentTarget, scroll0: inventoryEl.scrollLeft });
-    if (e.pointerType === 'mouse') e.preventDefault();
-    if (src.from === 'binder' && e.pointerType !== 'mouse') {
-      ptr.holdTimer = setTimeout(() => {
-        if (ptr.src === src && !ptr.mode && !ptr.active) {
-          if (ptr.el) ptr.el.classList.add('holding');
-          beginDrag(ptr.x0, ptr.y0);
-        }
-      }, HOLD_MS);
-    }
-  }
-  function setHover(el) {
-    if (ptr.hoverEl && ptr.hoverEl !== el) ptr.hoverEl.classList.remove('drag-over');
-    ptr.hoverEl = el;
-    if (el) el.classList.add('drag-over');
-  }
-  function resetPointer() {
-    if (ptr.ghost) ptr.ghost.remove();
-    if (ptr.el) ptr.el.classList.remove('drag-source', 'holding');
-    setHover(null);
-    clearTimeout(ptr.pageTimer); clearTimeout(ptr.holdTimer);
-    binderGrid.style.transform = '';
-    Object.assign(ptr, { src: null, id: -1, active: false, mode: null, ghost: null, el: null, pageBtn: null });
-    document.body.classList.remove('is-dragging');
-  }
-  function dropTargetAt(x, y) {
-    const el = document.elementFromPoint(x, y);
-    if (!el) return {};
-    return { slot: el.closest('.binder-slot'), inv: el.closest('#inventoryWrapper'), pageBtn: el.closest('.page-btn') };
-  }
-  function moveGhost(x, y) {
-    if (ptr.ghost) ptr.ghost.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) rotate(-4deg) scale(1.08)`;
-  }
-  function beginDrag(x, y) {
-    ptr.active = true;
-    ptr.mode = 'drag';
-    clearTimeout(ptr.holdTimer);
-    if (selectedId) {
-      selectedId = null;
-      document.querySelectorAll('.inv-card.selected').forEach(el => el.classList.remove('selected'));
-      binderGrid.classList.remove('placing');
-    }
-    const ghost = document.createElement('div');
-    ghost.className = 'drag-ghost';
-    const e = ccol().cards.get(ptr.src.id);
-    if (e) ghost.appendChild(cardImgEl(e));
-    document.body.appendChild(ghost);
-    ptr.ghost = ghost;
-    moveGhost(x, y);
-    if (ptr.el) ptr.el.classList.add('drag-source');
-    document.body.classList.add('is-dragging');
-    vibrate(12);
+  function openDupSheet(gid) {
+    dupOpts = sellPrefs(gid);
+    renderDupSheet();
+    dupSheet.classList.add('show');
     sfx.tap();
   }
-  function handlePageHover(btn) {
-    if (btn === ptr.pageBtn) return;
-    clearTimeout(ptr.pageTimer);
-    ptr.pageBtn = btn;
-    if (!btn) return;
-    const tick = () => {
-      if (ptr.pageBtn !== btn || !ptr.active || btn.disabled) return;
-      btn.click(); vibrate(6);
-      ptr.pageTimer = setTimeout(tick, 900);
-    };
-    ptr.pageTimer = setTimeout(tick, 550);
-  }
-  // Toucher entre deux cases ou dans la marge du classeur : on prend la carte la plus proche
-  function nearestBinderCard(x, y) {
-    let best = null, bd = 36;
-    binderGrid.querySelectorAll('.binder-slot').forEach(slot => {
-      const r = slot.getBoundingClientRect();
-      const ddx = Math.max(r.left - x, 0, x - r.right), ddy = Math.max(r.top - y, 0, y - r.bottom);
-      const d = Math.hypot(ddx, ddy);
-      if (d < bd) { bd = d; best = slot; }
-    });
-    if (!best) return null;
-    const id = activeBinder().pages[currentPage][+best.dataset.index];
-    return id ? { from: 'binder', page: currentPage, slot: +best.dataset.index, id } : { from: 'empty', page: currentPage, slot: +best.dataset.index };
-  }
-  function handleTap(src, x, y) {
-    if (src.from === 'empty' && src.slot < 0 && x !== undefined) { const n = nearestBinderCard(x, y); if (!n) return; src = n; }
-    if (src.from === 'inv') {
-      selectedId = selectedId === src.id ? null : src.id;
-      refreshCollectionUI();
-      sfx.tap();
-      if (selectedId) showToast('Touche une case du classeur pour y ranger la carte', 2500);
-      return;
+  function closeDupSheet() { dupSheet.classList.remove('show'); }
+  dupSheet.addEventListener('click', e => { if (e.target === dupSheet) closeDupSheet(); });
+  let dupConfirmT = 0;
+  function renderDupSheet() {
+    const p = dupOpts;
+    clearTimeout(dupConfirmT);
+    const remember = () => { colUI.sell = { games: p.set ? (colUI.sell && colUI.sell.games) || [...GAME_IDS] : p.games, tiers: p.tiers, keep: p.keep }; saveColUI(); };
+    const change = fn => () => { fn(); remember(); sfx.tap(); renderDupSheet(); };
+    const chip = (label, on, onclick) => h('button', { type: 'button', class: 'chip' + (on ? ' active' : ''), 'aria-pressed': on ? 'true' : 'false', onclick }, label);
+    dupBody.textContent = '';
+    dupBody.append(h('h2', { id: 'dupTitle' }, p.set ? `Vendre les doublons · ${setName(p.games[0], p.set)}` : 'Vendre les doublons'));
+    if (!p.set) {
+      const allOn = p.games.length === GAME_IDS.length;
+      const games = h('div', { class: 'chips wrap' },
+        chip('Tous les jeux', allOn, change(() => { p.games = allOn ? [] : [...GAME_IDS]; })),
+        GAME_IDS.map(gid => {
+          const n = dupPlan({ ...p, games: [gid] }).cards;
+          return chip(`${GAMES[gid].name}${n ? ' · ' + n : ''}`, p.games.includes(gid), change(() => toggleIn(p.games, gid)));
+        }));
+      dupBody.append(h('div', { class: 'opt-block' }, h('span', null, 'Jeux'), games));
     }
-    if (selectedId) { placeCard({ from: 'inv', id: selectedId }, src.page, src.slot); return; }
-    if (src.from === 'binder') { const e = ccol().cards.get(src.id); if (e) openModal(e); }
-  }
-
-  window.addEventListener('pointermove', e => {
-    if (!ptr.src || e.pointerId !== ptr.id) return;
-    const dx = e.clientX - ptr.x0, dy = e.clientY - ptr.y0;
-    if (!ptr.mode) {
-      if (Math.hypot(dx, dy) < 8) return;
-      const horizontal = Math.abs(dx) > Math.abs(dy);
-      const from = ptr.src.from;
-      clearTimeout(ptr.holdTimer);
-      if (from === 'inv') {
-        if (horizontal) {
-          if (ptr.type === 'mouse') ptr.mode = 'scroll';      // la souris fait défiler le tiroir
-          else { resetPointer(); return; }                    // le doigt : défilement natif du navigateur
-        } else beginDrag(e.clientX, e.clientY);
-      } else if (from === 'empty' || (from === 'binder' && ptr.type !== 'mouse')) {
-        ptr.mode = 'swipe';
-      } else {
-        beginDrag(e.clientX, e.clientY);
+    const tiers = h('div', { class: 'chips wrap' }, [0, 1, 2, 3].map(t => chip(`${TIER_NAMES[t]} · ${fmtCoins(ECO.recycle[t])}`, p.tiers.includes(t), change(() => toggleIn(p.tiers, t)))));
+    dupBody.append(h('div', { class: 'opt-block' }, h('span', null, 'Raretés (prix par carte)'), tiers));
+    const seg = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': 'Exemplaires gardés' },
+      [1, 2].map(k => h('button', { type: 'button', role: 'radio', class: p.keep === k ? 'on' : null, 'aria-checked': p.keep === k ? 'true' : 'false', onclick: change(() => { p.keep = k; }) }, k === 1 ? '1' : '2')));
+    dupBody.append(h('div', { class: 'opt' }, h('span', null, 'Exemplaires gardés de chaque carte'), seg));
+    const plan = dupPlan(p);
+    const sum = h('div', { class: 'dup-sum', role: 'status' });
+    if (!plan.cards) sum.append(h('div', null, p.games.length && p.tiers.length ? 'Aucun doublon ne correspond à ces choix.' : 'Choisis au moins un jeu et une rareté.'));
+    else {
+      for (const gid of GAME_IDS) { const pg = plan.perGame[gid]; if (pg) sum.append(h('div', { class: 'ln' }, h('span', null, `${GAMES[gid].name} · ${plural(pg.cards, 'carte')}`), h('span', null, '+' + fmtCoins(pg.coins)))); }
+      sum.append(h('div', { class: 'ln tot' }, h('span', null, `Total · ${plural(plan.cards, 'carte')}`), h('span', null, '+' + fmtCoins(plan.coins))));
+      const prev = h('div', { class: 'dup-prev', 'aria-label': 'Aperçu des cartes vendues' });
+      for (const [e, k] of plan.rows.slice(0, 20)) {
+        const t = h('div', { class: `cg t${e.t}`, title: `${e.n} ×${k}` });
+        t.append(cardImgEl(e), h('span', { class: 'qty' }, '×' + k));
+        prev.append(t);
       }
+      sum.append(prev);
     }
-    if (ptr.mode === 'scroll') { inventoryEl.scrollLeft = ptr.scroll0 - dx; return; }
-    if (ptr.mode === 'swipe') { e.preventDefault(); binderGrid.style.transform = `translateX(${clamp(dx * 0.35, -60, 60)}px)`; return; }
-    e.preventDefault();
-    moveGhost(e.clientX, e.clientY);
-    const t = dropTargetAt(e.clientX, e.clientY);
-    setHover(t.slot || (t.inv && ptr.src.from === 'binder' ? inventoryWrapper : null));
-    handlePageHover(t.pageBtn || null);
-  }, { passive: false });
-
-  window.addEventListener('pointerup', e => {
-    if (!ptr.src || e.pointerId !== ptr.id) return;
-    const src = ptr.src, mode = ptr.mode;
-    const dx = e.clientX - ptr.x0, dy = e.clientY - ptr.y0;
-    const moved = Math.hypot(dx, dy);
-    if (!mode) { resetPointer(); handleTap(src, e.clientX, e.clientY); return; }
-    if (mode === 'scroll') { resetPointer(); return; }
-    if (mode === 'swipe') {
-      resetPointer();
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) turnPage(dx < 0 ? 1 : -1);
-      else if (moved < 22) handleTap(src, e.clientX, e.clientY); // un toucher qui a un peu bougé reste un toucher
-      return;
-    }
-    // appui un peu long sans déplacer la carte : c'est un toucher, pas un rangement
-    if (src.from === 'binder' && moved < 14) { resetPointer(); refreshCollectionUI(); handleTap(src, e.clientX, e.clientY); return; }
-    const t = dropTargetAt(e.clientX, e.clientY);
-    resetPointer();
-    if (t.slot) placeCard(src, currentPage, +t.slot.dataset.index);
-    else if (t.inv && src.from === 'binder') removeFromBinder(src);
-    else refreshCollectionUI();
-  });
-  window.addEventListener('pointercancel', e => {
-    if (!ptr.src || e.pointerId !== ptr.id) return;
-    const wasDrag = ptr.mode === 'drag';
-    resetPointer();
-    if (wasDrag) refreshCollectionUI();
-  });
-  document.addEventListener('touchmove', e => { if (ptr.mode === 'drag' || ptr.mode === 'swipe') e.preventDefault(); }, { passive: false });
-  collectionView.addEventListener('contextmenu', e => e.preventDefault());
-
-  // Gestes sur les espaces entre les cases : glisser pour tourner la page
-  binderGrid.addEventListener('pointerdown', e => { if (e.target === binderGrid) startPointer(e, { from: 'empty', page: currentPage, slot: -1 }); });
-  // autour du classeur (coins arrondis, bords de l'écran) : même comportement
-  binderGrid.parentElement.addEventListener('pointerdown', e => { if (e.target === binderGrid.parentElement) startPointer(e, { from: 'empty', page: currentPage, slot: -1 }); });
-  // Molette (ou pavé tactile) sur le tiroir : défilement horizontal
-  inventoryEl.addEventListener('wheel', e => {
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { inventoryEl.scrollLeft += e.deltaY; e.preventDefault(); }
-  }, { passive: false });
-  // Souris sur le fond du tiroir : glisser pour défiler
-  inventoryEl.addEventListener('pointerdown', e => {
-    if (e.target.closest('.inv-card') || e.pointerType !== 'mouse' || e.button !== 0 || ptr.src) return;
-    Object.assign(ptr, { src: { from: 'invbg' }, id: e.pointerId, x0: e.clientX, y0: e.clientY, type: 'mouse', mode: 'scroll', el: null, scroll0: inventoryEl.scrollLeft });
-    e.preventDefault();
-  });
-  // Clavier : flèches pour tourner les pages
-  window.addEventListener('keydown', e => {
-    if (!collectionView.classList.contains('active') || modal.classList.contains('show') || settingsSheet.classList.contains('show') || sortSheet.classList.contains('show')) return;
-    if (e.target && /^(SELECT|INPUT)$/.test(e.target.tagName)) return;
-    if (e.key === 'ArrowRight') turnPage(1);
-    else if (e.key === 'ArrowLeft') turnPage(-1);
-  });
-
-  // ---------- Classeurs ----------
-  function updateBinderSelector() {
-    binderSelect.textContent = '';
-    ccol().binders.forEach((binder, index) => {
-      const option = document.createElement('option');
-      option.value = index;
-      option.textContent = binder.name;
-      binderSelect.appendChild(option);
+    dupBody.append(sum);
+    if (p.tiers.some(t => t >= 2) && plan.cards) dupBody.append(h('p', { class: 'sheet-note warn' }, 'Attention : tu vends aussi des cartes ultra rares ou mieux.'));
+    const label = plan.cards ? `Vendre ${plural(plan.cards, 'doublon')} · +${fmtCoins(plan.coins)}` : 'Rien à vendre';
+    const go = h('button', { type: 'button', class: 'btn dup-go' }, label);
+    go.disabled = !plan.cards;
+    go.addEventListener('click', () => {
+      if (!go.classList.contains('confirm')) {
+        go.classList.add('confirm'); go.textContent = 'Appuie encore pour confirmer'; sfx.tap();
+        dupConfirmT = setTimeout(() => { go.classList.remove('confirm'); go.textContent = label; }, 3500);
+        return;
+      }
+      clearTimeout(dupConfirmT);
+      sellDuplicates(p);
+      closeDupSheet();
     });
-    binderSelect.value = ccol().activeBinderIndex;
+    dupBody.append(go, h('button', { type: 'button', class: 'ghost-btn', style: 'margin-top:8px', onclick: closeDupSheet }, 'Fermer'),
+      h('p', { class: 'sheet-note' }, 'Tu gardes toujours au moins un exemplaire de chaque carte. Les Éclats sont ajoutés tout de suite.'));
   }
-  function selectColGame(gid) {
-    colGame = gid;
-    currentPage = 0;
-    selectedId = null;
-    searchText = ''; invSearch.value = '';
-    renderChips(colGameChips, gid, selectColGame);
-    updateBinderSelector();
-    inventoryEl.scrollLeft = 0;
+  function sellDuplicates(p) {
+    const plan = dupPlan(p);
+    if (!plan.cards) { showToast('Aucun doublon à vendre'); return; }
+    for (const [e, k] of plan.rows) e.count -= k;
+    store.eco.stats.recycled += plan.cards;
+    addCoins(plan.coins, 'recycle', { cards: plan.cards });
+    track('recycle', plan.cards);
+    checkAchievements();
+    showToast(`💰 ${plural(plan.cards, 'doublon')} vendu${plan.cards > 1 ? 's' : ''} : +${fmtCoins(plan.coins)}`, 3200);
     refreshCollectionUI();
-    const set = store.sets[gid];
-    if (set && set !== MIX && !poolMem.has(`${gid}|${set}`)) getPool(gid, set).then(() => { if (colGame === gid) updateCollectionStats(); }, () => {});
-    if (!setsMem.has(gid)) getSets(gid).then(() => { if (colGame === gid) refreshCollectionUI(); }, () => {});
-    if (viewOf(gid).sort === 'value') ensurePrices(gid);
   }
-  binderSelect.addEventListener('change', e => {
-    ccol().activeBinderIndex = parseInt(e.target.value, 10) || 0;
-    currentPage = 0;
-    selectedId = null;
-    save();
-    refreshCollectionUI();
-  });
-  addBinderBtn.addEventListener('click', () => {
-    const raw = prompt('Nom du nouveau classeur :', `Classeur ${GAMES[colGame].name}`);
-    const name = raw && raw.trim().slice(0, 60);
-    if (!name) return;
-    const c = ccol();
-    c.binders.push(newBinder(name));
-    c.activeBinderIndex = c.binders.length - 1;
-    currentPage = 0;
-    selectedId = null;
-    save();
-    updateBinderSelector();
-    refreshCollectionUI();
-    showToast(`Classeur « ${name} » créé !`);
-  });
-  editBinderBtn.addEventListener('click', () => {
-    const binder = activeBinder();
-    const raw = prompt('Renommer le classeur :', binder.name);
-    const name = raw && raw.trim().slice(0, 60);
-    if (name && name !== binder.name) {
-      binder.name = name;
-      save();
-      updateBinderSelector();
-      showToast('Classeur renommé !');
-    }
-  });
-  prevBtn.addEventListener('click', () => turnPage(-1));
-  nextBtn.addEventListener('click', () => turnPage(1));
+  function toggleIn(arr, x) { const i = arr.indexOf(x); if (i >= 0) arr.splice(i, 1); else arr.push(x); }
 
   // =====================================================================
   //  NAVIGATION
@@ -2792,7 +2799,8 @@
     collectionView.classList.add('active');
     tabBooster.classList.remove('active'); tabCollection.classList.add('active');
     stopLoop();
-    selectColGame(store.game);
+    for (const g of scopeGames()) if (!setsMem.has(g)) getSets(g).then(() => refreshCollectionUI(), () => {});
+    if (pane.name === 'home') renderHome(); else refreshCollectionUI();
   }
   tabBooster.addEventListener('click', showBooster);
   tabCollection.addEventListener('click', showCollection);
@@ -2800,14 +2808,49 @@
   // =====================================================================
   //  MODAL ZOOM
   // =====================================================================
-  const modalState = { rotX: 0, rotY: 0, card: null };
+  const modalState = { rotX: 0, rotY: 0, card: null, nav: null };
   let modalToken = 0;
   let modalOpenedAt = 0;
-  function openModal(card) {
+  const mPrev = $('mPrev'), mNext = $('mNext'), mName = $('mName'), mSub = $('mSub'), missTag = $('missTag'), favBtn = $('favBtn'), aucBtn = $('aucBtn');
+  function stepModal(d) {
+    const nav = modalState.nav;
+    if (!nav || !modal.classList.contains('show')) return;
+    const i = nav.i + d;
+    if (i < 0 || i >= nav.list.length) return;
+    openModal(nav.list[i], { list: nav.list, i });
+    modalOpenedAt = 0;
+  }
+  mPrev.addEventListener('click', () => stepModal(-1));
+  mNext.addEventListener('click', () => stepModal(1));
+  function renderModalInfo(card) {
+    const gid = gidOf(card.uid), set = setOf(card.uid), have = ownedCount(card.uid);
+    const e = ownedEntry(card.uid);
+    mName.textContent = card.n || '';
+    const bits = [setName(gid, set)];
+    if (gid !== 'yugioh') bits.push('n° ' + numOf(card.uid));
+    bits.push(have ? (have > 1 ? `${have} exemplaires` : '1 exemplaire') : 'pas encore obtenue');
+    if (e && e.at) bits.push('depuis le ' + new Date(e.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }));
+    mSub.textContent = bits.join(' · ');
+    missTag.hidden = !!have;
+    modalCard.classList.toggle('missing', !have);
+    favBtn.hidden = !have;
+    const fav = isFav(card.uid);
+    favBtn.textContent = fav ? '★ Dans ta vitrine' : '☆ Vitrine';
+    favBtn.classList.toggle('on', fav);
+    favBtn.setAttribute('aria-pressed', fav ? 'true' : 'false');
+    favBtn.onclick = () => { if (toggleFav(card.uid)) { sfx.tap(); renderModalInfo(card); refreshCollectionUI(); } };
+    aucBtn.hidden = !(have && ONLINE_OK && ON.profile);
+    aucBtn.onclick = () => { const en = ownedEntry(card.uid); if (!en) return; closeModal(); renderSell(en); };
+    renderRecycle(card);
+  }
+  function openModal(card, nav) {
     modalOpenedAt = Date.now();
     const token = ++modalToken;
     const g = GAMES[gidOf(card.uid)];
     modalState.card = card; modalState.rotX = 0; modalState.rotY = 0;
+    modalState.nav = nav && nav.list && nav.list.length > 1 ? nav : null;
+    mPrev.classList.toggle('off', !modalState.nav || modalState.nav.i <= 0);
+    mNext.classList.toggle('off', !modalState.nav || modalState.nav.i >= modalState.nav.list.length - 1);
     modalCard.style.transform = '';
     modalLoading.style.display = 'flex'; modalLoading.textContent = 'Chargement...';
     modalImg.style.display = 'none'; modalImg.onload = null; modalImg.onerror = null; modalImg.removeAttribute('src');
@@ -2823,7 +2866,7 @@
     vibrate(10);
     sfx.tap();
     renderPriceInfo(card, token);
-    renderRecycle(card);
+    renderModalInfo(card);
     track('zoom');
     fetchCardImage(card).then(res => {
       if (token !== modalToken) return;
@@ -2899,18 +2942,18 @@
     const gid = gidOf(card.uid), e = gcol(gid).cards.get(card.uid);
     if (!e || e.count <= 1) { recycleBtn.hidden = true; return; }
     recycleBtn.hidden = false;
-    recycleBtn.textContent = `♻️ Recycler un doublon (+${fmtCoins(ECO.recycle[e.t])}) · ×${e.count}`;
+    recycleBtn.textContent = `💰 Vendre 1 doublon · +${fmtCoins(ECO.recycle[e.t])}`;
     recycleBtn.onclick = () => {
       recycleCard(gid, card.uid, 1);
-      renderRecycle(card);
-      if (collectionView.classList.contains('active')) refreshCollectionUI();
+      renderModalInfo(card);
+      refreshCollectionUI();
     };
   }
 
   function closeModal() {
     modalToken++;
     modal.classList.remove('show');
-    modalState.card = null;
+    modalState.card = null; modalState.nav = null;
     modalCard.style.transform = '';
     modalCard.classList.remove('dragging');
     langBadge.style.display = 'none';
@@ -2984,8 +3027,8 @@
     rare: { txt: 'Obtiens 3 cartes rares ou mieux', goal: 3, reward: 50, icon: '✨' },
     ultra: { txt: 'Obtiens une carte ultra rare ou mieux', goal: 1, reward: 80, icon: '🌟' },
     new10: { txt: 'Découvre 10 nouvelles cartes', goal: 10, reward: 60, icon: '🆕' },
-    place8: { txt: 'Range 8 cartes dans un classeur', goal: 8, reward: 40, icon: '🗂️' },
-    recycle5: { txt: 'Recycle 5 doublons', goal: 5, reward: 40, icon: '♻️' },
+    fav1: { txt: 'Ajoute une carte à ta vitrine', goal: 1, reward: 20, icon: '⭐' },
+    recycle5: { txt: 'Vends 5 doublons', goal: 5, reward: 40, icon: '💰' },
     mix: { txt: 'Ouvre un booster Mix aléatoire', goal: 1, reward: 40, icon: '🎲' },
     zoom5: { txt: 'Admire 5 cartes en grand', goal: 5, reward: 20, icon: '🔍' },
     game_pokemon: { txt: 'Ouvre 2 boosters Pokémon', goal: 2, reward: 50, icon: '🔴' },
@@ -3010,10 +3053,10 @@
     { id: 'allgames', icon: '🎴', name: 'Touche-à-tout', desc: 'Ouvre un booster de chaque jeu', goal: 5, val: s => GAME_IDS.filter(g => (s.perGame[g] || 0) > 0).length, reward: 150 },
     { id: 'streak7', icon: '🔥', name: 'Une semaine de suite', desc: 'Joue 7 jours d’affilée', goal: 7, val: () => store.eco.streak.best, reward: 300 },
     { id: 'streak30', icon: '☄️', name: 'Un mois de suite', desc: 'Joue 30 jours d’affilée', goal: 30, val: () => store.eco.streak.best, reward: 1000 },
-    { id: 'page1', icon: '📄', name: 'Page parfaite', desc: 'Remplis une page de classeur avec une seule extension', goal: 1, val: s => s.pages, reward: 100 },
+    { id: 'set25', icon: '🧩', name: 'Bien parti', desc: 'Complète 25 % d’une extension', goal: 25, val: () => bestSetPct(), reward: 150 },
     { id: 'set50', icon: '🧩', name: 'À mi-chemin', desc: 'Complète 50 % d’une extension', goal: 50, val: () => bestSetPct(), reward: 500 },
     { id: 'set100', icon: '🏆', name: 'Extension complète', desc: 'Complète 100 % d’une extension', goal: 100, val: () => bestSetPct(), reward: 3000 },
-    { id: 'recycle50', icon: '♻️', name: 'Recycleur', desc: 'Recycle 50 doublons', goal: 50, val: s => s.recycled, reward: 200 },
+    { id: 'recycle50', icon: '💰', name: 'Revendeur', desc: 'Vends 50 doublons', goal: 50, val: s => s.recycled, reward: 200 },
     { id: 'quests30', icon: '🎯', name: 'Assidu', desc: 'Termine 30 objectifs du jour', goal: 30, val: s => s.quests, reward: 500 },
   ];
 
@@ -3176,7 +3219,7 @@
     const map = {
       pack: q => q === 'open3' || q === 'open5' || q === `game_${data.gid}` || (q === 'mix' && data.set === MIX),
       rare: q => q === 'rare', ultra: q => q === 'ultra', new: q => q === 'new10',
-      place: q => q === 'place8', recycle: q => q === 'recycle5', zoom: q => q === 'zoom5',
+      fav: q => q === 'fav1', recycle: q => q === 'recycle5', zoom: q => q === 'zoom5',
     }[event];
     if (!map) return;
     for (const q of e.daily.quests) {
@@ -3245,45 +3288,6 @@
     checkAchievements();
     return gain;
   }
-  function recycleAllDuplicates(gid) {
-    let total = 0, cards = 0;
-    for (const e of [...gcol(gid).cards.values()]) {
-      if (e.count <= 1) continue;
-      const k = e.count - 1;
-      e.count = 1; cards += k; total += k * ECO.recycle[e.t];
-    }
-    if (!cards) { showToast('Aucun doublon à recycler'); return; }
-    store.eco.stats.recycled += cards;
-    addCoins(total, 'recycle', { cards });
-    track('recycle', cards);
-    checkAchievements();
-    showToast(`♻️ ${plural(cards, 'doublon')} recyclé${cards > 1 ? 's' : ''} : +${fmtCoins(total)}`, 3200);
-  }
-  // Prime « page parfaite » : 16 cartes d'une même extension sur une page.
-  // Plafonnée par le nombre de cartes différentes possédées (ranger/vider ne rapporte pas plus).
-  function checkPageBonus(gid) {
-    const c = gcol(gid), b = c.binders[c.activeBinderIndex];
-    const full = new Map();
-    for (const page of b.pages) {
-      if (!page.every(Boolean)) continue;
-      const s0 = setOf(page[0]);
-      if (page.every(u => setOf(u) === s0)) full.set(s0, (full.get(s0) || 0) + 1);
-    }
-    let gained = 0, pages = 0;
-    for (const [set, count] of full) {
-      const owned = [...c.cards.keys()].filter(u => setOf(u) === set).length;
-      const key = `${gid}|${set}`, done = store.eco.pageAwards[key] || 0;
-      const allowed = Math.min(count, Math.floor(owned / 16));
-      if (allowed > done) { pages += allowed - done; gained += (allowed - done) * ECO.pageBonus; store.eco.pageAwards[key] = allowed; }
-    }
-    if (pages) {
-      store.eco.stats.pages += pages;
-      addCoins(gained, 'page', { gid });
-      showToast(`📄 Page parfaite ! +${fmtCoins(gained)}`, 3000);
-      checkAchievements();
-    }
-  }
-
   // ---------- Boutique du jour ----------
   let shopBuilding = null;
   function ensureShop() {
@@ -3552,71 +3556,10 @@
   });
 
   // =====================================================================
-  //  TRIER ET FILTRER
+  //  TOUCHE ÉCHAP
   // =====================================================================
-  const sortSheet = $('sortSheet'), sortBy = $('sortBy'), sortDir = $('sortDir'), sortGroup = $('sortGroup');
-  const fRarity = $('fRarity'), fSets = $('fSets'), fDupes = $('fDupes');
-  const arrangeBtn = $('arrangeBtn'), clearBtn = $('clearBtn');
-  for (const [k, label] of Object.entries(SORTS)) { const o = document.createElement('option'); o.value = k; o.textContent = label; sortBy.appendChild(o); }
-
-  function filterChip(container, label, active, onToggle) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip' + (active ? ' active' : '');
-    b.textContent = label;
-    b.setAttribute('aria-pressed', active ? 'true' : 'false');
-    b.addEventListener('click', onToggle);
-    container.appendChild(b);
-  }
-  function toggleIn(arr, x) { const i = arr.indexOf(x); if (i >= 0) arr.splice(i, 1); else arr.push(x); }
-  function syncSortUI() {
-    const v = viewOf(colGame), cards = [...ccol().cards.values()];
-    sortBy.value = v.sort;
-    sortDir.querySelectorAll('button').forEach(b => { const on = (b.dataset.v === '1') === v.rev; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
-    sortGroup.querySelectorAll('button').forEach(b => { const on = b.dataset.v === v.group; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
-    fDupes.checked = v.dupes;
-    // raretés présentes dans la collection, de la plus courante à la plus rare
-    fRarity.textContent = '';
-    const rar = new Map(); for (const e of cards) if (!rar.has(e.r)) rar.set(e.r, e.t);
-    [...rar.entries()].sort((a, b) => a[1] - b[1] || collator.compare(a[0], b[0])).forEach(([r]) =>
-      filterChip(fRarity, GAMES[colGame].labels[r] || r, v.rarities.includes(r), () => { toggleIn(v.rarities, r); applyView(); }));
-    // extensions présentes dans la collection, de la plus récente à la plus ancienne
-    fSets.textContent = '';
-    const rank = setRanker(colGame);
-    [...new Set(cards.map(e => setOf(e.uid)))].sort((a, b) => rank(a) - rank(b) || collator.compare(a, b)).forEach(code =>
-      filterChip(fSets, setName(colGame, code), v.sets.includes(code), () => { toggleIn(v.sets, code); applyView(); }));
-    clearBtn.classList.remove('confirm'); clearBtn.textContent = '📤 Vider le classeur';
-    arrangeBtn.classList.remove('confirm'); arrangeBtn.textContent = '📥 Ranger le classeur';
-  }
-  function applyView() { save(); syncSortUI(); refreshCollectionUI(); }
-  function openSortSheet() {
-    syncSortUI(); sortSheet.classList.add('show'); sfx.tap();
-    if (!setsMem.has(colGame)) getSets(colGame).then(() => { if (sortSheet.classList.contains('show')) syncSortUI(); refreshCollectionUI(); }, () => {});
-  }
-  function closeSortSheet() { sortSheet.classList.remove('show'); }
-  $('sortBtn').addEventListener('click', openSortSheet);
-  $('sortClose').addEventListener('click', closeSortSheet);
-  sortSheet.addEventListener('click', e => { if (e.target === sortSheet) closeSortSheet(); });
-  sortBy.addEventListener('change', () => { viewOf(colGame).sort = sortBy.value; if (sortBy.value === 'value') ensurePrices(colGame); applyView(); });
-  sortDir.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; viewOf(colGame).rev = b.dataset.v === '1'; applyView(); });
-  sortGroup.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; viewOf(colGame).group = b.dataset.v; applyView(); });
-  fDupes.addEventListener('change', () => { viewOf(colGame).dupes = fDupes.checked; applyView(); });
-  $('fReset').addEventListener('click', () => { store.view[colGame] = undefined; delete store.view[colGame]; searchText = ''; invSearch.value = ''; applyView(); });
-  // Actions qui modifient le classeur : un 2e appui confirme
-  function confirmable(btn, label, action) {
-    let timer = 0;
-    btn.addEventListener('click', () => {
-      if (btn.classList.contains('confirm')) { clearTimeout(timer); btn.classList.remove('confirm'); btn.textContent = label; action(); closeSortSheet(); return; }
-      btn.classList.add('confirm'); btn.textContent = 'Appuie encore pour confirmer';
-      timer = setTimeout(() => { btn.classList.remove('confirm'); btn.textContent = label; }, 3000);
-    });
-  }
-  confirmable(arrangeBtn, '📥 Ranger le classeur', arrangeBinder);
-  confirmable(clearBtn, '📤 Vider le classeur', clearBinder);
-  confirmable($('recycleAllBtn'), '♻️ Recycler tous les doublons', () => { recycleAllDuplicates(colGame); refreshCollectionUI(); });
-  let searchTimer = 0;
-  invSearch.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { searchText = invSearch.value; inventoryEl.scrollLeft = 0; updateInventoryUI(); }, 120); });
-
   window.addEventListener('keydown', e => {
+    if (modal.classList.contains('show') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { stepModal(e.key === 'ArrowLeft' ? -1 : 1); return; }
     if (e.key !== 'Escape') return;
     if (modal.classList.contains('show')) closeModal();
     else if (helpSheet.classList.contains('show')) closeHelp();
@@ -3626,7 +3569,7 @@
     else if (tradeSheet.classList.contains('show')) closeComposer();
     else if (setSheet.classList.contains('show')) closeSetSheet();
     else if (hubSheet.classList.contains('show')) closeHub();
-    else if (sortSheet.classList.contains('show')) closeSortSheet();
+    else if (dupSheet.classList.contains('show')) closeDupSheet();
     else if (settingsSheet.classList.contains('show')) closeSettings();
     else if (modal.classList.contains('show')) closeModal();
   });
@@ -3697,16 +3640,14 @@
     if (e.ne) o.ne = e.ne;
     return o;
   };
-  function inBinder(uid) {
-    const c = store.games[gidOf(uid)];
-    return !!c && c.binders.some(b => b.pages.some(p => p.includes(uid)));
-  }
   // Retire un exemplaire ; le dernier quitte aussi les classeurs
   function removeCardCopy(uid) {
     const c = store.games[gidOf(uid)], e = c && c.cards.get(uid);
     if (!e) return false;
     if (e.count > 1) { e.count--; return true; }
     c.cards.delete(uid);
+    const fi = store.fav.indexOf(uid);
+    if (fi >= 0) store.fav.splice(fi, 1);
     for (const b of c.binders) for (const p of b.pages) for (let i = 0; i < p.length; i++) if (p[i] === uid) p[i] = null;
     return true;
   }
@@ -4294,7 +4235,7 @@
     } },
       h('div', { class: 'bid-card' }, thumb(card, 'bid-img'), h('div', null, h('h2', null, card.n),
         h('p', { class: 'sheet-note' }, `${GAMES[gidOf(card.uid)].name} · ${card.r || ''} · ×${card.count}`),
-        last && inBinder(card.uid) ? h('p', { class: 'sheet-note warn' }, 'C\'est ton dernier exemplaire : il quittera ton classeur.') : null)),
+        last && isFav(card.uid) ? h('p', { class: 'sheet-note warn' }, 'C\'est ton dernier exemplaire : il quittera ta vitrine.') : null)),
       h('div', { class: 'opt' }, h('span', null, 'Prix de départ (✦)'), price),
       h('div', { class: 'opt' }, h('span', null, 'Durée'), seg),
       submit, msg,
@@ -4562,12 +4503,8 @@
   for (const gid of GAME_IDS) if (!store.sets[gid]) store.sets[gid] = MIX;
   rollDay();
   updateEcoUI();
-  colGame = store.game;
   car.x = selIndex();
   resize();
-  renderChips(colGameChips, colGame, selectColGame);
-  updateBinderSelector();
-  refreshCollectionUI();
   resetGame();
   startLoop();
   initOnline();
