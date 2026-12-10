@@ -2102,6 +2102,7 @@
     magic: 'https://backs.scryfall.io/large/0/a/0aeebaf5-8c7d-4636-9e82-8c27447861f7.jpg',
     lorcana: 'https://static.lorcards.fr/cards/original/back.webp',
     riftbound: 'https://static.lolcards.fr/cards/common/back-black.webp',
+    yugioh: `${ASSET_BASE}cards/yugioh/back.webp`, // fourni par YGOPRODeck, hébergé sur le site
   };
   const backImgs = {};
   for (const [gid, url] of Object.entries(CARD_BACKS)) { const im = new Image(); im.decoding = 'async'; im.src = url; backImgs[gid] = im; }
