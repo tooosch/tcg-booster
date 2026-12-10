@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Booster Club</title>
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0e17">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Booster Club">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
   :root{--nav-b:calc(64px + env(safe-area-inset-bottom));--nav-space:calc(var(--nav-b) + 62px)}
@@ -3603,7 +3603,8 @@
   const tradeSheet = $('tradeSheet'), tradeBody = $('tradeBody');
   const pickSheet = $('pickSheet'), pickBody = $('pickBody');
   const bidSheet = $('bidSheet'), bidBody = $('bidBody');
-  const ONLINE_OK = /^https?:$/.test(location.protocol) && !FRAMED;
+  const TEST_SITE = /\.github\.io$/.test(location.hostname); // version de test (GitHub Pages) : pas de serveur
+  const ONLINE_OK = /^https?:$/.test(location.protocol) && !FRAMED && !TEST_SITE;
   const ON = {
     ID: null, loadErr: '', loaded: false, user: null, profile: null, err: '',
     authMode: 'login', email: '', recovery: false, invite: null, notice: '', noticeErr: false,
@@ -3861,7 +3862,9 @@
     add(h('div', { class: 'on-head' }, h('h1', null, '🤝 Échanges', h('small', { class: 'on-brand' }, 'Booster Club')), h('span', { class: 'on-coins' }, fmtCoins(store.eco.coins))));
     if (ON.notice) add(h('div', { class: 'on-notice' + (ON.noticeErr ? ' err' : '') }, ON.notice));
     if (!ONLINE_OK) {
-      add(infoCard('Mode en ligne indisponible ici', FRAMED
+      add(infoCard('Mode en ligne indisponible ici', TEST_SITE
+        ? 'Tu es sur la version de test : les échanges, les enchères et la sauvegarde en ligne ne marchent que sur le vrai site (leboosterclub.netlify.app).'
+        : FRAMED
         ? 'Télécharge le jeu et ouvre-le depuis ton site Netlify pour échanger avec d\'autres joueurs.'
         : 'Les échanges et les enchères fonctionnent une fois le jeu hébergé sur Netlify (voir le guide fourni). Ouvert depuis un fichier, le jeu reste entièrement jouable en solo.'));
       return;
