@@ -135,8 +135,22 @@
   .col-search:focus{border-color:#ffcb05}
   .col-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .col-tools .chips{flex:1;min-width:0;justify-content:flex-start}
+  /* Amis */
+  .friends-box{display:flex;flex-direction:column;gap:8px}
+  .freq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:rgba(124,255,178,.1);border:1px solid rgba(124,255,178,.5);border-radius:14px;padding:8px 10px}
+  .freq-txt{flex:1 1 150px;min-width:0;color:#fff;font-size:.86rem}
+  .freq-acts{display:flex;gap:8px;flex:1 1 200px;justify-content:flex-end}
+  .freq-acts button{flex:1;max-width:140px}
+  .freq .ghost-btn,.freq .on-primary{padding:8px 10px;min-height:40px}
+  .friend-add{display:flex;gap:8px}
+  .friend-add .on-input{flex:1;min-width:0}
+  .freq-out{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.75rem;color:rgba(255,255,255,.6);font-weight:700}
+  .x-btn{background:none;border:none;color:rgba(255,255,255,.7);cursor:pointer;font:inherit;padding:2px 4px;min-width:28px;min-height:28px}
+  .danger-link{color:#ff8a8a!important}
+
   /* Club, fil, duels */
   .on-tabs.four button{font-size:.74rem;padding:9px 2px;position:relative}
+  .on-tabs.four button{white-space:nowrap}
   .tab-n{display:inline-block;min-width:16px;padding:0 4px;margin-left:3px;border-radius:8px;background:rgba(255,255,255,.18);font-size:.62rem;line-height:16px}
   .tab-n.hot{background:#ff6b6b;color:#fff}
   .demo-note{background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.5);color:#d9ccff;border-radius:12px;padding:9px 12px;font-size:.74rem;font-weight:700;line-height:1.4}
@@ -758,6 +772,7 @@
         <li>📚 <b>Albums</b> : des collections à thème à travers les extensions (Pikachu, Exodia, Stitch, dragons…), chacune récompensée.</li>
       </ul></details>
       <details><summary>👥 Le club, les duels et les notifications</summary><ul>
+        <li><b>Amis</b> : ajoute tes amis par leur pseudo (onglet 👥 Club). Seuls tes amis voient ton activité, ta collection et tes ventes, et peuvent te proposer des échanges ou des duels.</li>
         <li><b>Club</b> : le classement de tes amis (collection, complétion, valeur, pépites, duels) et le fil d'activité avec leurs plus belles cartes. Réagis avec 🔥 😍 😭 👏 🤯.</li>
         <li>Touche un ami pour voir <b>sa vitrine</b>, <b>ses doublons qui te manquent</b> et lui proposer un échange déjà rempli.</li>
         <li>⚔️ <b>Duels</b> : chacun ouvre un booster offert du même jeu, la meilleure main gagne la mise. Points : commune 1, rare 3, ultra rare 10, plus haut niveau 30. Tu gardes toutes les cartes.</li>
@@ -4348,7 +4363,7 @@
     ID: null, loadErr: '', loaded: false, user: null, profile: null, err: '',
     authMode: 'login', email: '', recovery: false, invite: null, notice: '', noticeErr: false,
     tab: 'club', aucFilter: 'all', trades: [], auctions: [], inbox: [], listsAt: 0,
-    club: [], clubAt: 0, feed: [], duels: [], friend: null, friendColls: new Map(), lb: 'uniq', friendSel: null,
+    club: [], clubAt: 0, feed: [], duels: [], friend: null, friends: { friends: [], incoming: [], outgoing: [] }, friendInput: '', friendColls: new Map(), lb: 'uniq', friendSel: null,
     serverDelta: 0, pollT: 0, snapT: 0, tickT: 0, lastSnap: '', draft: null, pick: null,
   };
   const AUCTION_HOURS = [1, 6, 24, 48];
@@ -4567,7 +4582,7 @@
   async function refreshLists() {
     if (!ON.profile) return;
     try {
-      const [t, a] = await Promise.all([api('GET', 'trades'), api('GET', 'auctions'), loadDuels(), loadClub()]);
+      const [t, a] = await Promise.all([api('GET', 'trades'), api('GET', 'auctions'), loadDuels(), loadClub(), loadFriends()]);
       ON.trades = t.trades || [];
       ON.auctions = a.auctions || [];
       if (Date.now() - (ON.fcAt || 0) > 5 * 60e3) { ON.fcAt = Date.now(); loadFriendColls(true).then(() => { if (onlineActive() && ON.tab === 'club') renderOnline(); }); }
@@ -4578,7 +4593,7 @@
     } catch (e) { if (onlineActive()) showToast('⚠️ ' + e.message, 3000); }
   }
   function updateBadge() {
-    const n = ON.trades.filter(t => t.status === 'pending' && t.to === myId()).length + ON.duels.filter(d => d.status === 'pending' && d.to === myId()).length;
+    const n = ON.trades.filter(t => t.status === 'pending' && t.to === myId()).length + ON.duels.filter(d => d.status === 'pending' && d.to === myId()).length + ON.friends.incoming.length;
     tabOnline.classList.toggle('has-dot', n > 0);
   }
 
@@ -4638,7 +4653,7 @@
     const live = ON.auctions.filter(a => a.status === 'open').length;
     const duelsIn = ON.duels.filter(d => d.status === 'pending' && d.to === myId()).length;
     const tabBtn = (id, label, n, hot) => h('button', { type: 'button', role: 'tab', 'aria-selected': ON.tab === id ? 'true' : 'false', class: ON.tab === id ? 'on' : null, onclick: () => { ON.tab = id; ON.friend = null; sfx.tap(); renderOnline(); if (id === 'club') loadFriendColls().then(() => { if (ON.tab === 'club') renderOnline(); }); } }, label, n ? h('span', { class: 'tab-n' + (hot ? ' hot' : '') }, String(n)) : null);
-    add(h('div', { class: 'seg on-tabs four', role: 'tablist' }, tabBtn('club', '👥 Club'), tabBtn('trades', '🤝 Échanges', incoming, true), tabBtn('auctions', '🔨 Enchères', live), tabBtn('duels', '⚔️ Duels', duelsIn, true)));
+    add(h('div', { class: 'seg on-tabs four', role: 'tablist' }, tabBtn('club', '👥 Club', ON.friends.incoming.length, true), tabBtn('trades', '🤝 Échanges', incoming, true), tabBtn('auctions', '🔨 Enchères', live), tabBtn('duels', '⚔️ Duels', duelsIn, true)));
     if (DEMO) add(h('div', { class: 'demo-note' }, '🧪 Mode démo : tes amis Lucas, Emma et Hugo sont simulés pour que tu puisses tout essayer. Rien n\'est envoyé sur Internet.'));
     if (ON.tab === 'club') renderClub(add); else if (ON.tab === 'duels') renderDuels(add); else if (ON.tab === 'trades') renderTrades(add); else renderAuctions(add);
     if (ON.inbox.length) {
@@ -4805,7 +4820,7 @@
       search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { d.q = search.value.trim(); loadPlayers(); }, 250); });
       const list = h('div', { class: 'set-list' });
       if (!d.players) list.append(h('div', { class: 'set-empty' }, 'Chargement…'));
-      else if (!d.players.length) list.append(h('div', { class: 'set-empty' }, d.q ? 'Aucun joueur trouvé.' : 'Aucun autre joueur pour l\'instant : invite tes amis !'));
+      else if (!d.players.length) list.append(h('div', { class: 'set-empty' }, d.q ? 'Aucun ami trouvé.' : 'Tu n\'as pas encore d\'amis : ajoute-les par leur pseudo dans l\'onglet 👥 Club.'));
       else for (const p of d.players) list.append(h('button', { type: 'button', class: 'set-row', onclick: () => { d.to = p; sfx.tap(); renderComposer(); loadTheirs(); } }, h('span', { class: 'ic' }, '👤'), h('span', { class: 'nm' }, p.pseudo), h('span', { class: 'chk' }, '›')));
       tradeBody.append(h('h2', null, 'Avec qui veux-tu échanger ?'), search, list);
       setTimeout(() => search.focus(), 50);
@@ -5120,6 +5135,7 @@
   function renderClub(add) {
     if (ON.friend) return renderFriend(add);
     if (!ON.clubAt) { add(h('div', { class: 'on-empty' }, 'Chargement du club…')); loadClub().then(() => { if (onlineActive()) renderOnline(); loadFriendColls().then(() => { if (onlineActive() && ON.tab === 'club') renderOnline(); }); }); return; }
+    add(friendsBlock());
     add(pushCard());
     const wm = wishMatches();
     if (wm.size) add(h('button', { type: 'button', class: 'club-alert', onclick: () => { showCollection(); openMore('wish'); } }, `🔔 ${plural(wm.size, 'carte')} de tes souhaits ${wm.size > 1 ? 'sont disponibles' : 'est disponible'} chez tes amis`, h('span', null, 'Voir ›')));
@@ -5138,12 +5154,68 @@
         h('span', { class: 'lb-val' }, metric.fmt(metric.val(s))),
         best ? (() => { const im = cardImgEl(best); im.className = 'lb-best'; im.alt = ''; return im; })() : null));
     });
-    if (!rows.length) lb.append(h('div', { class: 'on-empty' }, 'Personne pour l\'instant : invite tes amis !'));
+    if (rows.length < 2) lb.append(h('div', { class: 'on-empty' }, 'Ajoute tes amis pour vous comparer !'));
     add(lb);
     // fil d'activité
     add(h('div', { class: 'on-section' }, '📰 Fil d\'activité'));
-    if (!ON.feed.length) add(h('div', { class: 'on-empty' }, 'Rien pour le moment. Les belles cartes, les extensions complétées et les duels apparaîtront ici.'));
+    if (!ON.feed.length) add(h('div', { class: 'on-empty' }, 'Rien pour le moment. Les belles cartes, les extensions complétées et les duels de tes amis apparaîtront ici.'));
     else add(h('div', { class: 'feed' }, ON.feed.slice(0, 40).map(feedEl)));
+  }
+  // ---------- Amis : seuls tes amis voient ton activité et peuvent échanger avec toi ----------
+  async function loadFriends() {
+    try { const r = await api('GET', 'friends'); ON.friends = { friends: r.friends || [], incoming: r.incoming || [], outgoing: r.outgoing || [] }; }
+    catch (e) { /* on garde l'ancienne liste */ }
+  }
+  function friendsBlock() {
+    const f = ON.friends;
+    const box = h('div', { class: 'friends-box' });
+    for (const r of f.incoming) box.append(h('div', { class: 'freq' }, avatarOf(r.fromPseudo),
+      h('span', { class: 'freq-txt' }, h('b', null, r.fromPseudo), ' veut devenir ton ami'),
+      h('span', { class: 'freq-acts' },
+        h('button', { type: 'button', class: 'ghost-btn', onclick: ev => friendAction(r, 'decline', ev.currentTarget) }, 'Refuser'),
+        h('button', { type: 'button', class: 'on-primary', onclick: ev => friendAction(r, 'accept', ev.currentTarget) }, 'Accepter'))));
+    const input = h('input', { type: 'text', class: 'on-input', maxlength: '20', placeholder: 'Pseudo de ton ami', 'aria-label': 'Pseudo de ton ami', autocomplete: 'off', value: ON.friendInput });
+    input.addEventListener('input', () => { ON.friendInput = input.value; });
+    const form = h('form', { class: 'friend-add' }, input, h('button', { type: 'submit', class: 'on-primary' }, 'Ajouter'));
+    form.addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const pseudo = input.value.trim();
+      if (!pseudo) return;
+      const btn = form.querySelector('button'); btn.disabled = true;
+      try {
+        const r = await api('POST', 'friends/request', { pseudo });
+        ON.friendInput = '';
+        showToast(r.friend ? `👥 ${r.friend.pseudo} et toi êtes maintenant amis !` : `📨 Demande envoyée à ${r.request.toPseudo}`, 3000);
+        await Promise.all([loadFriends(), loadClub()]);
+      } catch (e) { sfx.deny(); showToast('⚠️ ' + e.message, 3500); }
+      renderOnline();
+    });
+    box.append(h('div', { class: 'on-section' }, `👥 Mes amis (${f.friends.length})`), form);
+    if (f.outgoing.length) box.append(h('div', { class: 'freq-out' }, '⏳ En attente : ', f.outgoing.map(r => h('span', { class: 'chip-ish' }, r.toPseudo, ' ',
+      h('button', { type: 'button', class: 'x-btn', 'aria-label': `Annuler la demande à ${r.toPseudo}`, onclick: ev => friendAction(r, 'cancel', ev.currentTarget) }, '✕')))));
+    if (!f.friends.length) box.append(h('p', { class: 'sheet-note' }, 'Seuls tes amis voient ton activité et ta collection, et peuvent te proposer des échanges, des duels ou enchérir sur tes ventes. Donne-leur ton pseudo : ' + (ON.profile ? ON.profile.pseudo : '') + '.'));
+    return box;
+  }
+  async function friendAction(r, action, btn) {
+    if (btn) btn.disabled = true;
+    try {
+      await api('POST', `friends/${r.id}/${action}`);
+      if (action === 'accept') showToast(`👥 ${r.fromPseudo} et toi êtes maintenant amis !`, 3000);
+      await Promise.all([loadFriends(), loadClub()]);
+      if (action === 'accept') { ON.fcAt = 0; loadFriendColls(true).then(() => { if (onlineActive()) renderOnline(); }); refreshLists(); }
+    } catch (e) { sfx.deny(); showToast('⚠️ ' + e.message, 3500); }
+    updateBadge(); renderOnline();
+  }
+  let removeArm = 0;
+  async function removeFriend(p, btn) {
+    if (Date.now() - removeArm > 3000) { removeArm = Date.now(); btn.textContent = `Appuie encore pour retirer ${p.pseudo}`; return; }
+    try {
+      await api('DELETE', `friends/${encodeURIComponent(p.id)}`);
+      ON.friend = null; ON.friendColls.delete(p.id);
+      showToast(`${p.pseudo} ne fait plus partie de tes amis`, 3000);
+      await Promise.all([loadFriends(), loadClub()]);
+    } catch (e) { showToast('⚠️ ' + e.message, 3500); }
+    renderOnline();
   }
   function feedEl(f) {
     const g = f.gid && GAMES[f.gid];
@@ -5194,6 +5266,7 @@
     add(h('div', { class: 'on-row' },
       h('button', { type: 'button', class: 'on-primary', onclick: () => proposeTo(p) }, '🤝 Proposer un échange'),
       h('button', { type: 'button', class: 'ghost-btn', onclick: () => openDuelSetup(p) }, '⚔️ Le défier')));
+    add(h('button', { type: 'button', class: 'on-link danger-link', onclick: ev => removeFriend(p, ev.currentTarget) }, 'Retirer de mes amis'));
     if (p.fav && p.fav.length) { add(h('div', { class: 'on-section' }, '⭐ Sa vitrine')); add(h('div', { class: 'thumbs fav-row' }, p.fav.map(c => thumb(c, 'fav-thumb')))); }
     if (!fc) { add(h('div', { class: 'on-empty' }, 'Chargement de sa collection…')); return; }
     // ses doublons qui me manquent
@@ -5296,7 +5369,7 @@
   }
   function openDuelSetup(preset) {
     const players = ON.club.filter(p => !p.me);
-    if (!players.length) { showToast('Aucun autre joueur dans le club pour l\'instant'); return; }
+    if (!players.length) { showToast('Ajoute d\'abord des amis dans l\'onglet 👥 Club', 3000); return; }
     const st = { to: preset ? preset.id : null, game: store.game, stake: 50 };
     openMisc(body => {
       const paint = () => {
@@ -5598,9 +5671,27 @@
     await botCall(hugo, 'POST', 'feed', { kind: 'album', title: 'Chœur céleste' });
     await d.store.setJSON('config/demo-seed', { at: Date.now() });
   }
+  // Amitiés de la démo : les trois amis simulés se connaissent ; Lucas et Emma sont déjà tes amis,
+  // Hugo t'envoie une demande à accepter
+  async function befriend(a, b) {
+    const pb = BOTS.find(x => x.id === b.id) ? b.pseudo : (ON.profile && ON.profile.pseudo);
+    const r = await demoCall(a, 'POST', 'friends/request', { pseudo: pb });
+    if (r.ok && r.data.request) await demoCall(b, 'POST', `friends/${r.data.request.id}/accept`);
+  }
+  async function seedDemoFriends() {
+    const d = await ensureDemo();
+    if (await d.store.get('config/demo-friends')) return;
+    await d.store.setJSON('config/demo-friends', { at: Date.now() });
+    const [lucas, emma, hugo] = BOTS;
+    await befriend(lucas, emma); await befriend(emma, hugo); await befriend(hugo, lucas);
+    await befriend(lucas, DEMO_ME); await befriend(emma, DEMO_ME);
+    await botCall(hugo, 'POST', 'friends/request', { pseudo: ON.profile.pseudo });
+  }
   // Une fois ton pseudo choisi : un échange, un défi et une enchère t'attendent
   async function seedDemoForMe() {
     const d = await ensureDemo();
+    if (!ON.profile) return;
+    await seedDemoFriends();
     if (await d.store.get('config/demo-seed2')) return;
     await d.store.setJSON('config/demo-seed2', { at: Date.now() });
     const [lucas, emma, hugo] = BOTS;
@@ -5622,6 +5713,12 @@
       const d = await ensureDemo();
       const now = Date.now();
       await seedDemoForMe();
+      // demandes d'ami envoyées aux amis simulés : acceptées
+      for (const { key } of (await d.store.list({ prefix: 'freq/' })).blobs) {
+        const r = await d.store.get(key);
+        const bot = r && r.from === DEMO_ME.id && now - r.at > 3000 && BOTS.find(b => b.id === r.to);
+        if (bot) { await botCall(bot, 'POST', `friends/${r.id}/accept`); changed = true; }
+      }
       // échanges proposés aux amis : acceptés (le plus souvent) au bout de quelques secondes
       for (const { key } of (await d.store.list({ prefix: 'trade/' })).blobs) {
         const t = await d.store.get(key);
@@ -5685,7 +5782,7 @@
       }
     } catch (e) { /* on réessaiera */ }
     botRunning = false;
-    if (changed) { await syncMail(); await refreshLists(); }
+    if (changed) { await syncMail(); await refreshLists(); ON.fcAt = 0; }
     botSoon(15000);
   }
   async function resetDemo() {

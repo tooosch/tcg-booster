@@ -66,7 +66,9 @@ Le stockage (Netlify Blobs) n'a besoin d'aucun réglage : il est créé automati
 
 ## Club, duels et notifications
 
-- **Club** : classement des joueurs, fil d'activité (belles cartes, extensions complétées, duels) avec réactions,
+- **Amis** : on s'ajoute par pseudo (demande à accepter). Seuls les amis voient l'activité, la collection et les
+  enchères d'un joueur, et peuvent lui proposer un échange ou un duel.
+- **Club** : classement de tes amis, fil d'activité (belles cartes, extensions complétées, duels) avec réactions,
   et la page de chaque ami (sa vitrine, ses doublons qui te manquent, ses souhaits).
 - **Duels** : chacun ouvre un booster offert du même jeu, le meilleur score gagne les deux mises.
   Sans réponse sous 48 h, la mise revient au joueur qui a lancé le défi.
