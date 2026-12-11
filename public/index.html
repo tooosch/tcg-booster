@@ -153,6 +153,8 @@
   .on-tabs.four button{white-space:nowrap}
   .tab-n{display:inline-block;min-width:16px;padding:0 4px;margin-left:3px;border-radius:8px;background:rgba(255,255,255,.18);font-size:.62rem;line-height:16px}
   .tab-n.hot{background:#ff6b6b;color:#fff}
+  .market-intro{margin:0;color:rgba(255,255,255,.65);font-size:.8rem;font-weight:700;line-height:1.4}
+  .chip.small{padding:6px 10px;font-size:.72rem}
   .demo-note{background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.5);color:#d9ccff;border-radius:12px;padding:9px 12px;font-size:.74rem;font-weight:700;line-height:1.4}
   .push-card{display:flex;align-items:center;gap:10px;justify-content:space-between;background:linear-gradient(135deg,rgba(78,205,196,.16),rgba(20,25,40,.9));border:1px solid rgba(78,205,196,.5);border-radius:14px;padding:10px 12px;color:#fff;font-size:.82rem}
   .push-card span{display:flex;flex-direction:column;gap:2px}.push-card small{color:rgba(255,255,255,.6);font-size:.7rem}
@@ -480,8 +482,8 @@
   /* --- EN LIGNE --- */
   .nav-tab{position:relative}
   .nav-tab.has-dot::after{content:'';position:absolute;top:1px;right:4px;width:9px;height:9px;border-radius:50%;background:#ff4d6d;border:2px solid #141928}
-  @media (max-width:420px){.nav-tab{padding:10px 13px;gap:6px;font-size:.78rem}}
-  @media (max-width:340px){.nav-tab span{display:none}.nav-tab{padding:10px 18px}}
+  @media (max-width:560px){.nav-tab{flex-direction:column;gap:2px;padding:7px 12px;font-size:.66rem;letter-spacing:.2px;min-width:64px}.nav-tab svg{width:20px;height:20px}}
+  @media (max-width:340px){.nav-tab{padding:7px 8px;min-width:56px}}
   #online-view{position:absolute;inset:0;background:#0a0e17;padding:calc(14px + env(safe-area-inset-top)) 14px calc(var(--nav-space) + 10px);opacity:0;pointer-events:none;transform:scale(1.05);transition:opacity .3s,transform .3s;z-index:100;overflow-y:auto;-webkit-overflow-scrolling:touch}
   #online-view.active{opacity:1;pointer-events:auto;transform:scale(1)}
   #onBody{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
@@ -670,9 +672,13 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 9h-2v3h-2v-3h-2V9h2V6h2v3h2v2z"/></svg>
       <span>Collection</span>
     </button>
-    <button type="button" class="nav-tab" id="tabOnline" aria-label="Échanges et enchères">
+    <button type="button" class="nav-tab" id="tabOnline" aria-label="Échanges, club et duels">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></svg>
       <span>Échanges</span>
+    </button>
+    <button type="button" class="nav-tab" id="tabMarket" aria-label="Marché aux enchères">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg>
+      <span>Marché</span>
     </button>
   </nav>
 
@@ -771,6 +777,10 @@
         <li>🔨 <b>Fabriquer</b> : échange des doublons du même jeu contre une carte précise qui te manque (20 à 1 500 ✦ de doublons selon la rareté).</li>
         <li>📚 <b>Albums</b> : des collections à thème à travers les extensions (Pikachu, Exodia, Stitch, dragons…), chacune récompensée.</li>
       </ul></details>
+      <details><summary>🏪 Le marché</summary><ul>
+        <li>L'onglet <b>Marché</b> montre les ventes aux enchères de <b>tous les joueurs</b>. Les vendeurs et les enchérisseurs restent anonymes, sauf tes amis.</li>
+        <li>Filtre par jeu, par ventes de tes amis, tes ventes ou tes mises, et trie par fin proche, nouveautés, prix ou rareté.</li>
+      </ul></details>
       <details><summary>👥 Le club, les duels et les notifications</summary><ul>
         <li><b>Amis</b> : ajoute tes amis par leur pseudo (onglet 👥 Club). Seuls tes amis voient ton activité, ta collection et tes ventes, et peuvent te proposer des échanges ou des duels.</li>
         <li><b>Club</b> : le classement de tes amis (collection, complétion, valeur, pépites, duels) et le fil d'activité avec leurs plus belles cartes. Réagis avec 🔥 😍 😭 👏 🤯.</li>
@@ -780,11 +790,11 @@
       </ul></details>
       <details><summary>🤝 Échanges entre joueurs</summary><ul>
         <li>Onglet <b>Échanges</b> : crée ton compte (e-mail + mot de passe) et choisis un pseudo.</li>
-        <li>Propose un échange : choisis un joueur, ce que tu donnes (cartes et Éclats) et ce que tu veux dans sa collection. 12 cartes maximum de chaque côté.</li>
+        <li>Propose un échange : choisis un ami, ce que tu donnes (cartes et Éclats) et ce que tu veux dans sa collection. 12 cartes maximum de chaque côté.</li>
         <li>Ce que tu proposes est <b>mis de côté</b> ; si l'autre refuse ou si tu annules, tout te revient.</li>
-        <li>Pour qu'on puisse te demander des cartes, connecte-toi au moins une fois : ta collection est alors visible des autres joueurs.</li>
+        <li>Pour que tes amis puissent te demander des cartes, connecte-toi au moins une fois : ta collection est alors visible de tes amis (et d'eux seulement).</li>
       </ul></details>
-      <details><summary>🔨 Enchères</summary><ul>
+      <details><summary>🔨 Enchères (onglet Marché)</summary><ul>
         <li>Mets une carte en vente avec un prix de départ et une durée (1 h, 6 h, 24 h ou 48 h).</li>
         <li>Chaque mise doit dépasser la précédente d'au moins <b>5 %</b>. Ta mise est réservée ; si quelqu'un fait mieux, elle te revient.</li>
         <li>Une mise dans les <b>2 dernières minutes</b> prolonge l'enchère de 2 minutes.</li>
@@ -3020,7 +3030,7 @@
       const info = h('div', { class: 'wish-info' }, h('b', null, w.n), h('small', null, `${GAMES[gidOf(w.uid)].name} · ${setName(gidOf(w.uid), setOf(w.uid))}`));
       if (m) {
         for (const f of m.friends.slice(0, 3)) info.append(h('button', { type: 'button', class: 'wish-chip', onclick: () => proposeFor(f, w) }, `🤝 ${f.pseudo} en a ${f.count}`));
-        for (const a of m.auctions.slice(0, 2)) info.append(h('button', { type: 'button', class: 'wish-chip auc', onclick: () => { showOnline(); ON.tab = 'auctions'; renderOnline(); } }, `🔨 Aux enchères · ${fmtCoins(a.bid ? a.bid.amount : a.start)}`));
+        for (const a of m.auctions.slice(0, 2)) info.append(h('button', { type: 'button', class: 'wish-chip auc', onclick: () => { ON.aucFilter = 'all'; ON.aucGame = 'all'; showMarket(); } }, `🏪 Au marché · ${fmtCoins(a.bid ? a.bid.amount : a.start)}`));
       } else info.append(h('small', { class: 'wish-none' }, ON.profile ? 'Personne ne l\'a en double pour l\'instant' : 'Connecte-toi (onglet Échanges) pour voir qui l\'a'));
       list.append(h('div', { class: 'wish-row' + (m ? ' hit' : '') }, tile, info));
     }
@@ -4598,18 +4608,24 @@
   }
 
   // ---------- vue principale ----------
-  function showOnline() {
+  const tabMarket = $('tabMarket');
+  function showMarket() { showOnline('market'); }
+  function showOnline(mode) {
+    ON.mode = mode === 'market' ? 'market' : 'social';
+    if (ON.mode === 'social' && ON.tab === 'auctions') ON.tab = 'club';
     boosterView.classList.add('hidden');
     collectionView.classList.remove('active');
     onlineView.classList.add('active');
-    tabBooster.classList.remove('active'); tabCollection.classList.remove('active'); tabOnline.classList.add('active');
+    onlineView.scrollTop = 0;
+    tabBooster.classList.remove('active'); tabCollection.classList.remove('active');
+    tabOnline.classList.toggle('active', ON.mode === 'social'); tabMarket.classList.toggle('active', ON.mode === 'market');
     stopLoop();
     renderOnline();
     if (ON.profile) { syncMail(); if (Date.now() - ON.listsAt > 5000) refreshLists(); }
     clearInterval(ON.tickT);
     ON.tickT = setInterval(tickAuctions, 1000);
   }
-  function hideOnline() { onlineView.classList.remove('active'); tabOnline.classList.remove('active'); clearInterval(ON.tickT); }
+  function hideOnline() { onlineView.classList.remove('active'); tabOnline.classList.remove('active'); tabMarket.classList.remove('active'); clearInterval(ON.tickT); }
   function tickAuctions() {
     if (!onlineActive()) { clearInterval(ON.tickT); return; }
     let ended = false;
@@ -4628,7 +4644,8 @@
   function renderOnline() {
     onBody.textContent = '';
     const add = (...els) => onBody.append(...els.filter(Boolean));
-    add(h('div', { class: 'on-head' }, h('h1', null, '🤝 Échanges', h('small', { class: 'on-brand' }, 'Booster Club')), h('span', { class: 'on-coins' }, fmtCoins(store.eco.coins))));
+    const market = ON.mode === 'market';
+    add(h('div', { class: 'on-head' }, h('h1', null, market ? '🏪 Marché' : '🤝 Échanges', h('small', { class: 'on-brand' }, 'Booster Club')), h('span', { class: 'on-coins' }, fmtCoins(store.eco.coins))));
     if (ON.notice) add(h('div', { class: 'on-notice' + (ON.noticeErr ? ' err' : '') }, ON.notice));
     if (!ONLINE_OK) {
       add(infoCard('Mode en ligne indisponible ici', TEST_SITE
@@ -4653,7 +4670,13 @@
     const live = ON.auctions.filter(a => a.status === 'open').length;
     const duelsIn = ON.duels.filter(d => d.status === 'pending' && d.to === myId()).length;
     const tabBtn = (id, label, n, hot) => h('button', { type: 'button', role: 'tab', 'aria-selected': ON.tab === id ? 'true' : 'false', class: ON.tab === id ? 'on' : null, onclick: () => { ON.tab = id; ON.friend = null; sfx.tap(); renderOnline(); if (id === 'club') loadFriendColls().then(() => { if (ON.tab === 'club') renderOnline(); }); } }, label, n ? h('span', { class: 'tab-n' + (hot ? ' hot' : '') }, String(n)) : null);
-    add(h('div', { class: 'seg on-tabs four', role: 'tablist' }, tabBtn('club', '👥 Club', ON.friends.incoming.length, true), tabBtn('trades', '🤝 Échanges', incoming, true), tabBtn('auctions', '🔨 Enchères', live), tabBtn('duels', '⚔️ Duels', duelsIn, true)));
+    if (market) {
+      if (DEMO) add(h('div', { class: 'demo-note' }, '🧪 Mode démo : les vendeurs sont simulés. Rien n\'est envoyé sur Internet.'));
+      renderAuctions(add);
+      return;
+    }
+    if (ON.tab === 'auctions') ON.tab = 'club';
+    add(h('div', { class: 'seg on-tabs four', role: 'tablist' }, tabBtn('club', '👥 Club', ON.friends.incoming.length, true), tabBtn('trades', '🤝 Échanges', incoming, true), tabBtn('duels', '⚔️ Duels', duelsIn, true)));
     if (DEMO) add(h('div', { class: 'demo-note' }, '🧪 Mode démo : tes amis Lucas, Emma et Hugo sont simulés pour que tu puisses tout essayer. Rien n\'est envoyé sur Internet.'));
     if (ON.tab === 'club') renderClub(add); else if (ON.tab === 'duels') renderDuels(add); else if (ON.tab === 'trades') renderTrades(add); else renderAuctions(add);
     if (ON.inbox.length) {
@@ -4937,27 +4960,36 @@
       else if (leading) action = h('span', { class: 'status ok' }, '🏆 Tu mènes');
       else action = h('button', { type: 'button', class: 'on-primary', onclick: () => openBid(a) }, `Enchérir ${fmtCoins(minBidOf(a))}`);
     } else {
-      const st = a.status === 'cancelled' ? ['↩️ Retirée', ''] : a.bid ? [a.bid.by === me ? '🏆 Remportée' : mine ? `✅ Vendue à ${a.bid.pseudo}` : `Vendue à ${a.bid.pseudo}`, 'ok'] : ['Sans offre', ''];
+      const st = a.status === 'cancelled' ? ['↩️ Retirée', ''] : a.bid ? [a.bid.by === me ? '🏆 Remportée' : mine ? `✅ Vendue à ${a.bid.pseudo || 'un joueur'}` : `Vendue à ${a.bid.pseudo || 'un joueur'}`, 'ok'] : ['Sans offre', ''];
       action = h('span', { class: 'status ' + st[1] }, st[0]);
     }
     return h('div', { class: 'deal auc' + (leading ? ' lead' : '') },
       thumb(a.card, 'auc-img'),
       h('div', { class: 'auc-main' },
         h('b', null, a.card.n),
-        h('small', null, `${g ? g.name : ''} · ${mine ? 'ta vente' : 'vendue par ' + a.sellerPseudo}`),
+        h('small', null, `${g ? g.name : ''} · ${mine ? 'ta vente' : a.friend && a.sellerPseudo ? '👥 vendue par ' + a.sellerPseudo : 'vendeur anonyme'}`),
         h('div', { class: 'auc-price' }, a.bid ? fmtCoins(a.bid.amount) : `Départ ${fmtCoins(a.start)}`),
-        h('small', null, a.bid ? `${plural(a.bids || 1, 'mise')} · ${leading ? 'toi' : a.bid.pseudo}` : 'Aucune mise'),
+        h('small', null, a.bid ? `${plural(a.bids || 1, 'mise')} · ${leading ? 'toi' : a.bid.pseudo || 'un joueur'}` : 'Aucune mise'),
         a.status === 'open' ? h('small', { class: 'auc-time', 'data-end': String(a.endsAt) }, '⏱ ' + timeLeft(a.endsAt - serverNow())) : null,
         h('div', { class: 'auc-act' }, action)));
   }
   function renderAuctions(add) {
     const me = myId();
-    add(h('button', { type: 'button', class: 'on-primary wide', onclick: openSell }, '＋ Mettre une carte aux enchères'));
-    const f = ON.aucFilter;
-    const chip = (id, label) => h('button', { type: 'button', class: 'chip' + (f === id ? ' active' : ''), onclick: () => { ON.aucFilter = id; renderOnline(); } }, label);
-    add(h('div', { class: 'chips wrap' }, chip('all', 'Toutes'), chip('mine', 'Mes ventes'), chip('bids', 'Mes mises')));
-    const keep = a => f === 'all' || (f === 'mine' ? a.seller === me : a.bid && a.bid.by === me);
-    const open = ON.auctions.filter(a => a.status === 'open' && keep(a)).sort((a, b) => a.endsAt - b.endsAt);
+    add(h('p', { class: 'market-intro' }, 'Les ventes de tous les joueurs. Les vendeurs restent anonymes, sauf tes amis 👥.'));
+    add(h('button', { type: 'button', class: 'on-primary wide', onclick: openSell }, '＋ Mettre une carte en vente'));
+    const f = ON.aucFilter, gf = ON.aucGame || 'all', sort = ON.aucSort || 'end';
+    const chip = (id, label) => h('button', { type: 'button', class: 'chip' + (f === id ? ' active' : ''), 'aria-pressed': f === id ? 'true' : 'false', onclick: () => { ON.aucFilter = id; sfx.tap(); renderOnline(); } }, label);
+    add(h('div', { class: 'chips wrap' }, chip('all', 'Tout le marché'), chip('friends', '👥 Mes amis'), chip('mine', 'Mes ventes'), chip('bids', 'Mes mises')));
+    const gchip = (id, label) => h('button', { type: 'button', class: 'chip small' + (gf === id ? ' active' : ''), 'aria-pressed': gf === id ? 'true' : 'false', onclick: () => { ON.aucGame = id; sfx.tap(); renderOnline(); } }, label);
+    const sel = h('select', { class: 'sort-sel', 'aria-label': 'Trier les ventes' },
+      [['end', 'Se termine bientôt'], ['new', 'Nouveautés'], ['low', 'Prix croissant'], ['high', 'Prix décroissant'], ['rare', 'Les plus rares']].map(([v, l]) => h('option', { value: v }, l)));
+    sel.value = sort;
+    sel.addEventListener('change', () => { ON.aucSort = sel.value; renderOnline(); });
+    add(h('div', { class: 'col-tools' }, h('div', { class: 'chips' }, gchip('all', 'Tous les jeux'), GAME_IDS.map(g => gchip(g, GAMES[g].name))), sel));
+    const price = a => (a.bid ? a.bid.amount : a.start);
+    const keep = a => (gf === 'all' || gidOf(a.card.uid) === gf) && (f === 'all' || (f === 'friends' ? a.friend : f === 'mine' ? a.seller === me : a.bid && a.bid.by === me));
+    const cmp = { end: (a, b) => a.endsAt - b.endsAt, new: (a, b) => b.createdAt - a.createdAt, low: (a, b) => price(a) - price(b), high: (a, b) => price(b) - price(a), rare: (a, b) => b.card.t - a.card.t || price(b) - price(a) }[sort];
+    const open = ON.auctions.filter(a => a.status === 'open' && keep(a)).sort(cmp);
     const done = ON.auctions.filter(a => a.status !== 'open' && (a.seller === me || (a.bid && a.bid.by === me)) && keep(a))
       .sort((a, b) => (b.settledAt || b.endsAt) - (a.settledAt || a.endsAt)).slice(0, 10);
     add(h('div', { class: 'on-section' }, `En cours (${open.length})`));
@@ -4993,7 +5025,7 @@
       await refreshLists();
     } },
       h('div', { class: 'bid-card' }, thumb(a.card, 'bid-img'), h('div', null, h('h2', null, a.card.n),
-        h('p', { class: 'sheet-note' }, a.bid ? `Meilleure mise : ${fmtCoins(a.bid.amount)} (${a.bid.pseudo})` : `Prix de départ : ${fmtCoins(a.start)}`),
+        h('p', { class: 'sheet-note' }, a.bid ? `Meilleure mise : ${fmtCoins(a.bid.amount)} (${a.bid.by === myId() ? 'toi' : a.bid.pseudo || 'un joueur'})` : `Prix de départ : ${fmtCoins(a.start)}`),
         h('p', { class: 'sheet-note' }, `Ton solde : ${fmtCoins(store.eco.coins)}`))),
       h('div', { class: 'chips wrap' }, quick), input, submit, msg,
       h('p', { class: 'sheet-note' }, 'La somme est réservée tout de suite. Si quelqu\'un surenchérit, elle te revient automatiquement.')));
@@ -5026,9 +5058,10 @@
         removeCardCopy(card.uid); save();
         refreshCollectionUI(); scheduleSnapshot(1500);
         closeBid(); sfx.coin(); showToast('🔨 Enchère lancée !', 3000);
-        ON.tab = 'auctions'; ON.aucFilter = 'all';
+        ON.aucFilter = 'mine';
       } catch (e) { msg.textContent = e.message; submit.disabled = false; return; }
       await refreshLists();
+      if (!(onlineActive() && ON.mode === 'market')) showMarket();
     } },
       h('div', { class: 'bid-card' }, thumb(card, 'bid-img'), h('div', null, h('h2', null, card.n),
         h('p', { class: 'sheet-note' }, `${GAMES[gidOf(card.uid)].name} · ${card.r || ''} · ×${card.count}`),
@@ -5537,7 +5570,9 @@
   function openDeepLink(url) {
     const tab = String(url || '').replace(/^.*#/, '');
     if (!['club', 'trades', 'auctions', 'duels'].includes(tab)) return;
-    ON.tab = tab; ON.friend = null;
+    ON.friend = null;
+    if (tab === 'auctions') { ON.aucFilter = 'all'; showMarket(); return; }
+    ON.tab = tab;
     showOnline();
   }
 
@@ -5548,6 +5583,12 @@
     { id: 'bot-lucas', email: 'lucas@demo.local', pseudo: 'Lucas', games: ['pokemon', 'yugioh'] },
     { id: 'bot-emma', email: 'emma@demo.local', pseudo: 'Emma', games: ['lorcana', 'pokemon'] },
     { id: 'bot-hugo', email: 'hugo@demo.local', pseudo: 'Hugo', games: ['magic', 'riftbound'] },
+  ];
+  // vendeurs inconnus du marché (pas tes amis : leur pseudo reste caché)
+  const STRANGERS = [
+    { id: 'bot-zoe', email: 'zoe@demo.local', pseudo: 'Zoé' },
+    { id: 'bot-nathan', email: 'nathan@demo.local', pseudo: 'Nathan' },
+    { id: 'bot-ines', email: 'ines@demo.local', pseudo: 'Inès' },
   ];
   let demo = null, demoBusy = null, botT = 0, botRunning = false;
   function demoStore() {
@@ -5713,6 +5754,26 @@
       const d = await ensureDemo();
       const now = Date.now();
       await seedDemoForMe();
+      // le marché : des inconnus mettent régulièrement des cartes en vente
+      const mk = (await d.store.get('config/demo-market')) || { at: 0 };
+      if (now - mk.at > 45000) {
+        let openN = 0;
+        for (const { key } of (await d.store.list({ prefix: 'auction/' })).blobs) {
+          const a = await d.store.get(key);
+          if (a && a.status === 'open' && a.endsAt > now && STRANGERS.some(x => x.id === a.seller)) openN++;
+        }
+        const pools = [...poolMem.entries()].filter(([k]) => !k.endsWith('|' + MIX) && poolMem.get(k).length);
+        for (let k = openN; k < 4 && pools.length; k++) {
+          const who = STRANGERS[k % STRANGERS.length];
+          await botCall(who, 'POST', 'profile', { pseudo: who.pseudo });
+          const [, pool] = pick(pools);
+          const rare = pool.filter(c => c.t >= 1);
+          const c = pick(rare.length ? rare : pool);
+          await botCall(who, 'POST', 'auctions', { card: payload(c), start: [8, 30, 120, 400][c.t] || 30, hours: pick([1, 6, 24]) });
+          changed = true;
+        }
+        await d.store.setJSON('config/demo-market', { at: now });
+      }
       // demandes d'ami envoyées aux amis simulés : acceptées
       for (const { key } of (await d.store.list({ prefix: 'freq/' })).blobs) {
         const r = await d.store.get(key);
@@ -5737,7 +5798,7 @@
       for (const { key } of (await d.store.list({ prefix: 'auction/' })).blobs) {
         const a = await d.store.get(key);
         if (!a || a.status !== 'open' || a.endsAt <= now) continue;
-        if (a.seller === DEMO_ME.id && !a.bid && now - a.createdAt > 8000) { await botCall(pick(BOTS), 'POST', `auctions/${a.id}/bid`, { amount: a.start }); changed = true; }
+        if (a.seller === DEMO_ME.id && !a.bid && now - a.createdAt > 8000) { await botCall(pick([...BOTS, ...STRANGERS]), 'POST', `auctions/${a.id}/bid`, { amount: a.start }); changed = true; }
         else if (a.bid && a.bid.by === DEMO_ME.id && now - a.bid.at > 10000 && (a.bids || 0) < 3 && Math.random() < 0.6) {
           const bot = BOTS.find(b => b.id !== a.seller) || BOTS[0];
           await botCall(bot, 'POST', `auctions/${a.id}/bid`, { amount: Math.max(a.bid.amount + 1, Math.ceil(a.bid.amount * 1.1)) }); changed = true;
@@ -5768,6 +5829,7 @@
       }
       // le courrier des amis simulés ne sert à rien : on le jette
       for (const { key } of (await d.store.list({ prefix: 'mail/bot-' })).blobs) await d.store.delete(key);
+      for (const { key } of (await d.store.list({ prefix: 'auction/' })).blobs) { const a = await d.store.get(key); if (a && a.status !== 'open' && a.seller !== DEMO_ME.id && (!a.bid || a.bid.by !== DEMO_ME.id) && now - (a.settledAt || a.endsAt) > 3600e3) await d.store.delete(key); }
       // de temps en temps, un ami tire une belle carte
       const last = (await d.store.get('config/demo-pull')) || { at: 0 };
       if (now - last.at > 4 * 60e3) {
@@ -5884,6 +5946,7 @@
   }
   try { if (sessionStorage.getItem('boosterclub-cloud-loaded')) { sessionStorage.removeItem('boosterclub-cloud-loaded'); setTimeout(() => showToast('☁️ Partie de ton compte récupérée !', 3500), 1500); } } catch (e) { /* ignoré */ }
   tabOnline.addEventListener('click', () => { sfx.tap(); showOnline(); });
+  tabMarket.addEventListener('click', () => { sfx.tap(); showMarket(); });
   for (const [sheet, close] of [[tradeSheet, closeComposer], [pickSheet, closePicker], [bidSheet, closeBid], [$('miscSheet'), closeMisc]]) {
     sheet.addEventListener('click', e => { if (e.target === sheet) close(); });
   }

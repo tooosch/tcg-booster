@@ -66,8 +66,10 @@ Le stockage (Netlify Blobs) n'a besoin d'aucun réglage : il est créé automati
 
 ## Club, duels et notifications
 
-- **Amis** : on s'ajoute par pseudo (demande à accepter). Seuls les amis voient l'activité, la collection et les
-  enchères d'un joueur, et peuvent lui proposer un échange ou un duel.
+- **Amis** : on s'ajoute par pseudo (demande à accepter). Seuls les amis voient l'activité et la collection
+  d'un joueur, et peuvent lui proposer un échange ou un duel.
+- **Marché** (onglet à part) : toutes les ventes aux enchères en cours, de tous les joueurs. Vendeurs et
+  enchérisseurs restent anonymes, sauf pour leurs amis.
 - **Club** : classement de tes amis, fil d'activité (belles cartes, extensions complétées, duels) avec réactions,
   et la page de chaque ami (sa vitrine, ses doublons qui te manquent, ses souhaits).
 - **Duels** : chacun ouvre un booster offert du même jeu, le meilleur score gagne les deux mises.
