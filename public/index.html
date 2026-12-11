@@ -53,6 +53,10 @@
   .btn{pointer-events:auto;background:linear-gradient(180deg,#ffcb05,#e0a800);color:#0a0e17;border-radius:50px;padding:12px 30px;font-weight:900;font-size:.95rem;letter-spacing:1px;text-transform:uppercase;box-shadow:0 5px 0 #9a6f00,0 10px 20px rgba(0,0,0,.5);cursor:pointer;transition:transform .08s,box-shadow .08s;border:2px solid #fff6c4;font-family:inherit}
   .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #9a6f00,0 6px 12px rgba(0,0,0,.5)}
   .btn.hide{display:none}
+  .bot-row{display:flex;gap:10px;align-items:center}
+  .share-btn{pointer-events:auto;width:50px;height:50px;border-radius:50%;background:rgba(10,14,23,.85);border:2px solid #ffcb05;color:#fff;font-size:1.25rem;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+  .share-btn.hide{display:none}
+  .share-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
   /* --- VUE COLLECTION --- */
   #collection-view{position:absolute;inset:0;background:#0a0e17;transition:opacity .3s,transform .3s;opacity:0;pointer-events:none;transform:scale(1.05);z-index:100;overflow:hidden}
@@ -131,6 +135,145 @@
   .col-search:focus{border-color:#ffcb05}
   .col-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .col-tools .chips{flex:1;min-width:0;justify-content:flex-start}
+  /* Club, fil, duels */
+  .on-tabs.four button{font-size:.74rem;padding:9px 2px;position:relative}
+  .tab-n{display:inline-block;min-width:16px;padding:0 4px;margin-left:3px;border-radius:8px;background:rgba(255,255,255,.18);font-size:.62rem;line-height:16px}
+  .tab-n.hot{background:#ff6b6b;color:#fff}
+  .demo-note{background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.5);color:#d9ccff;border-radius:12px;padding:9px 12px;font-size:.74rem;font-weight:700;line-height:1.4}
+  .push-card{display:flex;align-items:center;gap:10px;justify-content:space-between;background:linear-gradient(135deg,rgba(78,205,196,.16),rgba(20,25,40,.9));border:1px solid rgba(78,205,196,.5);border-radius:14px;padding:10px 12px;color:#fff;font-size:.82rem}
+  .push-card span{display:flex;flex-direction:column;gap:2px}.push-card small{color:rgba(255,255,255,.6);font-size:.7rem}
+  .push-card.on{background:rgba(78,205,196,.08);font-weight:700}
+  .club-alert{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:rgba(124,255,178,.12);border:1px solid rgba(124,255,178,.55);color:#7cffb2;border-radius:14px;padding:11px 12px;font:inherit;font-size:.82rem;font-weight:800;text-align:left;cursor:pointer}
+  .lb{display:flex;flex-direction:column;gap:6px}
+  .lb-row{display:flex;align-items:center;gap:10px;background:#141928;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:8px 10px;color:#fff;font:inherit;text-align:left;cursor:pointer;width:100%;min-height:56px}
+  .lb-row.me{border-color:rgba(255,203,5,.55);background:linear-gradient(135deg,rgba(255,203,5,.1),#141928 60%)}
+  .lb-rank{width:26px;text-align:center;font-weight:900;font-size:1rem;color:rgba(255,255,255,.6);flex-shrink:0}
+  .avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#0a0e17;flex-shrink:0;font-size:.95rem}
+  .avatar.big{width:52px;height:52px;font-size:1.4rem}
+  .lb-main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .lb-main b{font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lb-main b small{color:#ffcb05;font-size:.7rem}
+  .lb-main > small{font-size:.66rem;color:rgba(255,255,255,.5);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lb-val{font-weight:900;color:#ffcb05;font-size:.82rem;white-space:nowrap}
+  .lb-best{width:30px;height:42px;object-fit:cover;border-radius:3px;flex-shrink:0}
+  .feed{display:flex;flex-direction:column;gap:8px}
+  .feed-item{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px}
+  .feed-item.mine{border-color:rgba(255,203,5,.3)}
+  .feed-main{flex:1;min-width:0}
+  .feed-main p{margin:0;color:#fff;font-size:.84rem;line-height:1.35}
+  .feed-main > small{display:block;color:rgba(255,255,255,.5);font-size:.68rem;font-weight:700;margin-top:2px}
+  .feed-card{width:52px;height:73px;object-fit:cover;border-radius:5px;flex-shrink:0;cursor:zoom-in;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+  .reacts{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+  .react{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:3px 7px;font-size:.85rem;cursor:pointer;color:#fff;display:flex;gap:3px;align-items:center;min-height:30px}
+  .react span{font-size:.68rem;font-weight:800}
+  .react.on{background:rgba(255,203,5,.18);border-color:#ffcb05}
+  .friend-head{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .fh-id{display:flex;gap:12px;align-items:center;color:#fff}
+  .fh-id h2{margin:0;font-size:1.2rem}.fh-id small{color:rgba(255,255,255,.55);font-size:.72rem;font-weight:700}
+  .fav-row{gap:6px}
+  .fav-thumb{width:56px;height:78px;object-fit:cover;border-radius:5px;cursor:zoom-in;border:1.5px solid #ffcb05}
+  .duel-meta{display:flex;gap:6px;flex-wrap:wrap}
+  .chip-ish{font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8)}
+  .chip-ish.gold{background:rgba(255,203,5,.15);color:#ffcb05}
+  .duel-score{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:.82rem;color:#fff}
+  .duel-vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .duel-vs > div{background:rgba(255,255,255,.04);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:4px}
+  .duel-vs small{color:rgba(255,255,255,.55);font-size:.7rem;font-weight:700}.duel-vs b{font-size:1.3rem;color:#ffcb05}
+  .deal.duel.won{border-color:rgba(124,255,178,.5)}
+  .duel-fx{position:fixed;inset:0;z-index:1250;background:radial-gradient(circle at 50% 35%,#24305a,#070a12 70%);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;padding:16px;overflow-y:auto}
+  .duel-fx.show{opacity:1;pointer-events:auto}
+  .dfx-box{width:min(420px,100%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-align:center}
+  .dfx-box h2{margin:0;color:#ffcb05;font-size:1.3rem;font-weight:900}
+  .dfx-target{margin:0;color:rgba(255,255,255,.7);font-weight:800;font-size:.85rem}
+  .dfx-score{font-size:3rem;font-weight:900;color:#fff;text-shadow:0 0 24px rgba(255,203,5,.6);line-height:1}
+  .dfx-score.bump{animation:dbump .35s ease}
+  @keyframes dbump{50%{transform:scale(1.25);color:#ffcb05}}
+  .dfx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+  .dfx-card{position:relative;aspect-ratio:5/7;perspective:800px}
+  .dfx-inner{position:absolute;inset:0;transition:transform .55s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+  .dfx-card.flip .dfx-inner{transform:rotateY(180deg)}
+  .dfx-back,.dfx-front{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#1a1e2b center/cover no-repeat;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+  .dfx-front{transform:rotateY(180deg)}
+  .dfx-front img{width:100%;height:100%;object-fit:contain}
+  .dfx-card.t2.flip .dfx-front{box-shadow:0 0 18px rgba(255,215,0,.7)}
+  .dfx-card.t3.flip .dfx-front{box-shadow:0 0 26px rgba(255,105,180,.9)}
+  .dfx-pts{position:absolute;bottom:-6px;right:-4px;background:#ffcb05;color:#0a0e17;font-weight:900;font-size:.72rem;border-radius:10px;padding:2px 7px;opacity:0;transform:scale(.5);transition:all .3s .35s}
+  .dfx-card.flip .dfx-pts{opacity:1;transform:scale(1)}
+  .dfx-status{min-height:1.4em;margin:4px 0 0;font-weight:800;color:rgba(255,255,255,.85)}
+  .dfx-box .btn{margin-top:4px}
+
+  /* Souhaits, albums, paliers */
+  .shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .shortcut{display:flex;align-items:center;gap:10px;background:#141928;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px;color:#fff;font:inherit;text-align:left;cursor:pointer;min-height:56px}
+  .shortcut .ic{font-size:1.3rem}
+  .shortcut b{display:block;font-size:.85rem;font-weight:900}.shortcut small{display:block;font-size:.68rem;font-weight:700;color:rgba(255,255,255,.55)}
+  .shortcut.hit{border-color:#7cffb2;box-shadow:0 0 14px rgba(124,255,178,.25)}
+  .shortcut.hit small{color:#7cffb2}
+  .shortcut:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .pbar .tick{position:absolute;top:0;bottom:0;width:2px;background:rgba(10,14,23,.85)}
+  .pbar .tick.on{background:rgba(10,14,23,.5)}
+  .tile.m-bronze .tile-logo{box-shadow:inset 0 0 0 2px #cd7f32}
+  .tile.m-silver .tile-logo{box-shadow:inset 0 0 0 2px #d8d8e8}
+  .tile.m-gold{border-color:#ffcb05;box-shadow:0 0 16px rgba(255,203,5,.25);background:linear-gradient(135deg,rgba(255,203,5,.12),#141928 60%)}
+  .tile.m-gold .tile-logo{box-shadow:inset 0 0 0 2px #ffcb05}
+  .tile-logo{position:relative;overflow:visible}
+  .tile-logo .medal{position:absolute;right:-7px;bottom:-7px;font-size:1rem;filter:drop-shadow(0 1px 2px #000)}
+  .ms-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.74rem;font-weight:700;color:rgba(255,255,255,.65)}
+  .ms-medal{background:rgba(255,203,5,.14);color:#ffcb05;border-radius:10px;padding:3px 8px;font-weight:900}
+  .cg.wished{border-color:#7cffb2;border-style:dashed}
+  .cg .bell{position:absolute;top:3px;right:4px;font-size:.75rem}
+  .wish-alert{background:rgba(124,255,178,.12);border:1px solid rgba(124,255,178,.5);color:#7cffb2;border-radius:12px;padding:10px 12px;font-weight:800;font-size:.82rem}
+  .wish-list{display:flex;flex-direction:column;gap:8px}
+  .wish-row{display:flex;gap:12px;align-items:center;background:#141928;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:8px}
+  .wish-row.hit{border-color:rgba(124,255,178,.55)}
+  .wish-row .wish-card{width:64px;flex-shrink:0}
+  .wish-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+  .wish-info b{color:#fff;font-size:.86rem}.wish-info small{color:rgba(255,255,255,.55);font-size:.7rem;font-weight:700}
+  .wish-chip{background:rgba(124,255,178,.14);border:1px solid rgba(124,255,178,.5);color:#7cffb2;border-radius:12px;padding:6px 10px;font:inherit;font-size:.72rem;font-weight:800;cursor:pointer;min-height:32px}
+  .wish-chip.auc{background:rgba(255,203,5,.12);border-color:rgba(255,203,5,.5);color:#ffcb05}
+  .album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .album{display:flex;flex-direction:column;gap:5px;text-align:left;background:#141928;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;color:#fff;font:inherit;cursor:pointer}
+  .album.done{border-color:#ffcb05;background:linear-gradient(160deg,rgba(255,203,5,.14),#141928 70%)}
+  .album .al-ic{font-size:1.6rem}
+  .album b{font-size:.86rem;font-weight:900}.album small{font-size:.68rem;color:rgba(255,255,255,.6);font-weight:700;min-height:2.2em}
+  .al-foot{display:flex;justify-content:space-between;font-size:.7rem;font-weight:800;color:rgba(255,255,255,.7)}
+  .al-foot span{color:#ffcb05}
+  .album:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  #wishBtn2.on{border-color:#7cffb2;color:#7cffb2}
+
+  /* Événements, stats, fabrication, célébration */
+  .hub-tabs button{font-size:.76rem;padding-left:4px;padding-right:4px}
+  .events{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+  .event{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+  .event.feat{background:linear-gradient(135deg,rgba(255,203,5,.18),rgba(255,255,255,.04));border-color:rgba(255,203,5,.45)}
+  .event.on{background:linear-gradient(135deg,rgba(124,255,178,.18),rgba(255,255,255,.04));border-color:rgba(124,255,178,.5)}
+  .ev-ic{font-size:1.4rem;flex-shrink:0}
+  .ev-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;color:#fff}
+  .ev-main b{font-size:.88rem}.ev-main small{font-size:.72rem;color:rgba(255,255,255,.65);line-height:1.35}
+  .stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
+  .rar-bars{display:flex;flex-direction:column;gap:7px}
+  .rar-row{display:grid;grid-template-columns:86px 1fr auto;gap:8px;align-items:center;font-size:.75rem;color:rgba(255,255,255,.8);font-weight:700}
+  .rar-row .bar{height:9px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
+  .rar-row .bar i{display:block;height:100%;border-radius:5px}
+  .rar-row .val{white-space:nowrap;color:rgba(255,255,255,.6);font-size:.7rem}
+  .craft-head{display:flex;gap:12px;align-items:center;margin:6px 0}
+  .craft-head b{display:block;color:#fff;font-size:1rem}.craft-head small{color:rgba(255,255,255,.6);font-size:.75rem;font-weight:700}
+  .craft-img{width:80px;border-radius:6px;flex-shrink:0;cursor:zoom-in}
+  .celebrate{position:fixed;inset:0;z-index:1300;display:flex;align-items:center;justify-content:center;background:rgba(5,8,15,.8);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s;padding:20px}
+  .celebrate.show{opacity:1;pointer-events:auto}
+  .cel-box{position:relative;z-index:1;width:min(340px,100%);background:linear-gradient(160deg,#1d2440,#0f1322);border:2px solid #ffcb05;border-radius:22px;padding:22px 20px 18px;text-align:center;color:#fff;box-shadow:0 0 60px rgba(255,203,5,.3);transform:scale(.8);transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+  .celebrate.show .cel-box{transform:scale(1)}
+  .cel-box.big{box-shadow:0 0 90px rgba(255,203,5,.55)}
+  .cel-icon{font-size:3.4rem;line-height:1;margin-bottom:6px;animation:celPop 1.2s ease-in-out infinite alternate}
+  @keyframes celPop{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.12) rotate(4deg)}}
+  .cel-box h2{margin:0 0 4px;font-size:1.3rem;font-weight:900;color:#ffcb05}
+  .cel-box p{margin:0 0 10px;color:rgba(255,255,255,.75);font-size:.86rem;font-weight:700}
+  .cel-card{width:120px;border-radius:8px;margin:4px auto 10px;display:block;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+  .cel-reward{background:rgba(255,203,5,.12);border:1px solid rgba(255,203,5,.4);color:#ffcb05;font-weight:900;border-radius:12px;padding:8px 10px;margin-bottom:12px;font-size:.92rem}
+  .cel-box .btn{width:100%}
+  .confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:confFall linear forwards}
+  @keyframes confFall{to{transform:translateY(110vh) rotate(720deg)}}
+
   /* Vente des doublons */
   .dup-sum{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px;margin-top:10px;color:#fff;font-size:.82rem;font-weight:700;display:flex;flex-direction:column;gap:4px}
   .dup-sum .ln{display:flex;justify-content:space-between;gap:10px}
@@ -443,7 +586,10 @@
     </div>
     <div class="bottom">
       <div class="hint" id="hint">Booster Club · chargement…</div>
-      <button type="button" class="btn hide" id="resetBtn">Nouveau booster</button>
+      <div class="bot-row">
+        <button type="button" class="btn hide" id="resetBtn">Nouveau booster</button>
+        <button type="button" class="share-btn hide" id="shareBtn" aria-label="Partager ce tirage">📤</button>
+      </div>
     </div>
   </div>
 
@@ -460,6 +606,10 @@
         <div class="col-stats" id="colStats"></div>
         <div class="col-sec"><h2>Ma vitrine</h2><span class="note" id="vitNote"></span></div>
         <div class="vitrine" id="vitrine"></div>
+        <div class="shortcuts">
+          <button type="button" class="shortcut" id="wishBtn"><span class="ic" aria-hidden="true">🔔</span><span><b>Mes souhaits</b><small id="wishSub"></small></span></button>
+          <button type="button" class="shortcut" id="albumsBtn"><span class="ic" aria-hidden="true">📚</span><span><b>Albums</b><small id="albumsSub"></small></span></button>
+        </div>
         <button type="button" class="sell-dupes" id="sellDupesBtn"><span class="ic" aria-hidden="true">💰</span><span><b>Vendre les doublons</b><small id="sellDupesSub"></small></span></button>
         <div class="col-sec"><h2 id="setsTitle">Mes extensions</h2>
           <select class="sort-sel" id="setSort" aria-label="Trier les extensions">
@@ -470,6 +620,9 @@
     </section>
     <section class="col-pane" id="paneSet" hidden aria-label="Extension">
       <div class="col-in" id="setBody"></div>
+    </section>
+    <section class="col-pane" id="paneMore" hidden aria-label="Collection">
+      <div class="col-in" id="moreBody"></div>
     </section>
     <section class="col-pane" id="paneSearch" hidden aria-label="Toutes mes cartes">
       <div class="col-in">
@@ -536,6 +689,9 @@
         <button type="button" class="ghost-btn" id="favBtn" aria-pressed="false"></button>
         <button type="button" class="ghost-btn" id="recycleBtn" hidden></button>
         <button type="button" class="ghost-btn" id="aucBtn" hidden>🔨 Enchères</button>
+        <button type="button" class="ghost-btn" id="wishBtn2" hidden></button>
+        <button type="button" class="ghost-btn" id="craftBtn" hidden></button>
+        <button type="button" class="ghost-btn" id="shareBtn1" hidden aria-label="Partager cette carte">📤</button>
       </div>
       <a class="cm-link" id="cmLink" href="https://www.cardmarket.com/fr" target="_blank" rel="noopener noreferrer">🇫🇷 Voir les offres FR sur Cardmarket ↗</a>
     </div>
@@ -578,6 +734,10 @@
       <details><summary>✦ Éclats, boutique et bonus</summary><ul>
         <li>Les <b>Éclats ✦</b> sont la monnaie du jeu. Ils se gagnent en jouant, jamais avec de l'argent réel.</li>
         <li>Touche ton solde en haut pour ouvrir la <b>boutique du jour</b>, renouvelée chaque nuit à minuit : booster en promo, lot de 3 boosters, carte vedette, boîte mystère.</li>
+        <li>Toujours en boutique : le <b>display de 10 boosters</b> (moins cher) et le <b>booster garanti rare</b> (au moins une ultra rare, utilisé à ta prochaine ouverture).</li>
+        <li>⭐ <b>Extension de la semaine</b> : boosters à −30 % jusqu'au dimanche. 🍀 <b>Week-end chance</b> : le samedi et le dimanche, deux fois plus d'ultra rares.</li>
+        <li>📊 L'onglet <b>Stats</b> montre tes boosters, ton meilleur tirage, tes Éclats gagnés et dépensés, et la part de chaque rareté dans tes tirages.</li>
+        <li>📤 Après un booster, le bouton <b>Partager</b> crée une belle image de ton tirage à envoyer à tes amis.</li>
         <li><b>Série de connexion</b> : reviens chaque jour pour gagner de plus en plus d'Éclats ; au 7ᵉ jour, un booster est offert.</li>
       </ul></details>
       <details><summary>🎯 Objectifs et succès</summary><ul>
@@ -592,6 +752,16 @@
         <li>⭐ <b>Vitrine</b> : mets jusqu'à 10 cartes préférées en avant en haut de ta collection.</li>
         <li><b>Vendre</b> un doublon le transforme en Éclats (2 à 150 ✦ selon la rareté). <b>Vendre les doublons</b> les vend en une fois : choisis les jeux, les raretés et combien d'exemplaires garder.</li>
         <li>🔍 cherche une carte parmi toutes celles que tu possèdes.</li>
+        <li>🏅 <b>Paliers d'extension</b> : à 50 %, 75 % et 100 % d'une extension, tu gagnes des Éclats (300, 800, 3 000 ✦) et des boosters de cette extension, et sa tuile reçoit une médaille.</li>
+        <li>🔔 <b>Souhaits</b> : sur une carte qui te manque, touche 🔔 Souhait. Tu es prévenu quand un ami l'a en double ou la met aux enchères.</li>
+        <li>🔨 <b>Fabriquer</b> : échange des doublons du même jeu contre une carte précise qui te manque (20 à 1 500 ✦ de doublons selon la rareté).</li>
+        <li>📚 <b>Albums</b> : des collections à thème à travers les extensions (Pikachu, Exodia, Stitch, dragons…), chacune récompensée.</li>
+      </ul></details>
+      <details><summary>👥 Le club, les duels et les notifications</summary><ul>
+        <li><b>Club</b> : le classement de tes amis (collection, complétion, valeur, pépites, duels) et le fil d'activité avec leurs plus belles cartes. Réagis avec 🔥 😍 😭 👏 🤯.</li>
+        <li>Touche un ami pour voir <b>sa vitrine</b>, <b>ses doublons qui te manquent</b> et lui proposer un échange déjà rempli.</li>
+        <li>⚔️ <b>Duels</b> : chacun ouvre un booster offert du même jeu, la meilleure main gagne la mise. Points : commune 1, rare 3, ultra rare 10, plus haut niveau 30. Tu gardes toutes les cartes.</li>
+        <li>🔔 Active les <b>notifications</b> pour être prévenu sur ton téléphone (sur iPhone, installe d'abord l'appli sur l'écran d'accueil).</li>
       </ul></details>
       <details><summary>🤝 Échanges entre joueurs</summary><ul>
         <li>Onglet <b>Échanges</b> : crée ton compte (e-mail + mot de passe) et choisis un pseudo.</li>
@@ -659,11 +829,19 @@
         <button type="button" data-v="shop" role="tab">🛒 Boutique</button>
         <button type="button" data-v="quests" role="tab">🎯 Objectifs</button>
         <button type="button" data-v="ach" role="tab">🏆 Succès</button>
+        <button type="button" data-v="stats" role="tab">📊 Stats</button>
       </div>
       <div id="hubBody"></div>
       <button type="button" class="btn" id="hubClose">OK</button>
     </div>
   </div>
+
+  <!-- Booster de duel -->
+  <div class="duel-fx" id="duelFx" role="dialog" aria-modal="true" aria-label="Booster de duel"></div>
+  <!-- Célébration (palier d'extension, album, duel) -->
+  <div class="celebrate" id="celebrate"></div>
+  <!-- Fenêtre du bas polyvalente (fabriquer, duel, notifications…) -->
+  <div class="sheet-backdrop" id="miscSheet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Booster Club" id="miscBody"></div></div>
 
   <!-- Vendre les doublons -->
   <div class="sheet-backdrop" id="dupSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dupTitle" id="dupBody"></div></div>
@@ -1153,7 +1331,7 @@
   //  COLLECTION + SAUVEGARDE
   // =====================================================================
   const MIN_PAGES = 5, MAX_PAGES = 300;
-  const store = { game: 'pokemon', sets: {}, games: {}, settings: { ...DEFAULT_SETTINGS }, view: {}, fav: [] };
+  const store = { game: 'pokemon', sets: {}, games: {}, settings: { ...DEFAULT_SETTINGS }, view: {}, fav: [], wish: [] };
   const emptyPage = () => new Array(16).fill(null);
   const newBinder = name => ({ name, pages: Array.from({ length: MIN_PAGES }, emptyPage) });
   function gcol(gid) {
@@ -1169,7 +1347,7 @@
     for (const [gid, c] of Object.entries(store.games)) {
       games[gid] = { cards: [...c.cards.values()].map(e => [e.uid, e.count, e.r, e.t, e.n, e.v, e.at || 0, e.p ?? null, e.cur || '', e.pAt || 0, e.cm || '', e.ne || '']), binders: c.binders, active: c.activeBinderIndex };
     }
-    if (!lsSet(STORAGE_KEY, { v: SAVE_VERSION, game: store.game, sets: store.sets, mixDefault: true, autoFlipDefault: true, settings: store.settings, view: store.view, eco: store.eco, fav: store.fav, games })) {
+    if (!lsSet(STORAGE_KEY, { v: SAVE_VERSION, game: store.game, sets: store.sets, mixDefault: true, autoFlipDefault: true, settings: store.settings, view: store.view, eco: store.eco, fav: store.fav, wish: store.wish, games })) {
       storageOK = false;
       showToast('⚠️ Sauvegarde impossible sur ce navigateur', 3500);
     }
@@ -1260,13 +1438,15 @@
       const a = g.active | 0;
       c.activeBinderIndex = a >= 0 && a < c.binders.length ? a : 0;
     }
+    if (Array.isArray(data.wish)) store.wish = data.wish.filter(w => w && typeof w.uid === 'string' && GAMES[gidOf(w.uid)] && !gcol(gidOf(w.uid)).cards.has(w.uid)).slice(0, 200).map(w => ({ uid: w.uid, r: String(w.r || ''), t: clamp(w.t | 0, 0, 3), n: String(w.n || '').slice(0, 120), v: sanitizeVariants(w.v) || [], at: +w.at || 0 })).filter(w => w.v.length);
     if (Array.isArray(data.fav)) store.fav = [...new Set(data.fav.filter(u => typeof u === 'string' && GAMES[gidOf(u)] && gcol(gidOf(u)).cards.has(u)))].slice(0, 10);
   }
   function addToCollection(card) {
     const c = gcol(gidOf(card.uid));
     const existing = c.cards.get(card.uid);
     if (existing) existing.count++;
-    else c.cards.set(card.uid, { uid: card.uid, r: card.r, t: card.t, n: card.n, v: card.v, count: 1, at: Date.now(), p: card.p ?? null, cur: card.cur || '', pAt: card.p != null ? Date.now() : 0, cm: card.cm || '', ne: card.ne || '' });
+    else if (store.wish.length) wishGot(card.uid);
+    if (!existing) c.cards.set(card.uid, { uid: card.uid, r: card.r, t: card.t, n: card.n, v: card.v, count: 1, at: Date.now(), p: card.p ?? null, cur: card.cur || '', pAt: card.p != null ? Date.now() : 0, cm: card.cm || '', ne: card.ne || '' });
     save();
     return !existing;
   }
@@ -1340,7 +1520,7 @@
   // =====================================================================
   const $ = id => document.getElementById(id);
   const cv = $('cv'), ctx = cv.getContext('2d');
-  const scoreEl = $('score'), scoreTotalEl = $('scoreTotal'), hintEl = $('hint'), resetBtn = $('resetBtn');
+  const scoreEl = $('score'), scoreTotalEl = $('scoreTotal'), hintEl = $('hint'), resetBtn = $('resetBtn'), shareBtn = $('shareBtn');
   const setSelect = $('setSelect'), colGameChips = $('colGameChips');
   const modal = $('modal'), modalCard = $('modalCard'), modalImg = $('modalImg');
   const modalLoading = $('modalLoading'), shineLayer = $('shineLayer'), langBadge = $('langBadge'), rarityBadge = $('rarityBadge');
@@ -1428,7 +1608,7 @@
       for (let attempt = 0; attempt < 30; attempt++) {
         const k = Math.floor(Math.random() * pools.length);
         const pool = pools[k];
-        const r = weighted(slot);
+        const r = weighted(isLucky() ? slot.map(([rr, w]) => [rr, (tiers[rr] ?? 0) >= 2 ? w * 2 : w]) : slot);
         let list = idx[k].get(r);
         if (!list || !list.length) {
           // rareté absente : même palier, sinon palier inférieur
@@ -1478,6 +1658,7 @@
     scoreEl.textContent = '0';
     scoreTotalEl.textContent = CONFIG.totalCards;
     resetBtn.classList.add('hide');
+    shareBtn.classList.add('hide');
     resetBtn.textContent = 'Nouveau booster';
     closeModal();
     state.loading = true;
@@ -1760,7 +1941,8 @@
     const token = packToken;
     const gid = store.game, set = store.sets[gid];
     rollDay();
-    if (!pay(gid, set)) { state.isDragging = false; cannotPayToast(); return; }
+    state.lastPay = pay(gid, set);
+    if (!state.lastPay) { state.isDragging = false; cannotPayToast(); return; }
     state.phase = 'opening';
     state.isDragging = false;
     const b = state.booster;
@@ -1771,6 +1953,19 @@
     eco.pity[gid] = state.cards.some(c => c.t >= 3) ? 0 : (eco.pity[gid] || 0) + 1;
     track('pack', 1, { gid, set });
     if (state.pityUsed) setTimeout(() => showToast('💎 Garantie activée : une carte très rare est dans ce booster !', 3000), eco.daily.first ? 400 : 3600);
+    const paid = state.lastPay;
+    if (paid && paid.gr && state.pools && !state.cards.some(c => c.t >= 2)) {
+      const all = state.pools.flat().filter(c => c.t >= 2 && !state.cards.some(x => x.uid === c.uid));
+      if (all.length) {
+        const meta = all[Math.floor(Math.random() * all.length)];
+        const old = state.cards[state.cards.length - 1];
+        const c = makeCard(meta, old.x, old.y);
+        fetchCardImage(c).then(res => { if (res) c.img = res.img; });
+        state.cards[state.cards.length - 1] = c;
+        layoutCards();
+      }
+      setTimeout(() => showToast('💎 Booster garanti : une carte ultra rare ou mieux est dedans !', 3000), 500);
+    }
     // premier booster du jour : une carte bonus
     if (!eco.daily.first && state.pools) {
       eco.daily.first = true;
@@ -1848,7 +2043,8 @@
   function onCardFlipped(card) {
     card.isNew = addToCollection(card);
     const st = store.eco.stats;
-    if (card.t === 1) st.t1++; else if (card.t === 2) st.t2++; else if (card.t === 3) st.t3++;
+    if (card.t === 0) st.t0++; else if (card.t === 1) st.t1++; else if (card.t === 2) st.t2++; else if (card.t === 3) st.t3++;
+    noteBestPull(card);
     if (card.t >= 1) track('rare');
     if (card.t >= 2) track('ultra');
     if (card.isNew) track('new');
@@ -1875,9 +2071,15 @@
     const dup = state.cards.length - fresh;
     showToast(`✨ ${plural(fresh, 'nouvelle')} · ${plural(dup, 'double')}`, 2800);
     resetBtn.classList.remove('hide');
+    shareBtn.classList.remove('hide');
     hintEl.classList.remove('hide');
     hintEl.textContent = '👆 Touche une carte pour la voir en grand';
     checkAchievements();
+    // pépite du booster → fil d'activité du club
+    const top = state.cards.slice().sort((a, b) => pullScore(b) - pullScore(a))[0];
+    if (top && (top.t >= 3 || (top.p != null && top.p >= 15))) postFeed({ kind: 'pull', card: top, gid: gidOf(top.uid), setName: setName(gidOf(top.uid), setOf(top.uid)), p: top.p, cur: top.cur });
+    const keys = keysOf(state.cards);
+    Promise.all([...new Set(keys)].map(k => { const [g, st] = k.split('|'); return getPool(g, st).catch(() => null); })).then(() => { checkMilestones(keys); checkAlbums(); });
   }
 
   // =====================================================================
@@ -2378,7 +2580,7 @@
       getPool(gid, set).catch(() => { poolFailed.add(key); }).finally(() => {
         poolRunning--;
         clearTimeout(poolRenderT);
-        poolRenderT = setTimeout(() => { if (pane.name === 'home' && collectionView.classList.contains('active')) renderHome(); checkAchievements(); }, 300);
+        poolRenderT = setTimeout(() => { if (pane.name === 'home' && collectionView.classList.contains('active')) renderHome(); checkAchievements(); checkMilestones(); }, 300);
         pumpPools();
       });
     }
@@ -2433,6 +2635,7 @@
       if (showVal && card.p != null) b.append(h('span', { class: 'val' }, fmtPrice(card.p, card.cur)));
     } else {
       b.append(h('span', { class: 'ph' }, h('b', null, no ? '#' + no : '?'), h('span', null, card.n)));
+      if (isWished(card.uid)) { b.classList.add('wished'); b.append(h('span', { class: 'bell', 'aria-hidden': 'true' }, '🔔')); }
     }
     return b;
   }
@@ -2443,6 +2646,7 @@
     paneHome.hidden = name !== 'home';
     paneSet.hidden = name !== 'set';
     paneSearch.hidden = name !== 'search';
+    paneMore.hidden = name !== 'more';
   }
   function gameChips(container, active, onPick) {
     container.textContent = '';
@@ -2484,12 +2688,18 @@
       stat(tot ? `${Math.floor(100 * have / tot)} %` : '—', 'complétion', 'g'),
       stat(valueText(games), 'valeur estimée', 'y'));
     renderVitrine();
+    store.wish = store.wish.filter(w => !ownedCount(w.uid));
+    const wm = ON.profile ? wishMatches() : new Map();
+    $('wishSub').textContent = store.wish.length ? `${store.wish.length} carte${store.wish.length > 1 ? 's' : ''}${wm.size ? ` · ${wm.size} dispo !` : ''}` : 'aucune pour l\'instant';
+    $('wishBtn').classList.toggle('hit', wm.size > 0);
+    $('albumsSub').textContent = `${ALBUMS.filter(a => store.eco.albumAwards[a.id]).length} / ${ALBUMS.length} complétés`;
     const dupes = dupesTotal(GAME_IDS);
     sellDupesBtn.disabled = !dupes;
     sellDupesSub.textContent = dupes ? `${plural(dupes, 'doublon')} en tout · choisis les jeux et les raretés` : 'Aucun doublon pour le moment';
     setSort.value = colUI.sort;
     setsTitle.textContent = groups.length ? `Mes extensions (${groups.length})` : 'Mes extensions';
     setTiles.textContent = '';
+    setTimeout(() => checkMilestones(groups.filter(g => g.total).map(g => `${g.gid}|${g.set}`)), 0);
     if (!groups.length) {
       setTiles.append(h('div', { class: 'col-empty' }, `Tu n'as encore aucune carte${colGame === 'all' ? '' : ' ' + GAMES[colGame].name}.`, h('br'), 'Ouvre des boosters pour commencer ta collection !',
         h('br'), h('button', { type: 'button', class: 'on-primary', onclick: () => showBooster() }, 'Ouvrir un booster')));
@@ -2498,12 +2708,13 @@
     for (const g of groups) {
       const th = GAMES[g.gid].theme;
       const pct = g.total ? Math.min(100, Math.round(100 * g.have / g.total)) : 0;
-      const bar = h('div', { class: 'pbar' + (!g.total && !g.failed ? ' load' : '') }, h('i', { class: pct >= 60 ? 'hi' : null, style: `width:${pct}%` }));
+      const bar = h('div', { class: 'pbar' + (!g.total && !g.failed ? ' load' : '') }, h('i', { class: pct >= 60 ? 'hi' : null, style: `width:${pct}%` }), g.total ? [50, 75].map(m => h('span', { class: 'tick' + (pct >= m ? ' on' : ''), style: `left:${m}%` })) : null);
       const count = g.total ? `${g.have} / ${g.total}` : `${g.owned} carte${g.owned > 1 ? 's' : ''}`;
       const sub = [colGame === 'all' ? GAMES[g.gid].name : '', g.total ? `${pct} %` : (g.failed ? 'liste indisponible' : 'chargement…'), g.dupes ? `${g.dupes} doublon${g.dupes > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
       const chev = svgEl('<svg class="tile-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>');
-      setTiles.append(h('button', { type: 'button', class: 'tile', onclick: () => openSet(g.gid, g.set) },
-        h('span', { class: 'tile-logo', style: `background:linear-gradient(145deg,${th.band},${th.g[2]})`, 'aria-hidden': 'true' }, g.set.slice(0, 7)),
+      const medal = g.total ? medalOf(pct) : null;
+      setTiles.append(h('button', { type: 'button', class: 'tile' + (medal ? ' m-' + medal.cls : ''), onclick: () => openSet(g.gid, g.set) },
+        h('span', { class: 'tile-logo', style: `background:linear-gradient(145deg,${th.band},${th.g[2]})`, 'aria-hidden': 'true' }, g.set.slice(0, 7), medal ? h('span', { class: 'medal' }, medal.icon) : null),
         h('span', { class: 'tile-main' },
           h('span', { class: 'tile-top' }, h('span', { class: 'tile-name' }, g.name), h('span', { class: 'tile-count' }, count)),
           bar,
@@ -2564,7 +2775,13 @@
     setBody.append(h('div', { class: 'set-head' }, back,
       h('div', { class: 'set-title' }, h('h1', null, setName(gid, set)), h('small', null, `${GAMES[gid].name} · ${set.toUpperCase()}`)),
       h('div', { class: 'set-pct' }, h('b', null, total ? `${pct} %` : '—'), h('small', null, total ? `${have} / ${total}` : `${have} carte${have > 1 ? 's' : ''}`))));
-    setBody.append(h('div', { class: 'pbar big' + (loading ? ' load' : '') }, h('i', { class: pct >= 60 ? 'hi' : null, style: `width:${pct}%` })));
+    setBody.append(h('div', { class: 'pbar big' + (loading ? ' load' : '') }, h('i', { class: pct >= 60 ? 'hi' : null, style: `width:${pct}%` }), total ? [50, 75].map(m => h('span', { class: 'tick' + (pct >= m ? ' on' : ''), style: `left:${m}%` })) : null));
+    if (total) {
+      const next = MILESTONES.find(m => pct < m);
+      const medal = medalOf(pct);
+      setBody.append(h('div', { class: 'ms-line' }, medal ? h('span', { class: 'ms-medal' }, `${medal.icon} ${medal.label}`) : null,
+        h('span', null, next ? `Prochain palier ${next} % : +${fmtCoins(ECO.setRewards[next].coins)}${ECO.setRewards[next].tickets ? ` et 🎟 ${ECO.setRewards[next].tickets}` : ''} · encore ${Math.ceil(next * total / 100) - have} carte${Math.ceil(next * total / 100) - have > 1 ? 's' : ''}` : '🏆 Extension complète, bravo !')));
+    }
     const counts = { all: list.length, own: have, miss: list.filter(x => !x.count).length, dup: list.filter(x => x.count > 1).length };
     const tabs = h('div', { class: 'seg tabs4', role: 'radiogroup', 'aria-label': 'Afficher' });
     for (const [id, label] of [['all', 'Toutes'], ['own', 'Possédées'], ['miss', 'Manquantes'], ['dup', 'Doublons']]) {
@@ -2644,6 +2861,8 @@
   $('colSearchBtn').addEventListener('click', () => { pane.q = ''; colSearch.value = ''; openSearch(); });
   setSort.addEventListener('change', () => { colUI.sort = setSort.value; saveColUI(); renderHome(); });
   sellDupesBtn.addEventListener('click', () => openDupSheet());
+  $('wishBtn').addEventListener('click', () => openMore('wish'));
+  $('albumsBtn').addEventListener('click', () => openMore('albums'));
 
   // Vitrine
   function toggleFav(uid) {
@@ -2666,11 +2885,168 @@
     clearTimeout(refreshT);
     refreshT = setTimeout(() => {
       if (!collectionView.classList.contains('active')) return;
-      const keep = { home: paneHome, set: paneSet, search: paneSearch }[pane.name];
+      const keep = { home: paneHome, set: paneSet, search: paneSearch, more: paneMore }[pane.name];
       const top = keep ? keep.scrollTop : 0;
-      if (pane.name === 'set') renderSet(); else if (pane.name === 'search') renderSearch(); else renderHome();
+      if (pane.name === 'set') renderSet(); else if (pane.name === 'search') renderSearch(); else if (pane.name === 'more') renderMore(); else renderHome();
       if (keep) keep.scrollTop = top;
     }, 30);
+  }
+
+  // =====================================================================
+  //  LISTE DE SOUHAITS + ALBUMS THÉMATIQUES
+  // =====================================================================
+  const WISH_MAX = 200;
+  const isWished = uid => store.wish.some(w => w.uid === uid);
+  function toggleWish(card) {
+    const i = store.wish.findIndex(w => w.uid === card.uid);
+    if (i >= 0) { store.wish.splice(i, 1); showToast('Retirée de ta liste de souhaits'); }
+    else {
+      if (ownedCount(card.uid)) return false;
+      if (store.wish.length >= WISH_MAX) { sfx.deny(); showToast(`Liste pleine (${WISH_MAX} cartes)`); return false; }
+      const { uid, r, t, n, v } = card;
+      store.wish.push({ uid, r, t, n, v, at: Date.now() });
+      showToast('🔔 Ajoutée à ta liste de souhaits : tu seras prévenu si un ami l\'a en double', 3200);
+    }
+    save();
+    try { onlineDirty(); } catch (e) { /* hors ligne */ }
+    return true;
+  }
+  // Une carte de la liste obtenue : on la retire et on fête ça
+  function wishGot(uid) {
+    const i = store.wish.findIndex(w => w.uid === uid);
+    if (i < 0) return;
+    const w = store.wish.splice(i, 1)[0];
+    setTimeout(() => showToast(`🔔 Souhait exaucé : ${w.n} !`, 3200), 900);
+  }
+
+  const ALBUM_CHAMPS = /^(aatrox|ahri|annie|ashe|azir|braum|caitlyn|darius|draven|ekko|ezreal|fiora|garen|irelia|jax|jayce|jhin|jinx|kai'sa|katarina|kayn|lee sin|leona|lillia|lucian|lux|malphite|master yi|miss fortune|ornn|renata glasc|rek'sai|rell|rumble|sett|sivir|teemo|thresh|vayne|vi|viktor|volibear|warwick|yasuo|yone|zed|ziggs)\b/i;
+  const ALBUMS = [
+    { id: 'pikachu', icon: '⚡', name: 'Pikachu en folie', desc: '10 cartes Pikachu différentes', games: ['pokemon'], re: /pikachu/i, goal: 10, reward: 400 },
+    { id: 'dracaufeu', icon: '🔥', name: 'Lignée de Dracaufeu', desc: 'Salamèche, Reptincel, Dracaufeu : 9 cartes', games: ['pokemon'], re: /salam[eè]che|reptincel|dracaufeu/i, goal: 9, reward: 500 },
+    { id: 'evoli', icon: '🦊', name: 'Famille Évoli', desc: 'Évoli et ses 8 évolutions', games: ['pokemon'], names: ['Évoli', 'Aquali', 'Voltali', 'Pyroli', 'Mentali', 'Noctali', 'Phyllali', 'Givrali', 'Nymphali'], reward: 900 },
+    { id: 'mew', icon: '🧬', name: 'Mew et Mewtwo', desc: '6 cartes Mew ou Mewtwo', games: ['pokemon'], re: /\bmew(two)?\b/i, goal: 6, reward: 400 },
+    { id: 'exodia', icon: '🔺', name: 'Exodia l\'Interdit', desc: 'Réunis les 5 pièces d\'Exodia', games: ['yugioh'], names: ['Éxodia l\'Interdit', 'Bras Droit de l\'Interdit', 'Bras Gauche de l\'Interdit', 'Jambe Droite de l\'Interdit', 'Jambe Gauche de l\'Interdit'], reward: 2500 },
+    { id: 'legendes', icon: '🐉', name: 'Légendes du Duel', desc: 'Yeux Bleus, Magicien Sombre, Yeux Rouges', games: ['yugioh'], names: ['Dragon Blanc aux Yeux Bleus', 'Magicien Sombre', 'Dragon Noir aux Yeux Rouges'], reward: 900 },
+    { id: 'stitch', icon: '👽', name: 'Ohana', desc: '5 cartes Stitch', games: ['lorcana'], re: /stitch/i, goal: 5, reward: 400 },
+    { id: 'mickey', icon: '🐭', name: 'La bande à Mickey', desc: 'Mickey, Minnie, Donald et Dingo : 8 cartes', games: ['lorcana'], re: /mickey|minnie|donald|dingo/i, goal: 8, reward: 500 },
+    { id: 'anges', icon: '😇', name: 'Chœur céleste', desc: '6 anges de Magic', games: ['magic'], re: /\bange\b|\bangel\b|archange/i, goal: 6, reward: 400 },
+    { id: 'champions', icon: '⚔️', name: 'Champions de Runeterra', desc: '8 champions différents de Riftbound', games: ['riftbound'], re: ALBUM_CHAMPS, goal: 8, distinct: true, reward: 500 },
+    { id: 'dragons', icon: '🐲', name: 'Dragons de tous les jeux', desc: '15 cartes « dragon », tous jeux confondus', games: null, re: /dragon|dracaufeu/i, goal: 15, reward: 600 },
+    { id: 'tous', icon: '🎴', name: 'Grand collectionneur', desc: '25 cartes différentes dans chacun des 5 jeux', special: 'allgames', goal: 5, reward: 1500 },
+  ];
+  const baseName = n => String(n || '').split(/\s[–-]\s|,/)[0].trim();
+  function albumState(a) {
+    const games = a.games || GAME_IDS;
+    if (a.special === 'allgames') {
+      const per = GAME_IDS.map(g => gcol(g).cards.size);
+      return { have: per.filter(n => n >= 25).length, goal: 5, cards: [], per };
+    }
+    const cards = [];
+    for (const g of games) for (const e of gcol(g).cards.values()) {
+      if (a.names ? a.names.some(n => norm(baseName(e.n)) === norm(n) || norm(e.n).startsWith(norm(n) + ' ')) : a.re.test(e.n)) cards.push(e);
+    }
+    if (a.names) {
+      const slots = a.names.map(n => ({ name: n, card: cards.filter(e => norm(baseName(e.n)) === norm(n) || norm(e.n).startsWith(norm(n) + ' ')).sort((x, y) => y.t - x.t)[0] || null }));
+      return { have: slots.filter(s => s.card).length, goal: a.names.length, cards, slots };
+    }
+    const have = a.distinct ? new Set(cards.map(e => norm(baseName(e.n)))).size : cards.length;
+    return { have: Math.min(have, a.goal), goal: a.goal, cards: cards.sort((x, y) => y.t - x.t || collator.compare(x.n, y.n)) };
+  }
+  function checkAlbums() {
+    const e = store.eco;
+    for (const a of ALBUMS) {
+      if (e.albumAwards[a.id]) continue;
+      const st = albumState(a);
+      if (st.have < st.goal) continue;
+      e.albumAwards[a.id] = 1;
+      e.stats.albums++;
+      addCoins(a.reward, 'album', { id: a.id });
+      store.eco.tickets.push({ g: null, s: null });
+      save(); updateEcoUI();
+      celebrate({ icon: a.icon, title: 'Album complété !', sub: `${a.name} · ${a.desc}`, reward: `+${fmtCoins(a.reward)} · 🎟 un booster offert`, big: a.reward >= 900 });
+      postFeed({ kind: 'album', title: a.name });
+    }
+  }
+
+  // ---------- Panneau « plus » : souhaits, albums, un album ----------
+  const paneMore = $('paneMore'), moreBody = $('moreBody');
+  function moreHead(title, sub, back) {
+    const b = h('button', { type: 'button', class: 'round-btn plain', 'aria-label': 'Retour', onclick: back || (() => { showPane('home'); renderHome(); sfx.tap(); }) });
+    b.append(svgEl(SVG_BACK));
+    return h('div', { class: 'set-head' }, b, h('div', { class: 'set-title' }, h('h1', null, title), sub ? h('small', null, sub) : null));
+  }
+  function openMore(sub, arg) {
+    pane.more = sub; pane.moreArg = arg;
+    showPane('more');
+    paneMore.scrollTop = 0;
+    renderMore();
+    sfx.tap();
+    if (sub === 'wish') loadFriendColls().then(() => { if (pane.name === 'more' && pane.more === 'wish') renderMore(); });
+  }
+  function renderMore() {
+    moreBody.textContent = '';
+    if (pane.more === 'wish') return renderWish();
+    if (pane.more === 'albums') return renderAlbums();
+    if (pane.more === 'album') return renderAlbum(ALBUMS.find(a => a.id === pane.moreArg));
+  }
+  function renderWish() {
+    store.wish = store.wish.filter(w => !ownedCount(w.uid));
+    moreBody.append(moreHead('Mes souhaits', `${store.wish.length} carte${store.wish.length > 1 ? 's' : ''} · touche 🔔 sur une carte manquante pour l'ajouter`));
+    if (!store.wish.length) { moreBody.append(h('div', { class: 'col-empty' }, 'Ta liste est vide.', h('br'), 'Ouvre une extension, touche une carte qui te manque, puis 🔔 Souhait.')); return; }
+    const matches = wishMatches();
+    const found = store.wish.filter(w => matches.get(w.uid));
+    if (found.length) moreBody.append(h('div', { class: 'wish-alert' }, `🔔 ${plural(found.length, 'carte')} de ta liste ${found.length > 1 ? 'sont disponibles' : 'est disponible'} chez tes amis ou aux enchères !`));
+    const list = h('div', { class: 'wish-list' });
+    const nav = store.wish.slice();
+    for (const [i, w] of store.wish.entries()) {
+      const m = matches.get(w.uid);
+      const tile = cardTile(w, 1, () => openModal(w, { list: nav, i }));
+      tile.classList.add('wish-card');
+      const info = h('div', { class: 'wish-info' }, h('b', null, w.n), h('small', null, `${GAMES[gidOf(w.uid)].name} · ${setName(gidOf(w.uid), setOf(w.uid))}`));
+      if (m) {
+        for (const f of m.friends.slice(0, 3)) info.append(h('button', { type: 'button', class: 'wish-chip', onclick: () => proposeFor(f, w) }, `🤝 ${f.pseudo} en a ${f.count}`));
+        for (const a of m.auctions.slice(0, 2)) info.append(h('button', { type: 'button', class: 'wish-chip auc', onclick: () => { showOnline(); ON.tab = 'auctions'; renderOnline(); } }, `🔨 Aux enchères · ${fmtCoins(a.bid ? a.bid.amount : a.start)}`));
+      } else info.append(h('small', { class: 'wish-none' }, ON.profile ? 'Personne ne l\'a en double pour l\'instant' : 'Connecte-toi (onglet Échanges) pour voir qui l\'a'));
+      list.append(h('div', { class: 'wish-row' + (m ? ' hit' : '') }, tile, info));
+    }
+    moreBody.append(list);
+  }
+  function renderAlbums() {
+    const done = ALBUMS.filter(a => store.eco.albumAwards[a.id]).length;
+    moreBody.append(moreHead('Albums', `${done} / ${ALBUMS.length} complétés · récompense à chaque album fini`));
+    const grid = h('div', { class: 'album-grid' });
+    for (const a of ALBUMS) {
+      const st = albumState(a), ok = !!store.eco.albumAwards[a.id];
+      const pct = Math.round(100 * st.have / st.goal);
+      grid.append(h('button', { type: 'button', class: 'album' + (ok ? ' done' : ''), onclick: () => openMore('album', a.id) },
+        h('span', { class: 'al-ic', 'aria-hidden': 'true' }, a.icon),
+        h('b', null, a.name), h('small', null, a.desc),
+        h('div', { class: 'pbar' }, h('i', { class: ok ? 'hi' : null, style: `width:${pct}%` })),
+        h('span', { class: 'al-foot' }, ok ? '✓ Complété' : `${st.have} / ${st.goal}`, h('span', null, `+${fmtCoins(a.reward)}`))));
+    }
+    moreBody.append(grid);
+  }
+  function renderAlbum(a) {
+    if (!a) { openMore('albums'); return; }
+    const st = albumState(a), ok = !!store.eco.albumAwards[a.id];
+    moreBody.append(moreHead(`${a.icon} ${a.name}`, `${a.desc} · ${st.have} / ${st.goal}${ok ? ' · ✓ complété' : ''}`, () => openMore('albums')));
+    moreBody.append(h('div', { class: 'pbar big' }, h('i', { class: ok ? 'hi' : null, style: `width:${Math.round(100 * st.have / st.goal)}%` })));
+    const grid = h('div', { class: 'cgrid' });
+    if (a.special === 'allgames') {
+      moreBody.append(h('div', { class: 'rar-bars' }, GAME_IDS.map((g, i) => h('div', { class: 'rar-row' }, h('span', { class: 'nm' }, GAMES[g].name),
+        h('span', { class: 'bar' }, h('i', { style: `width:${Math.min(100, 4 * st.per[i])}%;background:${GAMES[g].theme.accent}` })), h('span', { class: 'val' }, `${Math.min(25, st.per[i])} / 25`)))));
+      return;
+    }
+    if (st.slots) {
+      const nav = st.slots.filter(s => s.card).map(s => s.card);
+      for (const s of st.slots) grid.append(s.card ? cardTile(s.card, s.card.count, () => openModal(s.card, { list: nav, i: nav.indexOf(s.card) })) : h('div', { class: 'cg miss' }, h('span', { class: 'ph' }, h('b', null, '?'), h('span', null, s.name))));
+    } else {
+      const nav = st.cards;
+      st.cards.forEach((e, i) => grid.append(cardTile(e, e.count, () => openModal(e, { list: nav, i }))));
+      for (let k = st.have; k < st.goal; k++) grid.append(h('div', { class: 'cg miss' }, h('span', { class: 'ph' }, h('b', null, '?'), h('span', null, 'à trouver'))));
+    }
+    moreBody.append(grid);
+    if (!ok) moreBody.append(h('p', { class: 'col-hint' }, `Récompense : +${fmtCoins(a.reward)} et un booster offert`));
   }
 
   // =====================================================================
@@ -2783,6 +3159,127 @@
   function toggleIn(arr, x) { const i = arr.indexOf(x); if (i >= 0) arr.splice(i, 1); else arr.push(x); }
 
   // =====================================================================
+  //  PARTAGER UN TIRAGE (image à envoyer sur WhatsApp, Discord…)
+  // =====================================================================
+  // Charge une image utilisable dans un canvas (le site d'origine doit l'autoriser)
+  async function loadShareImg(card) {
+    const urls = [];
+    for (const v of card.v || []) { if (v.hi) urls.push(v.hi); if (v.lo) urls.push(v.lo); }
+    for (const u of urls) {
+      try {
+        const r = await fetch(u, { mode: 'cors', credentials: 'omit' });
+        if (!r.ok) continue;
+        const blob = await r.blob();
+        if ('createImageBitmap' in window) return await createImageBitmap(blob);
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        await new Promise((ok, ko) => { img.onload = ok; img.onerror = ko; img.src = url; });
+        return img;
+      } catch (e) { /* image suivante */ }
+    }
+    return null;
+  }
+  function rrect(c, x, y, w, h2, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h2, r); c.arcTo(x + w, y + h2, x, y + h2, r); c.arcTo(x, y + h2, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function wrapText(c, text, x, y, maxW, lh, maxLines) {
+    const words = String(text).split(/\s+/); let line = '', n = 0;
+    for (let i = 0; i < words.length; i++) {
+      const test = line ? line + ' ' + words[i] : words[i];
+      if (c.measureText(test).width > maxW && line) { c.fillText(line, x, y); y += lh; line = words[i]; if (++n >= maxLines - 1) { line = words.slice(i).join(' '); break; } }
+      else line = test;
+    }
+    while (line && c.measureText(line).width > maxW && line.length > 3) line = line.slice(0, -2).trim() + '…';
+    c.fillText(line, x, y);
+  }
+  async function buildShareImage(cards, { title, sub } = {}) {
+    const W = 1080, H = 1350;
+    const cv2 = document.createElement('canvas'); cv2.width = W; cv2.height = H;
+    const c = cv2.getContext('2d');
+    const gid = gidOf(cards[0].uid), th = GAMES[gid].theme;
+    const bg = c.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, th.g[1]); bg.addColorStop(0.55, '#0d1222'); bg.addColorStop(1, '#05070d');
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    const glow = c.createRadialGradient(W / 2, H * 0.5, 0, W / 2, H * 0.5, W * 0.7);
+    glow.addColorStop(0, 'rgba(255,203,5,0.18)'); glow.addColorStop(1, 'rgba(255,203,5,0)');
+    c.fillStyle = glow; c.fillRect(0, 0, W, H);
+    c.textAlign = 'center';
+    c.fillStyle = '#ffcb05'; c.font = '900 64px system-ui, -apple-system, Segoe UI, sans-serif';
+    c.fillText('BOOSTER CLUB', W / 2, 108);
+    c.fillStyle = '#ffffff'; c.font = '800 40px system-ui, -apple-system, Segoe UI, sans-serif';
+    wrapText(c, title || 'Mon tirage', W / 2, 168, W - 120, 46, 1);
+    c.fillStyle = 'rgba(255,255,255,0.65)'; c.font = '700 30px system-ui, -apple-system, Segoe UI, sans-serif';
+    c.fillText(sub || GAMES[gid].name, W / 2, 214);
+    const imgs = await Promise.all(cards.map(loadShareImg));
+    const n = cards.length;
+    const cols = n === 1 ? 1 : n <= 4 ? 2 : 3, rows = Math.ceil(n / cols);
+    const areaTop = 250, areaH = H - areaTop - 150, gap = 26;
+    let cw = Math.min((W - 120 - gap * (cols - 1)) / cols, ((areaH - gap * (rows - 1)) / rows) * 5 / 7);
+    if (n === 1) cw = Math.min(620, cw);
+    const ch = cw * 7 / 5;
+    const totalH = rows * ch + (rows - 1) * gap, y0 = areaTop + (areaH - totalH) / 2;
+    const TIER = ['rgba(255,255,255,0.25)', '#c0c0ff', '#ffd700', '#ff69b4'];
+    cards.forEach((card, i) => {
+      const r = Math.floor(i / cols), col = i % cols;
+      const inRow = Math.min(cols, n - r * cols);
+      const x = (W - (inRow * cw + (inRow - 1) * gap)) / 2 + col * (cw + gap), y = y0 + r * (ch + gap);
+      c.save();
+      if (card.t >= 2) { c.shadowColor = TIER[card.t]; c.shadowBlur = card.t === 3 ? 60 : 40; }
+      rrect(c, x, y, cw, ch, 18); c.fillStyle = '#1a1e2b'; c.fill();
+      c.restore();
+      c.save(); rrect(c, x, y, cw, ch, 18); c.clip();
+      const im = imgs[i];
+      if (im) {
+        const s = Math.min(cw / im.width, ch / im.height), iw = im.width * s, ih = im.height * s;
+        c.drawImage(im, x + (cw - iw) / 2, y + (ch - ih) / 2, iw, ih);
+      } else {
+        const g2 = c.createLinearGradient(x, y, x + cw, y + ch); g2.addColorStop(0, th.band); g2.addColorStop(1, th.g[2]);
+        c.fillStyle = g2; c.fillRect(x, y, cw, ch);
+        c.fillStyle = '#fff'; c.font = `900 ${Math.round(cw / 9)}px system-ui, sans-serif`;
+        wrapText(c, card.n, x + cw / 2, y + ch / 2 - cw / 10, cw - 30, cw / 8, 3);
+        c.fillStyle = 'rgba(255,255,255,0.7)'; c.font = `700 ${Math.round(cw / 14)}px system-ui, sans-serif`;
+        c.fillText(GAMES[gidOf(card.uid)].labels[card.r] || card.r || '', x + cw / 2, y + ch - cw / 8);
+      }
+      c.restore();
+      c.lineWidth = card.t >= 2 ? 6 : 3; c.strokeStyle = TIER[card.t];
+      rrect(c, x, y, cw, ch, 18); c.stroke();
+    });
+    const best = cards.slice().sort((a, b) => pullScore(b) - pullScore(a))[0];
+    c.fillStyle = '#ffffff'; c.font = '800 34px system-ui, -apple-system, Segoe UI, sans-serif';
+    if (n > 1) wrapText(c, `⭐ ${best.n}${best.p != null ? ' · ' + fmtPrice(best.p, best.cur) : ''}`, W / 2, H - 92, W - 120, 40, 1);
+    c.fillStyle = 'rgba(255,255,255,0.45)'; c.font = '700 26px system-ui, -apple-system, Segoe UI, sans-serif';
+    c.fillText(new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }), W / 2, H - 44);
+    return new Promise(res => cv2.toBlob(b => res(b), 'image/png'));
+  }
+  let sharing = false;
+  async function shareCards(cards, opts = {}) {
+    if (sharing || !cards.length) return;
+    sharing = true;
+    showToast('📤 Préparation de l\'image…', 2000);
+    try {
+      const blob = await buildShareImage(cards.slice(0, 9), opts);
+      if (!blob) throw new Error('image');
+      const file = new File([blob], `booster-club-${Date.now()}.png`, { type: 'image/png' });
+      store.eco.stats.shared++; save();
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: 'Booster Club', text: opts.title ? `${opts.title} · Booster Club` : 'Mon tirage sur Booster Club !' }); }
+        catch (e) { if (e && e.name !== 'AbortError') throw e; }
+      } else {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = file.name;
+        document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        showToast('🖼️ Image enregistrée dans tes téléchargements', 3000);
+      }
+    } catch (e) { showToast('Partage impossible ici, désolé', 3000); }
+    sharing = false;
+  }
+  shareBtn.addEventListener('click', () => {
+    if (!state.cards.length) return;
+    sfx.tap();
+    const gid = state.cards[0] ? gidOf(state.cards[0].uid) : store.game;
+    shareCards(state.cards.slice(), { title: `Mon booster ${GAMES[gid].name}`, sub: store.sets[gid] === MIX ? 'Mix aléatoire' : setLabel(gid) });
+  });
+
+  // =====================================================================
   //  NAVIGATION
   // =====================================================================
   function showBooster() {
@@ -2840,6 +3337,17 @@
     favBtn.setAttribute('aria-pressed', fav ? 'true' : 'false');
     favBtn.onclick = () => { if (toggleFav(card.uid)) { sfx.tap(); renderModalInfo(card); refreshCollectionUI(); } };
     aucBtn.hidden = !(have && ONLINE_OK && ON.profile);
+    const wishBtn2 = $('wishBtn2'), craftBtn = $('craftBtn'), shareBtn1 = $('shareBtn1');
+    wishBtn2.hidden = !!have;
+    const wished = isWished(card.uid);
+    wishBtn2.textContent = wished ? '🔕 Retirer des souhaits' : '🔔 Souhait';
+    wishBtn2.classList.toggle('on', wished);
+    wishBtn2.onclick = () => { if (toggleWish(card)) { sfx.tap(); renderModalInfo(card); refreshCollectionUI(); } };
+    craftBtn.hidden = !!have;
+    craftBtn.textContent = `🔨 Fabriquer · ${fmtCoins(ECO.craft[card.t] || ECO.craft[0])}`;
+    craftBtn.onclick = () => openCraft(card);
+    shareBtn1.hidden = !have;
+    shareBtn1.onclick = () => shareCards([ownedEntry(card.uid) || card], { title: card.n });
     aucBtn.onclick = () => { const en = ownedEntry(card.uid); if (!en) return; closeModal(); renderSell(en); };
     renderRecycle(card);
   }
@@ -3019,6 +3527,10 @@
     freeEvery: 6 * 3600e3, freeMax: 2,
     pityAfter: 15, pageBonus: 50,
     recycle: [2, 10, 40, 150],               // gain par doublon recyclé, selon le palier de rareté
+    craft: [20, 100, 400, 1500],             // valeur de doublons à donner pour fabriquer une carte manquante
+    setRewards: { 50: { coins: 300, tickets: 0 }, 75: { coins: 800, tickets: 1 }, 100: { coins: 3000, tickets: 3 } },
+    displayN: 10, displayPrice: 850, rarePrice: 300, featuredOff: 0.3,
+    duelPoints: [1, 3, 10, 30],
     streak: [20, 30, 40, 50, 60, 80, 'ticket'], // série de connexion : jour 1 → 7 (puis ça recommence)
   };
   const QUESTS = {
@@ -3063,8 +3575,9 @@
   const ecoDefault = () => ({
     coins: ECO.start, free: { stock: ECO.freeMax, since: Date.now() }, tickets: [],
     streak: { day: 0, last: '', best: 0 }, daily: null, shop: null,
-    stats: { packs: 0, perGame: {}, t1: 0, t2: 0, t3: 0, recycled: 0, quests: 0, pages: 0, bestPct: 0 },
+    stats: { packs: 0, perGame: {}, t0: 0, t1: 0, t2: 0, t3: 0, recycled: 0, quests: 0, pages: 0, bestPct: 0, coinsIn: 0, coinsOut: 0, crafted: 0, duelsWon: 0, duelsLost: 0, sets100: 0, albums: 0, shared: 0 },
     ach: {}, pity: {}, pageAwards: {}, log: [], mailSeen: [], club: true,
+    best: null, setAwards: {}, albumAwards: {}, wishSeen: [], duelSeen: [],
   });
   store.eco = ecoDefault();
 
@@ -3074,7 +3587,7 @@
     const n = (v, d = 0) => (typeof v === 'number' && isFinite(v) ? v : d);
     e.coins = Math.max(0, Math.floor(n(x.coins, ECO.start)));
     if (x.free) { e.free.stock = clamp(Math.floor(n(x.free.stock, ECO.freeMax)), 0, ECO.freeMax); e.free.since = n(x.free.since, Date.now()); }
-    if (Array.isArray(x.tickets)) e.tickets = x.tickets.slice(0, 200).filter(t => t && typeof t === 'object').map(t => ({ g: GAMES[t.g] ? t.g : null, s: typeof t.s === 'string' ? t.s.slice(0, 40) : null }));
+    if (Array.isArray(x.tickets)) e.tickets = x.tickets.slice(0, 200).filter(t => t && typeof t === 'object').map(t => { const o = { g: GAMES[t.g] ? t.g : null, s: typeof t.s === 'string' ? t.s.slice(0, 40) : null }; if (t.gr) o.gr = 1; return o; });
     if (x.streak) e.streak = { day: Math.max(0, Math.floor(n(x.streak.day))), last: typeof x.streak.last === 'string' ? x.streak.last : '', best: Math.max(0, Math.floor(n(x.streak.best))) };
     if (x.daily && typeof x.daily.date === 'string' && Array.isArray(x.daily.quests)) {
       const quests = x.daily.quests.filter(q => q && QUESTS[q.id]).slice(0, 3).map(q => ({ id: q.id, goal: Math.max(1, n(q.goal, 1)), reward: Math.max(0, n(q.reward)), prog: Math.max(0, n(q.prog)), claimed: q.claimed === true }));
@@ -3094,6 +3607,12 @@
     if (Array.isArray(x.log)) e.log = x.log.slice(-100);
     e.club = x.club === true; // les anciennes sauvegardes n'ont pas encore reçu le cadeau Booster Club
     if (Array.isArray(x.mailSeen)) e.mailSeen = x.mailSeen.filter(s => typeof s === 'string').slice(-500);
+    if (x.best && typeof x.best === 'object' && x.best.card && typeof x.best.card.uid === 'string' && GAMES[gidOf(x.best.card.uid)]) {
+      const v = sanitizeVariants(x.best.card.v);
+      if (v) e.best = { card: { uid: x.best.card.uid, r: String(x.best.card.r || ''), t: clamp(x.best.card.t | 0, 0, 3), n: String(x.best.card.n || '').slice(0, 120), v }, p: typeof x.best.p === 'number' && isFinite(x.best.p) ? x.best.p : null, cur: x.best.cur === '$' ? '$' : '€', at: n(x.best.at, Date.now()) };
+    }
+    for (const k of ['wishSeen', 'duelSeen']) if (Array.isArray(x[k])) e[k] = x[k].filter(v => typeof v === 'string' && v.length < 200).slice(-300);
+    for (const k of ['setAwards', 'albumAwards']) if (x[k] && typeof x[k] === 'object') for (const [key, v] of Object.entries(x[k]).slice(0, 2000)) if (typeof key === 'string' && key.length < 80) e[k][key] = Math.max(0, Math.floor(n(v)));
     return e;
   }
 
@@ -3124,12 +3643,13 @@
   function addCoins(amount, why, meta) {
     const e = store.eco;
     e.coins = Math.max(0, e.coins + Math.round(amount));
+    if (amount > 0) e.stats.coinsIn += Math.round(amount); else e.stats.coinsOut -= Math.round(amount);
     logTx(why, Math.round(amount), meta);
     if (amount > 0) { sfx.coin(); bumpCoins(); }
     save(); updateEcoUI();
   }
-  function grantTicket(g, s, why) {
-    store.eco.tickets.push({ g: g || null, s: s || null });
+  function grantTicket(g, s, why, gr) {
+    store.eco.tickets.push(gr ? { g: null, s: null, gr: 1 } : { g: g || null, s: s || null });
     logTx('ticket+' + why, 0, { g, s });
     sfx.coin(); save(); updateEcoUI();
   }
@@ -3140,16 +3660,21 @@
     if (k > 0) { f.stock = Math.min(ECO.freeMax, f.stock + k); f.since += k * ECO.freeEvery; if (f.stock >= ECO.freeMax) f.since = now; }
   }
   const nextFreeIn = () => ECO.freeEvery - (Date.now() - store.eco.free.since);
-  const costOf = set => (set === MIX ? ECO.mixCost : ECO.boosterCost);
+  const costOf = (set, gid = store.game) => {
+    const base = set === MIX ? ECO.mixCost : ECO.boosterCost;
+    return isFeatured(gid, set) ? Math.round(base * (1 - ECO.featuredOff)) : base;
+  };
   // Ordre de paiement : booster gratuit, puis bon de cette extension, puis bon libre, puis Éclats
   function paymentFor(gid, set) {
     const e = store.eco;
     refreshFree();
     if (e.free.stock > 0) return { kind: 'free' };
-    let i = e.tickets.findIndex(t => t.g === gid && t.s === set);
+    let i = e.tickets.findIndex(t => t.gr);
+    if (i >= 0) return { kind: 'ticket', i, gr: true };
+    i = e.tickets.findIndex(t => t.g === gid && t.s === set);
     if (i < 0) i = e.tickets.findIndex(t => !t.g);
     if (i >= 0) return { kind: 'ticket', i };
-    const c = costOf(set);
+    const c = costOf(set, gid);
     if (e.coins >= c) return { kind: 'coins', c };
     return isTester() ? { kind: 'tester' } : null;
   }
@@ -3161,17 +3686,18 @@
     if (!p) return null;
     const e = store.eco;
     if (p.kind === 'free') { e.free.stock--; logTx('free', 0, { gid, set }); }
-    else if (p.kind === 'ticket') { const [t] = e.tickets.splice(p.i, 1); logTx('ticket-', 0, { gid, set, t }); }
+    else if (p.kind === 'ticket') { const [t] = e.tickets.splice(p.i, 1); p.gr = !!(t && t.gr); logTx('ticket-', 0, { gid, set, t }); }
     else if (p.kind === 'tester') { logTx('tester', 0, { gid, set }); }
-    else { e.coins -= p.c; logTx('booster', -p.c, { gid, set }); }
+    else { e.coins -= p.c; e.stats.coinsOut += p.c; logTx('booster', -p.c, { gid, set }); }
     save(); updateEcoUI();
     return p;
   }
   function costLabel() {
     const p = paymentFor(store.game, store.sets[store.game]);
     if (!p) return { txt: `${fmtCoins(costOf(store.sets[store.game]))} · gratuit dans ${fmtDuration(nextFreeIn())}`, ok: false };
+    if (p.kind === 'coins' && isFeatured(store.game, store.sets[store.game])) return { txt: `⭐ ${fmtCoins(p.c)}`, ok: true };
     if (p.kind === 'free') return { txt: '🎁 GRATUIT', ok: true };
-    if (p.kind === 'ticket') return { txt: '🎟 BON GRATUIT', ok: true };
+    if (p.kind === 'ticket') return { txt: p.gr ? '💎 GARANTI RARE' : '🎟 BON GRATUIT', ok: true };
     if (p.kind === 'tester') return { txt: '🧪 MODE TESTEUR', ok: true };
     return { txt: fmtCoins(p.c), ok: true };
   }
@@ -3288,6 +3814,210 @@
     checkAchievements();
     return gain;
   }
+  // ---------- Événements : extension de la semaine, week-end chance ----------
+  const isLucky = () => { const d = new Date().getDay(); return d === 0 || d === 6; };
+  function weekKey(d = new Date()) {
+    const m = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); // lundi
+    return dayKey(m);
+  }
+  let featured = null, featuredBusy = null;
+  const isFeatured = (gid, set) => !!(featured && featured.wk === weekKey() && featured.g === gid && featured.s === set);
+  function ensureFeatured() {
+    const wk = weekKey();
+    if (featured && featured.wk === wk) return Promise.resolve(featured);
+    if (featuredBusy) return featuredBusy;
+    const rng = seededRng('featured|' + wk);
+    const g = GAME_IDS[Math.floor(rng() * GAME_IDS.length)];
+    featuredBusy = getSets(g).then(sets => {
+      const s = sets[Math.floor(rng() * Math.min(sets.length, 12))];
+      featured = s ? { wk, g, s: s.code, name: s.name } : null;
+      return featured;
+    }).catch(() => null).finally(() => { featuredBusy = null; });
+    return featuredBusy;
+  }
+  function goToSet(gid, set) {
+    closeHub(); closeMisc();
+    showBooster();
+    if (state.phase !== 'idle' && state.phase !== 'done') { showToast('Termine d\'abord d\'ouvrir ce booster 😉'); return; }
+    store.sets[gid] = set;
+    if (store.game !== gid) { state.phase = 'idle'; selectGame(gid); }
+    else { save(); resetGame(); }
+  }
+
+  // ---------- Meilleur tirage ----------
+  function pullScore(c) { return (c.p != null ? c.p : 0) * 10 + [0, 1, 6, 30][c.t] ; }
+  function noteBestPull(card) {
+    const e = store.eco;
+    if (e.best && pullScore({ ...e.best.card, p: e.best.p }) >= pullScore(card)) return;
+    const { uid, r, t, n, v } = card;
+    e.best = { card: { uid, r, t, n, v }, p: card.p ?? null, cur: card.cur || '€', at: Date.now() };
+  }
+
+  // ---------- Récompenses de complétion des extensions ----------
+  const MILESTONES = [50, 75, 100];
+  function setPct(gid, set) {
+    const pool = poolMem.get(`${gid}|${set}`);
+    if (!pool || !pool.length) return null;
+    const c = gcol(gid);
+    let have = 0;
+    for (const p of pool) if (c.cards.has(p.uid)) have++;
+    return Math.floor(100 * have / pool.length);
+  }
+  const medalOf = pct => (pct >= 100 ? { icon: '🏆', cls: 'gold', label: 'Complète' } : pct >= 75 ? { icon: '🥈', cls: 'silver', label: '75 %' } : pct >= 50 ? { icon: '🥉', cls: 'bronze', label: '50 %' } : null);
+  function checkMilestones(keys) {
+    const e = store.eco;
+    const list = keys ? [...new Set(keys)] : [...poolMem.keys()];
+    for (const key of list) {
+      const [gid, set] = key.split('|');
+      if (!GAMES[gid] || set === MIX) continue;
+      const pct = setPct(gid, set);
+      if (pct == null) continue;
+      const done = e.setAwards[key] || 0;
+      const reached = MILESTONES.filter(m => pct >= m && m > done);
+      if (!reached.length) continue;
+      let coins = 0, tickets = 0;
+      for (const m of reached) { coins += ECO.setRewards[m].coins; tickets += ECO.setRewards[m].tickets; }
+      const top = reached[reached.length - 1];
+      e.setAwards[key] = top;
+      if (top === 100) e.stats.sets100++;
+      const name = setName(gid, set);
+      addCoins(coins, 'set', { key, m: top });
+      for (let k = 0; k < tickets; k++) store.eco.tickets.push({ g: gid, s: set });
+      save(); updateEcoUI();
+      const medal = medalOf(top);
+      celebrate({ icon: medal.icon, title: top === 100 ? 'Extension complète !' : `${top} % de l'extension !`, sub: `${GAMES[gid].name} · ${name}`,
+        reward: `+${fmtCoins(coins)}${tickets ? ` · 🎟 ${plural(tickets, 'booster')} de cette extension` : ''}`, big: top === 100 });
+      postFeed({ kind: 'set', gid, setName: name, pct: top });
+    }
+  }
+  // Extensions touchées par une liste de cartes (après un booster, un achat…)
+  const keysOf = cards => cards.map(c => `${gidOf(c.uid)}|${setOf(c.uid)}`);
+
+  // ---------- Fabriquer une carte manquante avec des doublons ----------
+  function craftPlan(card) {
+    const gid = gidOf(card.uid), cost = ECO.craft[card.t] || ECO.craft[0];
+    const dupes = [...gcol(gid).cards.values()].filter(e => e.count > 1 && e.uid !== card.uid).sort((a, b) => a.t - b.t || b.count - a.count);
+    let val = 0, have = 0;
+    for (const e of dupes) have += (e.count - 1) * ECO.recycle[e.t];
+    const use = [];
+    for (const e of dupes) {
+      if (val >= cost) break;
+      const unit = ECO.recycle[e.t];
+      let k = 0;
+      while (k < e.count - 1 && val < cost) { k++; val += unit; }
+      if (k) use.push([e, k]);
+    }
+    return { gid, cost, val, have, use, ok: val >= cost, copies: use.reduce((n, [, k]) => n + k, 0) };
+  }
+  function openCraft(card) {
+    const plan = craftPlan(card);
+    const g = GAMES[plan.gid];
+    openMisc(body => {
+      body.append(h('h2', null, '🔨 Fabriquer cette carte'),
+        h('div', { class: 'craft-head' }, thumb(card, 'craft-img'), h('div', null, h('b', null, card.n), h('small', null, `${g.name} · ${g.labels[card.r] || card.r}`),
+          h('p', { class: 'sheet-note' }, `Coût : ${fmtCoins(plan.cost)} de doublons de ${g.name}. Tu en as pour ${fmtCoins(plan.have)}.`))));
+      if (plan.ok) {
+        const prev = h('div', { class: 'dup-prev' });
+        for (const [e, k] of plan.use.slice(0, 24)) { const t = h('div', { class: `cg t${e.t}`, title: `${e.n} ×${k}` }); t.append(cardImgEl(e), h('span', { class: 'qty' }, '×' + k)); prev.append(t); }
+        body.append(h('div', { class: 'dup-sum' }, h('div', { class: 'ln' }, h('span', null, `${plural(plan.copies, 'doublon')} utilisé${plan.copies > 1 ? 's' : ''}`), h('span', null, fmtCoins(plan.val))), prev));
+        const go = h('button', { type: 'button', class: 'btn dup-go' }, `Fabriquer · ${plural(plan.copies, 'doublon')}`);
+        go.addEventListener('click', () => {
+          if (!go.classList.contains('confirm')) { go.classList.add('confirm'); go.textContent = 'Appuie encore pour confirmer'; return; }
+          craftCard(card, plan);
+        });
+        body.append(go);
+      } else {
+        body.append(h('p', { class: 'sheet-note warn' }, `Il te manque ${fmtCoins(plan.cost - plan.have)} de doublons. Ouvre des boosters ${g.name} ou garde tes doublons au lieu de les vendre.`));
+      }
+      body.append(h('button', { type: 'button', class: 'ghost-btn', style: 'margin-top:8px;width:100%', onclick: closeMisc }, 'Fermer'),
+        h('p', { class: 'sheet-note' }, 'Les doublons les moins rares sont utilisés en premier. Tu gardes toujours au moins un exemplaire de chaque carte.'));
+    });
+  }
+  function craftCard(card, plan) {
+    const fresh = craftPlan(card);
+    if (!fresh.ok) { showToast('Plus assez de doublons'); return; }
+    for (const [e, k] of fresh.use) e.count -= k;
+    const { uid, r, t, n, v, p, cur, cm, ne } = card;
+    addToCollection({ uid, r, t, n, v, p: p ?? null, cur: cur || '', cm: cm || '', ne: ne || '' });
+    store.eco.stats.crafted++;
+    logTx('craft', 0, { uid, used: fresh.copies });
+    save(); closeMisc();
+    sfx.reveal(Math.max(1, card.t)); vibrate([20, 40, 20]);
+    showToast(`🔨 ${card.n} fabriquée !`, 3000);
+    refreshCollectionUI(); checkAchievements();
+    checkMilestones(keysOf([card])); checkAlbums();
+    if (modal.classList.contains('show') && modalState.card && modalState.card.uid === uid) renderModalInfo(modalState.card);
+    try { onlineDirty(); } catch (e) { /* hors ligne */ }
+  }
+
+  // ---------- Statistiques ----------
+  function renderStats() {
+    const e = store.eco, s = e.stats;
+    const pulled = s.t0 + s.t1 + s.t2 + s.t3;
+    hubBody.append(h('div', { class: 'stat-grid' },
+      statBox(fmtInt(s.packs), 'boosters ouverts'), statBox(fmtInt(uniqueTotal()), 'cartes différentes'),
+      statBox(fmtInt(s.coinsIn), 'Éclats gagnés'), statBox(fmtInt(s.coinsOut), 'Éclats dépensés'),
+      statBox(fmtInt(s.recycled), 'doublons vendus'), statBox(fmtInt(s.crafted), 'cartes fabriquées'),
+      statBox(`${s.duelsWon} / ${s.duelsLost}`, 'duels gagnés / perdus'), statBox(fmtInt(s.sets100), 'extensions complètes'),
+      statBox(`${e.streak.best} j`, 'meilleure série'), statBox(fmtInt(s.albums), 'albums terminés')));
+    if (e.best) {
+      const b = e.best;
+      const img = thumb(b.card, 'shop-thumb');
+      hubBody.append(h('div', { class: 'on-section' }, '💎 Meilleur tirage'),
+        row(img, b.card.n, `${GAMES[gidOf(b.card.uid)].name} · ${GAMES[gidOf(b.card.uid)].labels[b.card.r] || b.card.r}${b.p != null ? ' · ' + fmtPrice(b.p, b.cur) : ''} · ${new Date(b.at).toLocaleDateString('fr-FR')}`));
+    }
+    hubBody.append(h('div', { class: 'on-section' }, `🎲 Tes tirages par rareté (${fmtInt(pulled)} cartes)`));
+    const names = ['Communes', 'Rares', 'Ultra rares', 'Les plus rares'], colors = ['#8b93a7', '#c0c0ff', '#ffd700', '#ff69b4'];
+    const max = Math.max(1, s.t0, s.t1, s.t2, s.t3);
+    hubBody.append(h('div', { class: 'rar-bars' }, [s.t0, s.t1, s.t2, s.t3].map((v, i) => h('div', { class: 'rar-row' },
+      h('span', { class: 'nm' }, names[i]),
+      h('span', { class: 'bar' }, h('i', { style: `width:${Math.max(v ? 2 : 0, Math.round(100 * v / max))}%;background:${colors[i]}` })),
+      h('span', { class: 'val' }, `${fmtInt(v)} · ${pulled ? (100 * v / pulled).toFixed(v && 100 * v / pulled < 1 ? 1 : 0) : 0} %`)))));
+    hubBody.append(h('div', { class: 'on-section' }, '🎮 Boosters par jeu'));
+    const maxG = Math.max(1, ...GAME_IDS.map(g => s.perGame[g] || 0));
+    hubBody.append(h('div', { class: 'rar-bars' }, GAME_IDS.map(g => h('div', { class: 'rar-row' },
+      h('span', { class: 'nm' }, GAMES[g].name),
+      h('span', { class: 'bar' }, h('i', { style: `width:${Math.round(100 * (s.perGame[g] || 0) / maxG)}%;background:${GAMES[g].theme.accent}` })),
+      h('span', { class: 'val' }, fmtInt(s.perGame[g] || 0))))));
+    hubBody.append(h('p', { class: 'hub-note' }, `Garantie : un booster sur ${ECO.pityAfter} sans carte du plus haut niveau, le suivant en contient une.`));
+  }
+  const fmtInt = n => new Intl.NumberFormat('fr-FR').format(Math.floor(n || 0));
+  const statBox = (v, l) => h('div', { class: 'stat' }, h('b', null, v), h('small', null, l));
+
+  // ---------- Célébration (palier, album, duel) ----------
+  const celebrateQueue = [];
+  function celebrate(o) { celebrateQueue.push(o); if (celebrateQueue.length === 1) showCelebrate(); }
+  function showCelebrate() {
+    const o = celebrateQueue[0];
+    if (!o) return;
+    const fx = $('celebrate');
+    fx.textContent = '';
+    let closed = false;
+    const close = () => { if (closed) return; closed = true; fx.classList.remove('show'); setTimeout(() => { celebrateQueue.shift(); if (o.onClose) o.onClose(); showCelebrate(); }, 260); };
+    const confetti = h('div', { class: 'confetti', 'aria-hidden': 'true' });
+    if (!R()) for (let i = 0; i < (o.big ? 60 : 30); i++) confetti.append(h('i', { style: `left:${Math.random() * 100}%;background:${['#ffcb05', '#ff6b6b', '#4ecdc4', '#a78bfa', '#7cffb2'][i % 5]};animation-delay:${(Math.random() * 0.8).toFixed(2)}s;animation-duration:${(1.6 + Math.random() * 1.4).toFixed(2)}s` }));
+    fx.append(confetti, h('div', { class: 'cel-box' + (o.big ? ' big' : ''), role: 'alertdialog', 'aria-modal': 'true', 'aria-label': o.title },
+      h('div', { class: 'cel-icon', 'aria-hidden': 'true' }, o.icon || '🎉'),
+      h('h2', null, o.title), o.sub ? h('p', null, o.sub) : null,
+      o.card ? thumb(o.card, 'cel-card') : null,
+      o.reward ? h('div', { class: 'cel-reward' }, o.reward) : null,
+      h('button', { type: 'button', class: 'btn', onclick: close }, o.button || 'Super !')));
+    fx.classList.add('show');
+    sfx.reveal(o.big ? 3 : 2); vibrate(o.big ? [30, 50, 60, 50, 80] : [20, 40, 20]);
+    setTimeout(() => { const b = fx.querySelector('.btn'); if (b) b.focus(); }, 50);
+  }
+
+  // ---------- Fenêtre du bas polyvalente ----------
+  function openMisc(build) {
+    const sheet = $('miscSheet'), body = $('miscBody');
+    body.textContent = '';
+    build(body);
+    sheet.classList.add('show');
+    sfx.tap();
+  }
+  function closeMisc() { $('miscSheet').classList.remove('show'); }
+
   // ---------- Boutique du jour ----------
   let shopBuilding = null;
   function ensureShop() {
@@ -3319,9 +4049,16 @@
         }
       } catch (err) {}
       offers.push({ id: 'mystery', type: 'mystery', price: 350, bought: false });
+      addExtraOffers(offers);
       if (store.eco.shop.date === date) { store.eco.shop.offers = offers; save(); }
     })().finally(() => { shopBuilding = null; });
     return shopBuilding;
+  }
+  // Offres permanentes : display de 10 boosters, booster garanti rare
+  function addExtraOffers(offers) {
+    if (!offers.some(o => o.type === 'display')) offers.splice(Math.min(2, offers.length), 0, { id: 'display', type: 'display', n: ECO.displayN, price: ECO.displayPrice, bought: false, repeat: true });
+    if (!offers.some(o => o.type === 'rare')) offers.splice(Math.min(3, offers.length), 0, { id: 'rare', type: 'rare', price: ECO.rarePrice, bought: false, repeat: true });
+    return offers;
   }
   async function buyOffer(id) {
     const e = store.eco, o = e.shop.offers && e.shop.offers.find(x => x.id === id);
@@ -3345,9 +4082,11 @@
       addCoins(-o.price, 'shop', { id });
       revealBought(card);
     } else {
-      o.bought = true;
+      if (!o.repeat) o.bought = true;
       addCoins(-o.price, 'shop', { id });
-      if (o.type === 'deal') { grantTicket(o.g, o.s, 'shop'); showToast(`🎟 Bon ajouté : booster ${GAMES[o.g].name} · ${o.name}`, 3500); }
+      if (o.type === 'display') { for (let k = 0; k < o.n; k++) store.eco.tickets.push({ g: null, s: null }); save(); updateEcoUI(); sfx.coin(); showToast(`📦 Display de ${o.n} boosters : ${o.n} bons ajoutés !`, 3200); }
+      else if (o.type === 'rare') { grantTicket(null, null, 'shop', true); showToast('💎 Booster garanti rare ajouté : il sera utilisé à ta prochaine ouverture', 3500); }
+      else if (o.type === 'deal') { grantTicket(o.g, o.s, 'shop'); showToast(`🎟 Bon ajouté : booster ${GAMES[o.g].name} · ${o.name}`, 3500); }
       else if (o.type === 'bundle') { for (let k = 0; k < o.n; k++) grantTicket(null, null, 'shop'); showToast(`🎟 ${o.n} bons de booster ajoutés !`, 3000); }
       else if (o.type === 'card') revealBought(o.card);
     }
@@ -3355,6 +4094,7 @@
   }
   function revealBought(card) {
     const isNew = addToCollection(card);
+    getPool(gidOf(card.uid), setOf(card.uid)).catch(() => null).then(() => { checkMilestones(keysOf([card])); checkAlbums(); });
     if (card.t >= 2) store.eco.stats[card.t >= 3 ? 't3' : 't2']++;
     if (isNew) track('new');
     checkAchievements();
@@ -3412,6 +4152,8 @@
     hubBody.textContent = '';
     const e = store.eco;
     if (hubTab === 'shop') {
+      renderEvents();
+      if (e.shop.offers) addExtraOffers(e.shop.offers);
       if (!e.shop.offers) {
         hubBody.appendChild(el('p', 'hub-note', 'Préparation des offres du jour…'));
         ensureShop().then(() => { if (hubTab === 'shop') renderHub(); });
@@ -3421,6 +4163,8 @@
           const btn = o.bought ? button('Acheté ✓', () => {}, { disabled: true, done: true }) : button(fmtCoins(o.price), () => buyOffer(o.id), { disabled: !can });
           if (o.type === 'deal') hubBody.appendChild(row('🏷️', `Booster ${GAMES[o.g].name} à -30 %`, `${o.name} · un bon à utiliser sur cette extension`, btn));
           else if (o.type === 'bundle') hubBody.appendChild(row('📦', `Lot de ${o.n} boosters`, 'Trois bons utilisables sur n’importe quel jeu', btn));
+          else if (o.type === 'display') hubBody.appendChild(row('🗃️', `Display de ${o.n} boosters`, `${o.n} bons pour n’importe quel jeu · −${Math.round(100 - 100 * o.price / (o.n * ECO.boosterCost))} %`, btn));
+          else if (o.type === 'rare') hubBody.appendChild(row('💎', 'Booster garanti rare', 'Au moins une carte ultra rare ou mieux, quel que soit le jeu', btn));
           else if (o.type === 'mystery') hubBody.appendChild(row('🎁', 'Boîte mystère', 'Une carte ultra rare ou mieux, jeu et extension surprise', btn));
           else if (o.type === 'card') {
             const g = GAMES[gidOf(o.card.uid)];
@@ -3445,6 +4189,8 @@
       const next = ECO.streak[e.streak.day % ECO.streak.length];
       hubBody.appendChild(row('🔥', `Série : ${plural(e.streak.day, 'jour')} d'affilée`, `Demain : ${next === 'ticket' ? 'un booster offert' : '+' + fmtCoins(next)} · reviens chaque jour !`));
       hubBody.appendChild(el('p', 'hub-note', `Nouveaux objectifs dans ${fmtDuration(msToMidnight())}`));
+    } else if (hubTab === 'stats') {
+      renderStats();
     } else {
       const s = e.stats;
       const order = a => (e.ach[a.id] === 'ready' ? 0 : !e.ach[a.id] ? 1 : 2);
@@ -3465,6 +4211,18 @@
     hubTimer = setInterval(renderHubHead, 1000);
   }
   function closeHub() { hubSheet.classList.remove('show'); clearInterval(hubTimer); }
+  function renderEvents() {
+    const f = featured && featured.wk === weekKey() ? featured : null;
+    if (!f) ensureFeatured().then(x => { if (x && hubSheet.classList.contains('show') && hubTab === 'shop') renderHub(); });
+    const box = h('div', { class: 'events' });
+    if (f) box.append(h('div', { class: 'event feat' }, h('span', { class: 'ev-ic', 'aria-hidden': 'true' }, '⭐'),
+      h('span', { class: 'ev-main' }, h('b', null, 'Extension de la semaine'), h('small', null, `${GAMES[f.g].name} · ${f.name} · boosters à −${Math.round(ECO.featuredOff * 100)} % jusqu'à dimanche`)),
+      h('button', { type: 'button', class: 'buy-btn', onclick: () => goToSet(f.g, f.s) }, 'Y aller')));
+    box.append(h('div', { class: 'event' + (isLucky() ? ' on' : '') }, h('span', { class: 'ev-ic', 'aria-hidden': 'true' }, '🍀'),
+      h('span', { class: 'ev-main' }, h('b', null, isLucky() ? 'Week-end chance : c\'est maintenant !' : 'Week-end chance'),
+        h('small', null, isLucky() ? 'Deux fois plus de cartes ultra rares et mieux dans tous les boosters, jusqu\'à dimanche minuit.' : 'Samedi et dimanche : deux fois plus de cartes ultra rares et mieux.'))));
+    hubBody.append(box);
+  }
   coinBtn.addEventListener('click', () => openHub('shop'));
   questBtn.addEventListener('click', () => openHub(hasClaimables() ? (store.eco.daily.quests.some(q => q.prog >= q.goal && !q.claimed) ? 'quests' : 'ach') : 'quests'));
   $('hubClose').addEventListener('click', closeHub);
@@ -3570,6 +4328,7 @@
     else if (setSheet.classList.contains('show')) closeSetSheet();
     else if (hubSheet.classList.contains('show')) closeHub();
     else if (dupSheet.classList.contains('show')) closeDupSheet();
+    else if ($('miscSheet').classList.contains('show')) closeMisc();
     else if (settingsSheet.classList.contains('show')) closeSettings();
     else if (modal.classList.contains('show')) closeModal();
   });
@@ -3582,11 +4341,14 @@
   const pickSheet = $('pickSheet'), pickBody = $('pickBody');
   const bidSheet = $('bidSheet'), bidBody = $('bidBody');
   const TEST_SITE = /\.github\.io$/.test(location.hostname); // version de test (GitHub Pages) : pas de serveur
-  const ONLINE_OK = /^https?:$/.test(location.protocol) && !FRAMED && !TEST_SITE;
+  // Mode démo : sur la version de test, le serveur tourne dans le navigateur avec des amis simulés
+  const DEMO = (TEST_SITE || /[?&]demo=1\b/.test(location.search)) && /^https?:$/.test(location.protocol) && !FRAMED;
+  const ONLINE_OK = /^https?:$/.test(location.protocol) && !FRAMED && (!TEST_SITE || DEMO);
   const ON = {
     ID: null, loadErr: '', loaded: false, user: null, profile: null, err: '',
     authMode: 'login', email: '', recovery: false, invite: null, notice: '', noticeErr: false,
-    tab: 'trades', aucFilter: 'all', trades: [], auctions: [], inbox: [], listsAt: 0,
+    tab: 'club', aucFilter: 'all', trades: [], auctions: [], inbox: [], listsAt: 0,
+    club: [], clubAt: 0, feed: [], duels: [], friend: null, friendColls: new Map(), lb: 'uniq', friendSel: null,
     serverDelta: 0, pollT: 0, snapT: 0, tickT: 0, lastSnap: '', draft: null, pick: null,
   };
   const AUCTION_HOURS = [1, 6, 24, 48];
@@ -3680,6 +4442,12 @@
   // ---------- API ----------
   function jwtCookie() { const m = /(?:^|; )nf_jwt=([^;]*)/.exec(document.cookie); return m ? decodeURIComponent(m[1]) : ''; }
   async function api(method, path, body) {
+    if (DEMO) {
+      const r = await demoCall(DEMO_ME, method, path, body);
+      if (method !== 'GET') botSoon(5000);
+      if (!r.ok) { const err = new Error((r.data && r.data.error) || `Erreur ${r.status}`); err.status = r.status; err.data = r.data; throw err; }
+      return r.data;
+    }
     try { if (ON.ID) await ON.ID.refreshSession(); } catch (e) { /* jeton encore valable */ }
     const headers = {};
     if (body) headers['content-type'] = 'application/json';
@@ -3713,6 +4481,12 @@
   }
   async function initOnline() {
     if (!ONLINE_OK) return;
+    if (DEMO) {
+      try { await ensureDemo(); } catch (e) { ON.loadErr = 'Le mode démo n\'a pas pu démarrer (fichier demo/core.mjs introuvable).'; ON.loaded = true; return; }
+      ON.user = DEMO_ME; ON.loaded = true;
+      seedDemo().catch(() => {}).then(() => afterLogin()).then(() => botSoon(3000));
+      return;
+    }
     try { ON.ID = await import('./vendor/identity.js'); }
     catch (e) { ON.loadErr = 'Le module de connexion (vendor/identity.js) est introuvable : vérifie que le dossier vendor a bien été envoyé.'; ON.loaded = true; return; }
     try {
@@ -3733,7 +4507,8 @@
     ON.err = '';
     try { const d = await api('GET', 'me'); ON.profile = d.profile || null; }
     catch (e) { ON.err = e.message; }
-    if (ON.profile) { await reconcileCloud(); startPoll(); syncMail(); scheduleSnapshot(1500); await refreshLists(); }
+    if (ON.profile) { await reconcileCloud(); startPoll(); syncMail(); if (DEMO) await pushSnapshot(); else scheduleSnapshot(1500); await refreshLists(); }
+    if (pendingLink && ON.profile) { const l = pendingLink; pendingLink = ''; openDeepLink(l); }
     if (onlineActive()) renderOnline();
   }
   async function logout() {
@@ -3773,6 +4548,7 @@
       if (coins || cards) {
         if (coins) { sfx.coin(); bumpCoins(); }
         showToast('📬 ' + [coins ? '+' + fmtCoins(coins) : '', cards ? `${plural(cards, 'carte')} reçue${cards > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · '), 3500);
+        if (cards) { const got = mail.filter(m => m.kind === 'card' && m.card && typeof m.card.uid === 'string').map(m => m.card); checkMilestones(keysOf(got)); checkAlbums(); }
         refreshCollectionUI();
         if (onlineActive()) renderOnline();
       }
@@ -3783,16 +4559,18 @@
   function scheduleSnapshot(ms = 8000) { if (!ON.profile) return; clearTimeout(ON.snapT); ON.snapT = setTimeout(pushSnapshot, ms); }
   async function pushSnapshot() {
     const cards = allOwned().slice(0, 5000).map(e => ({ ...cardPayload(e), count: e.count }));
-    const sig = cards.map(c => c.uid + '*' + c.count).join(',');
+    const summary = mySummary(), wish = store.wish.map(w => w.uid), fav = store.fav.map(ownedEntry).filter(Boolean).map(cardPayload);
+    const sig = cards.map(c => c.uid + '*' + c.count).join(',') + JSON.stringify([summary, wish, fav.map(c => c.uid)]);
     if (sig === ON.lastSnap) return;
-    try { await api('PUT', 'collection', { cards }); ON.lastSnap = sig; } catch (e) { /* réessai à la prochaine sauvegarde */ }
+    try { await api('PUT', 'collection', { cards, summary, wish, fav }); ON.lastSnap = sig; } catch (e) { /* réessai à la prochaine sauvegarde */ }
   }
   async function refreshLists() {
     if (!ON.profile) return;
     try {
-      const [t, a] = await Promise.all([api('GET', 'trades'), api('GET', 'auctions')]);
+      const [t, a] = await Promise.all([api('GET', 'trades'), api('GET', 'auctions'), loadDuels(), loadClub()]);
       ON.trades = t.trades || [];
       ON.auctions = a.auctions || [];
+      if (Date.now() - (ON.fcAt || 0) > 5 * 60e3) { ON.fcAt = Date.now(); loadFriendColls(true).then(() => { if (onlineActive() && ON.tab === 'club') renderOnline(); }); }
       if (a.now) ON.serverDelta = a.now - Date.now();
       ON.listsAt = Date.now();
       updateBadge();
@@ -3800,7 +4578,7 @@
     } catch (e) { if (onlineActive()) showToast('⚠️ ' + e.message, 3000); }
   }
   function updateBadge() {
-    const n = ON.trades.filter(t => t.status === 'pending' && t.to === myId()).length;
+    const n = ON.trades.filter(t => t.status === 'pending' && t.to === myId()).length + ON.duels.filter(d => d.status === 'pending' && d.to === myId()).length;
     tabOnline.classList.toggle('has-dot', n > 0);
   }
 
@@ -3855,12 +4633,14 @@
     add(h('div', { class: 'on-userbar' },
       h('span', null, '👤 ', h('b', null, ON.profile.pseudo), h('small', { class: 'on-cloud', id: 'cloudState' }, cloudLabel())),
       h('button', { type: 'button', class: 'on-link', onclick: () => { sfx.tap(); refreshLists(); syncMail(); } }, '↻ Actualiser'),
-      h('button', { type: 'button', class: 'on-link', onclick: logout }, 'Se déconnecter')));
+      DEMO ? h('button', { type: 'button', class: 'on-link', onclick: () => { if (confirmReset()) resetDemo(); } }, 'Recommencer la démo') : h('button', { type: 'button', class: 'on-link', onclick: logout }, 'Se déconnecter')));
     const incoming = ON.trades.filter(t => t.status === 'pending' && t.to === myId()).length;
     const live = ON.auctions.filter(a => a.status === 'open').length;
-    const tabBtn = (id, label) => h('button', { type: 'button', class: ON.tab === id ? 'on' : null, onclick: () => { ON.tab = id; sfx.tap(); renderOnline(); } }, label);
-    add(h('div', { class: 'seg on-tabs' }, tabBtn('trades', `🤝 Échanges${incoming ? ` (${incoming})` : ''}`), tabBtn('auctions', `🔨 Enchères${live ? ` (${live})` : ''}`)));
-    if (ON.tab === 'trades') renderTrades(add); else renderAuctions(add);
+    const duelsIn = ON.duels.filter(d => d.status === 'pending' && d.to === myId()).length;
+    const tabBtn = (id, label, n, hot) => h('button', { type: 'button', role: 'tab', 'aria-selected': ON.tab === id ? 'true' : 'false', class: ON.tab === id ? 'on' : null, onclick: () => { ON.tab = id; ON.friend = null; sfx.tap(); renderOnline(); if (id === 'club') loadFriendColls().then(() => { if (ON.tab === 'club') renderOnline(); }); } }, label, n ? h('span', { class: 'tab-n' + (hot ? ' hot' : '') }, String(n)) : null);
+    add(h('div', { class: 'seg on-tabs four', role: 'tablist' }, tabBtn('club', '👥 Club'), tabBtn('trades', '🤝 Échanges', incoming, true), tabBtn('auctions', '🔨 Enchères', live), tabBtn('duels', '⚔️ Duels', duelsIn, true)));
+    if (DEMO) add(h('div', { class: 'demo-note' }, '🧪 Mode démo : tes amis Lucas, Emma et Hugo sont simulés pour que tu puisses tout essayer. Rien n\'est envoyé sur Internet.'));
+    if (ON.tab === 'club') renderClub(add); else if (ON.tab === 'duels') renderDuels(add); else if (ON.tab === 'trades') renderTrades(add); else renderAuctions(add);
     if (ON.inbox.length) {
       add(h('div', { class: 'on-section' }, '📬 Courrier reçu'));
       add(h('div', { class: 'on-inbox' }, ON.inbox.slice(0, 8).map(m => h('div', { class: 'inbox-row' },
@@ -3870,6 +4650,8 @@
     tickAuctions();
   }
 
+  let resetArm = 0;
+  function confirmReset() { if (Date.now() - resetArm < 3000) return true; resetArm = Date.now(); showToast('Appuie encore pour effacer le club de démo (ta collection reste)', 3000); return false; }
   function authView() {
     const mode = ON.authMode;
     const email = h('input', { class: 'on-input', type: 'email', placeholder: 'Adresse e-mail', autocomplete: 'email', required: true, value: ON.email });
@@ -3921,7 +4703,7 @@
     const submit = h('button', { type: 'submit', class: 'on-primary' }, 'C\'est parti');
     return h('form', { class: 'on-card', onsubmit: async ev => {
       ev.preventDefault(); submit.disabled = true; msg.className = 'on-msg'; msg.textContent = '…';
-      try { const d = await api('POST', 'profile', { pseudo: input.value }); ON.profile = d.profile; ON.notice = ''; await reconcileCloud(); startPoll(); scheduleSnapshot(500); await refreshLists(); renderOnline(); }
+      try { const d = await api('POST', 'profile', { pseudo: input.value }); ON.profile = d.profile; ON.notice = ''; await reconcileCloud(); startPoll(); scheduleSnapshot(500); if (DEMO) { await pushSnapshot(); await seedDemoForMe(); } await refreshLists(); renderOnline(); }
       catch (e) { msg.className = 'on-msg err'; msg.textContent = e.message; submit.disabled = false; }
     } }, h('h2', null, 'Choisis ton pseudo'), h('p', null, 'C\'est le nom que verront les autres joueurs (3 à 20 caractères).'), input, submit, msg);
   }
@@ -4244,6 +5026,673 @@
   }
 
 
+  // ---------- CLUB : classement, fil d'activité, collection d'un ami ----------
+  const REACTS = ['🔥', '😍', '😭', '👏', '🤯'];
+  const AVATAR_COLORS = ['#ff6b6b', '#4ecdc4', '#a78bfa', '#ffcb05', '#7cffb2', '#f78fb3', '#63cdda', '#f8a5c2'];
+  const avatarOf = (pseudo, cls = 'avatar') => {
+    let n = 0; for (const ch of String(pseudo || '?')) n = (n * 31 + ch.charCodeAt(0)) | 0;
+    return h('span', { class: cls, style: `background:${AVATAR_COLORS[Math.abs(n) % AVATAR_COLORS.length]}`, 'aria-hidden': 'true' }, String(pseudo || '?').trim().charAt(0).toUpperCase());
+  };
+  const LB = [
+    { id: 'uniq', label: 'Collection', val: s => s.uniq, fmt: v => `${fmtInt(v)} cartes` },
+    { id: 'pct', label: 'Complétion', val: s => s.pct, fmt: v => `${v} %` },
+    { id: 'value', label: 'Valeur', val: s => s.value, fmt: v => fmtPrice(v, '€') || '0 €' },
+    { id: 't3', label: 'Pépites', val: s => s.t3, fmt: v => `${fmtInt(v)} 💎` },
+    { id: 'duelsWon', label: 'Duels', val: s => s.duelsWon, fmt: v => `${fmtInt(v)} ⚔️` },
+    { id: 'packs', label: 'Boosters', val: s => s.packs, fmt: v => `${fmtInt(v)} 📦` },
+  ];
+  function mySummary() {
+    const e = store.eco, s = e.stats;
+    let copies = 0, value = 0;
+    for (const x of allOwned()) { copies += x.count; if (x.p != null) value += x.p * x.count * (x.cur === '$' ? 0.92 : 1); }
+    return {
+      uniq: uniqueTotal(), copies, pct: bestSetPct(), sets100: s.sets100, packs: s.packs, t3: s.t3, value: Math.round(value * 100) / 100,
+      duelsWon: s.duelsWon, albums: s.albums, streak: e.streak.best,
+      best: e.best ? { card: cardPayload(e.best.card), p: e.best.p ?? 0, cur: e.best.cur || '€' } : null,
+    };
+  }
+  async function loadClub() {
+    try {
+      const [c, f] = await Promise.all([api('GET', 'club'), api('GET', 'feed')]);
+      ON.club = c.players || []; ON.feed = f.feed || []; ON.clubAt = Date.now();
+    } catch (e) { /* on garde l'ancienne liste */ }
+  }
+  async function loadFriendColls(force) {
+    if (!ON.profile) return;
+    if (!ON.club.length) await loadClub();
+    const others = ON.club.filter(p => !p.me);
+    await Promise.all(others.map(async p => {
+      const cur = ON.friendColls.get(p.id);
+      if (!force && cur && Date.now() - cur.at < 3 * 60e3) return;
+      try { const r = await api('GET', 'collection/' + encodeURIComponent(p.id)); ON.friendColls.set(p.id, { cards: r.cards || [], wish: r.wish || [], fav: r.fav || [], at: Date.now(), updatedAt: r.updatedAt }); }
+      catch (e) { /* plus tard */ }
+    }));
+    noticeWishMatches();
+  }
+  // Pour chaque carte souhaitée : amis qui l'ont en double, enchères en cours
+  function wishMatches() {
+    const out = new Map();
+    if (!store.wish.length) return out;
+    const wanted = new Set(store.wish.map(w => w.uid));
+    for (const p of ON.club) {
+      if (p.me) continue;
+      const fc = ON.friendColls.get(p.id);
+      if (!fc) continue;
+      for (const c of fc.cards) if (wanted.has(c.uid) && c.count >= 2) {
+        const m = out.get(c.uid) || { friends: [], auctions: [] };
+        m.friends.push({ id: p.id, pseudo: p.pseudo, count: c.count, card: c });
+        out.set(c.uid, m);
+      }
+    }
+    for (const a of ON.auctions) if (a.status === 'open' && a.seller !== myId() && wanted.has(a.card.uid)) {
+      const m = out.get(a.card.uid) || { friends: [], auctions: [] };
+      m.auctions.push(a); out.set(a.card.uid, m);
+    }
+    return out;
+  }
+  function noticeWishMatches() {
+    const m = wishMatches();
+    const seen = new Set(store.eco.wishSeen || []);
+    const fresh = [];
+    for (const [uid, x] of m) for (const f of x.friends) { const k = `${uid}|${f.id}`; if (!seen.has(k)) { seen.add(k); fresh.push([uid, f]); } }
+    if (!fresh.length) return;
+    store.eco.wishSeen = [...seen].slice(-300);
+    save();
+    const [uid, f] = fresh[0];
+    const w = store.wish.find(x => x.uid === uid);
+    showToast(`🔔 ${f.pseudo} a « ${w ? w.n : 'une carte'} » en double (dans tes souhaits)${fresh.length > 1 ? ` · +${fresh.length - 1} autre${fresh.length > 2 ? 's' : ''}` : ''}`, 4200);
+    if (collectionView.classList.contains('active')) refreshCollectionUI();
+  }
+  // Ouvre un échange déjà rempli avec un ami
+  function proposeTo(p, wantUids = [], giveUids = []) {
+    const fc = ON.friendColls.get(p.id);
+    showOnline();
+    openComposer({ id: p.id, pseudo: p.pseudo });
+    const d = ON.draft;
+    d.theirs = fc ? fc.cards : null;
+    if (!d.theirs) loadTheirs();
+    for (const u of wantUids) d.want.set(u, 1);
+    for (const u of giveUids) if (ownedCount(u)) d.give.set(u, 1);
+    renderComposer();
+  }
+  function proposeFor(f, w) { proposeTo({ id: f.id, pseudo: f.pseudo }, [w.uid]); }
+
+  function renderClub(add) {
+    if (ON.friend) return renderFriend(add);
+    if (!ON.clubAt) { add(h('div', { class: 'on-empty' }, 'Chargement du club…')); loadClub().then(() => { if (onlineActive()) renderOnline(); loadFriendColls().then(() => { if (onlineActive() && ON.tab === 'club') renderOnline(); }); }); return; }
+    add(pushCard());
+    const wm = wishMatches();
+    if (wm.size) add(h('button', { type: 'button', class: 'club-alert', onclick: () => { showCollection(); openMore('wish'); } }, `🔔 ${plural(wm.size, 'carte')} de tes souhaits ${wm.size > 1 ? 'sont disponibles' : 'est disponible'} chez tes amis`, h('span', null, 'Voir ›')));
+    // classement
+    const metric = LB.find(m => m.id === ON.lb) || LB[0];
+    add(h('div', { class: 'on-section' }, '🏆 Classement du club'));
+    add(h('div', { class: 'chips', style: 'justify-content:flex-start' }, LB.map(m => h('button', { type: 'button', class: 'chip' + (m.id === metric.id ? ' active' : ''), onclick: () => { ON.lb = m.id; sfx.tap(); renderOnline(); } }, m.label))));
+    const rows = ON.club.map(p => ({ p, s: p.me ? mySummary() : p.summary })).filter(x => x.s).sort((a, b) => metric.val(b.s) - metric.val(a.s) || a.p.pseudo.localeCompare(b.p.pseudo, 'fr'));
+    const lb = h('div', { class: 'lb' });
+    rows.forEach(({ p, s }, i) => {
+      const best = s.best && s.best.card;
+      lb.append(h('button', { type: 'button', class: 'lb-row' + (p.me ? ' me' : ''), onclick: () => { if (p.me) { showCollection(); return; } ON.friend = p.id; sfx.tap(); renderOnline(); loadFriendColls(); onBody.parentElement && (onlineView.scrollTop = 0); } },
+        h('span', { class: 'lb-rank' }, ['🥇', '🥈', '🥉'][i] || String(i + 1)),
+        avatarOf(p.pseudo),
+        h('span', { class: 'lb-main' }, h('b', null, p.pseudo, p.me ? h('small', null, ' (toi)') : null), h('small', null, `${fmtInt(s.uniq)} cartes · ${s.pct} % · ${s.sets100} ext. complète${s.sets100 > 1 ? 's' : ''}`)),
+        h('span', { class: 'lb-val' }, metric.fmt(metric.val(s))),
+        best ? (() => { const im = cardImgEl(best); im.className = 'lb-best'; im.alt = ''; return im; })() : null));
+    });
+    if (!rows.length) lb.append(h('div', { class: 'on-empty' }, 'Personne pour l\'instant : invite tes amis !'));
+    add(lb);
+    // fil d'activité
+    add(h('div', { class: 'on-section' }, '📰 Fil d\'activité'));
+    if (!ON.feed.length) add(h('div', { class: 'on-empty' }, 'Rien pour le moment. Les belles cartes, les extensions complétées et les duels apparaîtront ici.'));
+    else add(h('div', { class: 'feed' }, ON.feed.slice(0, 40).map(feedEl)));
+  }
+  function feedEl(f) {
+    const g = f.gid && GAMES[f.gid];
+    let text, sub = '';
+    if (f.kind === 'pull') { text = [h('b', null, f.pseudo), ' a tiré ', h('b', null, f.card ? f.card.n : 'une pépite')]; sub = [g ? g.name : '', f.setName, f.p ? fmtPrice(f.p, f.cur) : ''].filter(Boolean).join(' · '); }
+    else if (f.kind === 'set') { text = f.pct >= 100 ? [h('b', null, f.pseudo), ' a complété ', h('b', null, f.setName), ' 🏆'] : [h('b', null, f.pseudo), ` a atteint ${f.pct} % de `, h('b', null, f.setName)]; sub = g ? g.name : ''; }
+    else if (f.kind === 'album') { text = [h('b', null, f.pseudo), ' a terminé l\'album ', h('b', null, f.title)]; }
+    else if (f.kind === 'duel') { text = ['⚔️ ', h('b', null, f.title)]; sub = [g ? g.name : '', f.setName].filter(Boolean).join(' · '); }
+    else text = [h('b', null, f.pseudo)];
+    const me = myId();
+    const reacts = h('div', { class: 'reacts' }, REACTS.map(em => {
+      const list = (f.reactions && f.reactions[em]) || [];
+      const mine = list.includes(me);
+      return h('button', { type: 'button', class: 'react' + (mine ? ' on' : ''), 'aria-pressed': mine ? 'true' : 'false', 'aria-label': `Réagir ${em}`, onclick: ev => react(f, em, ev.currentTarget) }, em, list.length ? h('span', null, String(list.length)) : null);
+    }));
+    const icon = { pull: '✨', set: '🏆', album: '📚', duel: '⚔️' }[f.kind] || '•';
+    return h('div', { class: 'feed-item' + (f.by === me ? ' mine' : '') },
+      avatarOf(f.pseudo),
+      h('div', { class: 'feed-main' }, h('p', null, text), h('small', null, [icon, sub, ago(f.at)].filter(Boolean).join(' · ')), reacts),
+      f.card ? thumb(f.card, 'feed-card') : null);
+  }
+  async function react(f, em, btn) {
+    sfx.tap();
+    const me = myId();
+    const list = new Set((f.reactions && f.reactions[em]) || []);
+    if (list.has(me)) list.delete(me); else list.add(me);
+    f.reactions = { ...(f.reactions || {}), [em]: [...list] };
+    btn.classList.toggle('on', list.has(me));
+    const n = btn.querySelector('span'); if (n) n.textContent = list.size || ''; else if (list.size) btn.append(h('span', null, String(list.size)));
+    try { const r = await api('POST', `feed/${f.id}/react`, { emoji: em }); f.reactions = r.reactions; } catch (e) { showToast('⚠️ ' + e.message); }
+  }
+  // Publie dans le fil (si connecté) : pépite, palier d'extension, album
+  function postFeed(item) {
+    if (!ON.profile) return;
+    const body = { ...item };
+    if (item.card) body.card = cardPayload(item.card);
+    api('POST', 'feed', body).then(() => { if (onlineActive() && ON.tab === 'club') loadClub().then(renderOnline); }).catch(() => {});
+  }
+
+  function renderFriend(add) {
+    const p = ON.club.find(x => x.id === ON.friend);
+    const back = h('button', { type: 'button', class: 'on-link', onclick: () => { ON.friend = null; sfx.tap(); renderOnline(); } }, '‹ Le club');
+    if (!p) { ON.friend = null; add(back); return; }
+    const fc = ON.friendColls.get(p.id);
+    const s = p.summary || {};
+    add(h('div', { class: 'friend-head' }, back, h('div', { class: 'fh-id' }, avatarOf(p.pseudo, 'avatar big'), h('div', null, h('h2', null, p.pseudo), h('small', null, p.updatedAt ? `Collection mise à jour ${ago(p.updatedAt)}` : 'Pas encore de collection partagée')))));
+    add(h('div', { class: 'col-stats' }, statBox(fmtInt(s.uniq || 0), 'cartes'), statBox(`${s.pct || 0} %`, 'meilleure ext.'), statBox(s.value ? fmtPrice(s.value, '€') : '—', 'valeur')));
+    add(h('div', { class: 'on-row' },
+      h('button', { type: 'button', class: 'on-primary', onclick: () => proposeTo(p) }, '🤝 Proposer un échange'),
+      h('button', { type: 'button', class: 'ghost-btn', onclick: () => openDuelSetup(p) }, '⚔️ Le défier')));
+    if (p.fav && p.fav.length) { add(h('div', { class: 'on-section' }, '⭐ Sa vitrine')); add(h('div', { class: 'thumbs fav-row' }, p.fav.map(c => thumb(c, 'fav-thumb')))); }
+    if (!fc) { add(h('div', { class: 'on-empty' }, 'Chargement de sa collection…')); return; }
+    // ses doublons qui me manquent
+    const theirDupes = fc.cards.filter(c => c.count >= 2 && !ownedCount(c.uid)).sort((a, b) => b.t - a.t || (b.p ?? -1) - (a.p ?? -1));
+    const sel = ON.friendSel || (ON.friendSel = new Set());
+    add(h('div', { class: 'on-section' }, `🎁 Ses doublons qui te manquent (${theirDupes.length})`));
+    if (theirDupes.length) {
+      const grid = h('div', { class: 'pick-grid' });
+      for (const c of theirDupes.slice(0, 60)) {
+        const b = h('button', { type: 'button', class: 'pick' + (sel.has(c.uid) ? ' on' : ''), title: c.n, 'aria-pressed': sel.has(c.uid) ? 'true' : 'false' }, cardImgEl(c), h('span', { class: 'q' }, '×' + c.count));
+        b.addEventListener('click', () => { if (sel.has(c.uid)) sel.delete(c.uid); else if (sel.size < 12) sel.add(c.uid); b.classList.toggle('on', sel.has(c.uid)); b.setAttribute('aria-pressed', sel.has(c.uid) ? 'true' : 'false'); go.textContent = sel.size ? `🤝 Lui demander ${plural(sel.size, 'carte')}` : 'Touche les cartes qui t\'intéressent'; go.disabled = !sel.size; sfx.tap(); });
+        grid.append(b);
+      }
+      const go = h('button', { type: 'button', class: 'on-primary wide', disabled: sel.size ? null : true, onclick: () => { proposeTo(p, [...sel]); sel.clear(); } }, sel.size ? `🤝 Lui demander ${plural(sel.size, 'carte')}` : 'Touche les cartes qui t\'intéressent');
+      add(grid, go);
+    } else add(h('div', { class: 'on-empty' }, 'Aucun doublon qui te manque chez lui pour l\'instant.'));
+    // ce qu'il cherche et que j'ai en double
+    const myDupes = (fc.wish || []).map(u => ownedEntry(u)).filter(e => e && e.count >= 2);
+    if (myDupes.length) {
+      add(h('div', { class: 'on-section' }, `🔔 Ses souhaits que tu as en double (${myDupes.length})`));
+      add(h('div', { class: 'thumbs' }, myDupes.slice(0, 12).map(e => thumb(e))));
+      add(h('button', { type: 'button', class: 'ghost-btn', onclick: () => proposeTo(p, [], myDupes.slice(0, 12).map(e => e.uid)) }, '🎁 Les lui proposer'));
+    }
+    // ses extensions
+    const by = new Map();
+    for (const c of fc.cards) { const k = `${gidOf(c.uid)}|${setOf(c.uid)}`; by.set(k, (by.get(k) || 0) + 1); }
+    const top = [...by.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+    if (top.length) {
+      add(h('div', { class: 'on-section' }, '📚 Ses extensions'));
+      add(h('div', { class: 'tiles' }, top.map(([k, n]) => {
+        const [g, st] = k.split('|'); const pool = poolMem.get(k); const pct = pool ? Math.min(100, Math.round(100 * n / pool.length)) : 0;
+        return h('div', { class: 'tile', style: 'cursor:default' }, h('span', { class: 'tile-main' }, h('span', { class: 'tile-top' }, h('span', { class: 'tile-name' }, setName(g, st)), h('span', { class: 'tile-count' }, pool ? `${n} / ${pool.length}` : `${n} cartes`)),
+          h('div', { class: 'pbar' }, h('i', { class: pct >= 60 ? 'hi' : null, style: `width:${pct}%` })), h('span', { class: 'tile-sub' }, GAMES[g].name)));
+      })));
+    }
+  }
+
+  // ---------- DUELS ----------
+  const duelPoints = cards => cards.reduce((n, c) => n + (ECO.duelPoints[c.t] || 1), 0);
+  async function loadDuels() {
+    try {
+      const r = await api('GET', 'duels');
+      ON.duels = r.duels || [];
+      noticeDuels();
+    } catch (e) { /* plus tard */ }
+  }
+  function noticeDuels() {
+    const me = myId(), e = store.eco;
+    const seen = new Set(e.duelSeen || []);
+    let changed = false;
+    for (const d of ON.duels) {
+      if (d.status !== 'done' || seen.has(d.id)) continue;
+      seen.add(d.id); changed = true;
+      if (d.to === me) continue; // déjà compté au moment d'accepter
+      if (d.winner === me) e.stats.duelsWon++; else if (d.winner) e.stats.duelsLost++;
+      const won = d.winner === me, tie = !d.winner;
+      celebrate({ icon: won ? '🏆' : tie ? '🤝' : '⚔️', title: won ? 'Duel gagné !' : tie ? 'Égalité !' : 'Duel perdu', sub: `${d.toPseudo} a relevé ton défi : ${d.b.score} contre ${d.a.score} pour toi`, reward: d.stake ? (won ? `+${fmtCoins(d.stake * 2)} (dans ton courrier)` : tie ? 'Mise rendue' : `−${fmtCoins(d.stake)}`) : null, big: won });
+    }
+    if (changed) { e.duelSeen = [...seen].slice(-300); save(); }
+  }
+  function renderDuels(add) {
+    const me = myId();
+    add(h('button', { type: 'button', class: 'on-primary wide', onclick: () => openDuelSetup() }, '⚔️ Lancer un défi'));
+    add(h('p', { class: 'sheet-note' }, `Chacun ouvre un booster offert du même jeu : la meilleure main gagne la mise. Points : commune ${ECO.duelPoints[0]} · rare ${ECO.duelPoints[1]} · ultra rare ${ECO.duelPoints[2]} · plus haut niveau ${ECO.duelPoints[3]}. Tu gardes toutes les cartes.`));
+    const inc = ON.duels.filter(d => d.status === 'pending' && d.to === me);
+    const out = ON.duels.filter(d => d.status === 'pending' && d.from === me);
+    const old = ON.duels.filter(d => d.status !== 'pending').slice(0, 15);
+    add(h('div', { class: 'on-section' }, `Défis reçus (${inc.length})`));
+    add(...(inc.length ? inc.map(duelEl) : [h('div', { class: 'on-empty' }, 'Aucun défi en attente.')]));
+    if (out.length) { add(h('div', { class: 'on-section' }, `Tes défis envoyés (${out.length})`)); add(...out.map(duelEl)); }
+    if (old.length) { add(h('div', { class: 'on-section' }, 'Résultats')); add(...old.map(duelEl)); }
+  }
+  function duelEl(d) {
+    const me = myId(), mine = d.from === me, g = GAMES[d.game];
+    const other = mine ? d.toPseudo : d.fromPseudo;
+    const box = h('div', { class: 'deal duel' + (d.status === 'done' && d.winner === me ? ' won' : '') },
+      h('div', { class: 'deal-top' }, h('span', null, mine ? `⚔️ Contre ${other}` : `⚔️ ${other} te défie`), h('small', null, ago(d.settledAt || d.createdAt))),
+      h('div', { class: 'duel-meta' }, h('span', { class: 'chip-ish' }, g ? g.name : d.game), h('span', { class: 'chip-ish gold' }, d.stake ? `Mise ${fmtCoins(d.stake)}` : 'Pour la gloire')));
+    if (d.status === 'pending') {
+      if (mine) box.append(h('div', { class: 'duel-score' }, h('span', null, `Ton score : ${d.a.score}`), h('div', { class: 'thumbs' }, d.a.cards.slice(0, 6).map(c => thumb(c)))),
+        h('div', { class: 'on-row' }, h('span', { class: 'status' }, '⏳ En attente'), h('button', { type: 'button', class: 'ghost-btn danger', onclick: ev => duelAction(d, 'cancel', ev.currentTarget) }, 'Annuler')));
+      else box.append(h('div', { class: 'duel-score' }, h('span', null, `Score à battre : ${d.a.score}`), h('div', { class: 'thumbs' }, d.a.cards.slice(0, 6).map(c => thumb(c)))),
+        h('div', { class: 'on-row' }, h('button', { type: 'button', class: 'ghost-btn', onclick: ev => duelAction(d, 'decline', ev.currentTarget) }, 'Refuser'),
+          h('button', { type: 'button', class: 'on-primary', onclick: ev => acceptDuel(d, ev.currentTarget) }, d.stake ? `Relever (${fmtCoins(d.stake)})` : 'Relever le défi')));
+    } else if (d.status === 'done') {
+      const myS = mine ? d.a : d.b, theirS = mine ? d.b : d.a;
+      const res = d.winner === me ? ['🏆 Gagné', 'ok'] : d.winner ? ['Perdu', 'ko'] : ['🤝 Égalité', ''];
+      box.append(h('div', { class: 'duel-vs' },
+        h('div', null, h('small', null, 'Toi'), h('b', null, String(myS.score)), h('div', { class: 'thumbs' }, myS.cards.slice(0, 6).map(c => thumb(c)))),
+        h('div', null, h('small', null, other), h('b', null, String(theirS.score)), h('div', { class: 'thumbs' }, theirS.cards.slice(0, 6).map(c => thumb(c))))),
+        h('div', null, h('span', { class: 'status ' + res[1] }, res[0])));
+    } else box.append(h('div', null, h('span', { class: 'status' }, { declined: '❌ Refusé', cancelled: '↩️ Annulé', expired: '⌛ Expiré (mise rendue)' }[d.status] || d.status)));
+    return box;
+  }
+  async function duelAction(d, action, btn) {
+    btn.disabled = true;
+    try { await api('POST', `duels/${d.id}/${action}`); showToast(action === 'cancel' ? '↩️ Défi annulé, ta mise te revient' : 'Défi refusé', 3000); await syncMail(); }
+    catch (e) { sfx.deny(); showToast('⚠️ ' + e.message, 3500); }
+    await loadDuels(); renderOnline(); updateBadge();
+  }
+  function openDuelSetup(preset) {
+    const players = ON.club.filter(p => !p.me);
+    if (!players.length) { showToast('Aucun autre joueur dans le club pour l\'instant'); return; }
+    const st = { to: preset ? preset.id : null, game: store.game, stake: 50 };
+    openMisc(body => {
+      const paint = () => {
+        body.textContent = '';
+        body.append(h('h2', null, '⚔️ Lancer un défi'),
+          h('div', { class: 'opt-block' }, h('span', null, 'Adversaire'), h('div', { class: 'chips wrap' }, players.map(p => h('button', { type: 'button', class: 'chip' + (st.to === p.id ? ' active' : ''), onclick: () => { st.to = p.id; sfx.tap(); paint(); } }, p.pseudo)))),
+          h('div', { class: 'opt-block' }, h('span', null, 'Jeu du booster de duel'), h('div', { class: 'chips wrap' }, GAME_IDS.map(g => h('button', { type: 'button', class: 'chip' + (st.game === g ? ' active' : ''), onclick: () => { st.game = g; sfx.tap(); paint(); } }, GAMES[g].name)))),
+          h('div', { class: 'opt-block' }, h('span', null, `Mise (tu as ${fmtCoins(store.eco.coins)})`), h('div', { class: 'chips wrap' }, [0, 50, 100, 250, 500, 1000].map(v => h('button', { type: 'button', class: 'chip' + (st.stake === v ? ' active' : ''), disabled: v > store.eco.coins ? true : null, onclick: () => { st.stake = v; sfx.tap(); paint(); } }, v ? fmtCoins(v) : 'Rien')))),
+          h('button', { type: 'button', class: 'btn dup-go', disabled: st.to ? null : true, onclick: () => startDuel(st) }, 'Ouvrir mon booster de duel'),
+          h('p', { class: 'sheet-note' }, 'Ta mise est réservée. Si ton adversaire refuse ou ne répond pas sous 48 h, elle te revient. Le gagnant empoche les deux mises.'),
+          h('button', { type: 'button', class: 'ghost-btn', style: 'width:100%', onclick: closeMisc }, 'Fermer'));
+      };
+      paint();
+    });
+  }
+  async function startDuel(st) {
+    if (st.stake > store.eco.coins) { sfx.deny(); showToast('Pas assez d\'Éclats pour cette mise'); return; }
+    const p = ON.club.find(x => x.id === st.to);
+    closeMisc();
+    const res = await duelPack(st.game, { title: `Duel contre ${p ? p.pseudo : '?'}` });
+    if (!res) return;
+    try {
+      await api('POST', 'duels', { to: st.to, stake: st.stake, game: st.game, result: { score: res.score, cards: res.cards.map(cardPayload) } });
+      if (st.stake) addCoins(-st.stake, 'duel', { to: st.to }); else save();
+      showToast(`⚔️ Défi envoyé à ${p ? p.pseudo : 'ton adversaire'} : ${res.score} points à battre !`, 3500);
+    } catch (e) { sfx.deny(); showToast('⚠️ ' + e.message + ' (tu gardes tes cartes)', 4000); }
+    ON.tab = 'duels'; await loadDuels(); renderOnline();
+  }
+  async function acceptDuel(d, btn) {
+    if (d.stake > store.eco.coins) { sfx.deny(); showToast(`Il te faut ${fmtCoins(d.stake)} pour relever ce défi`); return; }
+    btn.disabled = true;
+    const res = await duelPack(d.game, { title: `Duel contre ${d.fromPseudo}`, target: d.a.score });
+    if (!res) { btn.disabled = false; return; }
+    try {
+      const r = await api('POST', `duels/${d.id}/accept`, { result: { score: res.score, cards: res.cards.map(cardPayload) } });
+      if (d.stake) addCoins(-d.stake, 'duel', { id: d.id }); else save();
+      const won = r.duel.winner === myId(), tie = !r.duel.winner;
+      if (won) store.eco.stats.duelsWon++; else if (!tie) store.eco.stats.duelsLost++;
+      store.eco.duelSeen = [...(store.eco.duelSeen || []), d.id].slice(-300);
+      save();
+      celebrate({ icon: won ? '🏆' : tie ? '🤝' : '⚔️', title: won ? 'Victoire !' : tie ? 'Égalité !' : 'Défaite…', sub: `${res.score} contre ${d.a.score} pour ${d.fromPseudo}`, reward: d.stake ? (won ? `+${fmtCoins(d.stake * 2)}` : tie ? 'Mise rendue' : `−${fmtCoins(d.stake)}`) : 'Tu gardes toutes tes cartes', big: won });
+      await syncMail();
+    } catch (e) { sfx.deny(); showToast('⚠️ ' + e.message + ' (tu gardes tes cartes)', 4000); }
+    await loadDuels(); renderOnline(); updateBadge();
+  }
+  // Booster de duel : animation plein écran, cartes ajoutées à la collection
+  async function duelPack(gid, { title, target } = {}) {
+    const fx = $('duelFx');
+    fx.textContent = '';
+    const status = h('p', { class: 'dfx-status' }, '⏳ Préparation du booster…');
+    const scoreEl = h('div', { class: 'dfx-score' }, '0');
+    const grid = h('div', { class: 'dfx-grid' });
+    const btn = h('button', { type: 'button', class: 'btn', hidden: true }, 'Continuer');
+    fx.append(h('div', { class: 'dfx-box' }, h('h2', null, title || 'Duel'), target != null ? h('p', { class: 'dfx-target' }, `Score à battre : ${target}`) : h('p', { class: 'dfx-target' }, `${GAMES[gid].name} · Mix aléatoire`), scoreEl, grid, status, btn));
+    fx.classList.add('show');
+    let metas;
+    try {
+      const sets = await getSets(gid);
+      const pools = await getMixPools(gid, sets);
+      metas = pickPack(gid, pools, GAMES[gid].slots());
+      await Promise.race([Promise.all(metas.map(m => fetchCardImage(m))), sleep(6000)]);
+    } catch (e) {
+      status.textContent = '⚠️ Impossible de charger le booster (connexion ?).';
+      btn.hidden = false; btn.textContent = 'Fermer';
+      await new Promise(r => btn.addEventListener('click', r, { once: true }));
+      fx.classList.remove('show');
+      return null;
+    }
+    status.textContent = '';
+    const tiles = metas.map(m => {
+      const back = h('div', { class: 'dfx-back', style: `background-image:url("${CARD_BACKS[gid] || ''}")` });
+      const front = h('div', { class: 'dfx-front' });
+      front.append(cardImgEl(m));
+      const t = h('div', { class: `dfx-card t${m.t}` }, h('div', { class: 'dfx-inner' }, back, front), h('span', { class: 'dfx-pts' }, '+' + ECO.duelPoints[m.t]));
+      grid.append(t);
+      return t;
+    });
+    let score = 0;
+    for (let i = 0; i < metas.length; i++) {
+      await sleep(R() ? 250 : (i ? 650 : 400) + (metas[i].t >= 2 ? 450 : 0));
+      tiles[i].classList.add('flip');
+      sfx.flip(); if (metas[i].t) sfx.reveal(metas[i].t);
+      if (metas[i].t >= 2) vibrate([20, 40, 20]);
+      score += ECO.duelPoints[metas[i].t];
+      scoreEl.textContent = String(score);
+      scoreEl.classList.remove('bump'); void scoreEl.offsetWidth; scoreEl.classList.add('bump');
+    }
+    // les cartes rejoignent la collection
+    const st = store.eco.stats;
+    for (const m of metas) {
+      const isNew = addToCollection(m);
+      st['t' + m.t]++;
+      noteBestPull(m);
+      if (isNew) track('new');
+      if (m.t >= 1) track('rare');
+      if (m.t >= 2) track('ultra');
+    }
+    save(); checkAchievements(); refreshCollectionUI();
+    checkMilestones(keysOf(metas)); checkAlbums();
+    await sleep(500);
+    status.textContent = target != null ? (score > target ? '🏆 Tu passes devant !' : score === target ? '🤝 Égalité parfaite…' : '😬 Pas assez cette fois…') : `Ton score : ${score} points. À ton adversaire de jouer !`;
+    btn.hidden = false;
+    btn.focus();
+    await new Promise(r => btn.addEventListener('click', r, { once: true }));
+    fx.classList.remove('show');
+    return { score, cards: metas };
+  }
+
+  // ---------- Notifications sur téléphone ----------
+  const PUSH_KEY = 'boosterclub-push';
+  const pushOn = () => { try { return localStorage.getItem(PUSH_KEY) === '1'; } catch (e) { return false; } };
+  const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const STANDALONE = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const pushSupported = () => 'serviceWorker' in navigator && 'Notification' in window && (DEMO || 'PushManager' in window);
+  let swReg = null;
+  function registerSW() {
+    if (!('serviceWorker' in navigator) || !/^https:$|^http:$/.test(location.protocol) || FRAMED) return;
+    if (location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+    navigator.serviceWorker.register('./sw.js').then(r => { swReg = r; }).catch(() => {});
+    navigator.serviceWorker.addEventListener('message', ev => { if (ev.data && ev.data.type === 'open') openDeepLink(ev.data.url); });
+  }
+  function urlB64(b64) { const p = '='.repeat((4 - b64.length % 4) % 4); const s = atob((b64 + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(s, c => c.charCodeAt(0)); }
+  async function enablePush() {
+    if (!pushSupported()) { showToast('Les notifications ne sont pas disponibles sur ce navigateur'); return; }
+    if (IOS && !STANDALONE() && !DEMO) { showToast('Sur iPhone : installe d\'abord l\'appli (Partager → Sur l\'écran d\'accueil), puis active les notifications depuis l\'appli.', 5000); return; }
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') { showToast('Notifications refusées : tu peux les autoriser dans les réglages du navigateur', 4000); return; }
+    try {
+      const reg = swReg || await navigator.serviceWorker.ready;
+      let sub;
+      if (DEMO) sub = { endpoint: 'https://demo.local/' + myId(), keys: { p256dh: 'demo', auth: 'demo' } };
+      else {
+        const { key } = await api('GET', 'push/key');
+        sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64(key) });
+        sub = sub.toJSON();
+      }
+      await api('POST', 'push/subscribe', { sub });
+      try { localStorage.setItem(PUSH_KEY, '1'); } catch (e) { /* ignoré */ }
+      showToast('🔔 Notifications activées sur cet appareil', 3000);
+      api('POST', 'push/test').catch(() => {});
+    } catch (e) { showToast('⚠️ ' + (e.message || 'Activation impossible'), 4000); }
+    if (onlineActive()) renderOnline();
+  }
+  async function disablePush() {
+    try {
+      const reg = swReg || await navigator.serviceWorker.ready;
+      const sub = !DEMO && reg.pushManager ? await reg.pushManager.getSubscription() : null;
+      const endpoint = sub ? sub.endpoint : 'https://demo.local/' + myId();
+      if (sub) await sub.unsubscribe();
+      await api('POST', 'push/unsubscribe', { endpoint });
+    } catch (e) { /* tant pis */ }
+    try { localStorage.removeItem(PUSH_KEY); } catch (e) { /* ignoré */ }
+    showToast('🔕 Notifications désactivées sur cet appareil');
+    if (onlineActive()) renderOnline();
+  }
+  function pushCard() {
+    if (!pushSupported()) return null;
+    if (pushOn()) return h('div', { class: 'push-card on' }, h('span', null, '🔔 Notifications activées sur cet appareil'), h('button', { type: 'button', class: 'on-link', onclick: disablePush }, 'Désactiver'));
+    return h('div', { class: 'push-card' }, h('span', null, h('b', null, '🔔 Sois prévenu sur ton téléphone'), h('small', null, 'Échanges reçus, enchères, duels, cartes de tes souhaits, pépites du club')),
+      h('button', { type: 'button', class: 'on-primary', onclick: enablePush }, 'Activer'));
+  }
+  // Lien profond depuis une notification : #club, #trades, #auctions, #duels
+  let pendingLink = /^#(club|trades|auctions|duels)$/.test(location.hash) ? location.hash : '';
+  if (pendingLink) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignoré */ }
+  function openDeepLink(url) {
+    const tab = String(url || '').replace(/^.*#/, '');
+    if (!['club', 'trades', 'auctions', 'duels'].includes(tab)) return;
+    ON.tab = tab; ON.friend = null;
+    showOnline();
+  }
+
+  // ---------- MODE DÉMO (version de test) : serveur dans le navigateur + amis simulés ----------
+  const DEMO_KEY = 'boosterclub-demo';
+  const DEMO_ME = { id: 'demo-moi', email: 'moi@demo.local' };
+  const BOTS = [
+    { id: 'bot-lucas', email: 'lucas@demo.local', pseudo: 'Lucas', games: ['pokemon', 'yugioh'] },
+    { id: 'bot-emma', email: 'emma@demo.local', pseudo: 'Emma', games: ['lorcana', 'pokemon'] },
+    { id: 'bot-hugo', email: 'hugo@demo.local', pseudo: 'Hugo', games: ['magic', 'riftbound'] },
+  ];
+  let demo = null, demoBusy = null, botT = 0, botRunning = false;
+  function demoStore() {
+    let raw = {};
+    try { raw = JSON.parse(localStorage.getItem(DEMO_KEY)) || {}; } catch (e) { raw = {}; }
+    const m = new Map(Object.entries(raw.m || {}));
+    let n = raw.n || 0, t = 0;
+    // la collection du joueur est renvoyée à chaque session : inutile de la garder (place limitée)
+    const persist = () => { clearTimeout(t); t = setTimeout(() => {
+      const keep = {};
+      for (const [k, v] of m) if (k !== `coll/${DEMO_ME.id}`) keep[k] = v;
+      try { localStorage.setItem(DEMO_KEY, JSON.stringify({ m: keep, n })); } catch (e) { /* plein */ }
+    }, 300); };
+    return {
+      async getWithMetadata(k) { const e = m.get(k); return e ? { data: JSON.parse(e.v), etag: e.etag, metadata: {} } : null; },
+      async get(k) { const e = m.get(k); return e ? JSON.parse(e.v) : null; },
+      async setJSON(k, v, o = {}) {
+        const e = m.get(k);
+        if (o.onlyIfNew && e) return { modified: false };
+        if (o.onlyIfMatch && (!e || e.etag !== o.onlyIfMatch)) return { modified: false };
+        const etag = 'e' + (++n); m.set(k, { v: JSON.stringify(v), etag }); persist();
+        return { modified: true, etag };
+      },
+      async list({ prefix = '' } = {}) { return { blobs: [...m.keys()].filter(k => k.startsWith(prefix)).sort().map(key => ({ key })) }; },
+      async delete(k) { m.delete(k); persist(); },
+    };
+  }
+  const demoPush = {
+    publicKey: async () => 'demo',
+    async send(sub, payload) {
+      if (sub.endpoint !== 'https://demo.local/' + DEMO_ME.id) return 201;
+      try {
+        if (Notification.permission === 'granted' && (swReg || navigator.serviceWorker)) {
+          const reg = swReg || await navigator.serviceWorker.ready;
+          await reg.showNotification(payload.title, { body: payload.body, tag: payload.tag, icon: 'icon-192.png', badge: 'icon-192.png', data: { url: payload.url || '#' } });
+          return 201;
+        }
+      } catch (e) { /* on passe au message dans le jeu */ }
+      showToast(`🔔 ${payload.title} · ${payload.body}`, 4000);
+      return 201;
+    },
+  };
+  async function ensureDemo() {
+    if (demo) return demo;
+    if (demoBusy) return demoBusy;
+    demoBusy = import('./demo/core.mjs').then(mod => { demo = { handle: mod.handle, store: demoStore() }; return demo; });
+    return demoBusy;
+  }
+  async function demoCall(user, method, path, body) {
+    const d = await ensureDemo();
+    const req = new Request(location.origin + '/api/' + path, { method, headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+    const res = await d.handle(req, { user, store: d.store, now: Date.now(), push: demoPush });
+    let data = null;
+    try { data = await res.json(); } catch (e) { /* vide */ }
+    return { status: res.status, ok: res.ok, data: data || {} };
+  }
+  const botCall = (bot, method, path, body) => demoCall({ id: bot.id, email: bot.email }, method, path, body);
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const payload = c => { const { uid, r, t, n, v, p, cur, ne } = c; const o = { uid, r, t, n, v }; if (p != null) { o.p = p; o.cur = cur || '€'; } if (ne) o.ne = ne; return o; };
+
+  // Collection d'un ami simulé : de vraies cartes de quelques extensions
+  async function botCollection(bot) {
+    const cards = new Map();
+    for (const [gi, g] of bot.games.entries()) {
+      let sets;
+      try { sets = await getSets(g); } catch (e) { continue; }
+      for (const s of sets.slice(gi ? 1 : 0, gi ? 2 : 3)) {
+        let pool;
+        try { pool = await getPool(g, s.code); } catch (e) { continue; }
+        const n = Math.min(pool.length, gi ? 25 : 45 + Math.floor(Math.random() * 30));
+        for (let k = 0; k < n * 1.6; k++) {
+          const c = pool[Math.floor(Math.random() * pool.length)];
+          if (c.t >= 2 && Math.random() < 0.6) continue;
+          const cur = cards.get(c.uid);
+          if (cur) cur.count = Math.min(5, cur.count + 1); else cards.set(c.uid, { ...payload(c), count: 1 });
+        }
+      }
+    }
+    return [...cards.values()];
+  }
+  function botSummary(bot, cards) {
+    const best = cards.slice().sort((a, b) => b.t - a.t || (b.p ?? 0) - (a.p ?? 0))[0];
+    let value = 0; for (const c of cards) if (c.p != null) value += c.p * c.count;
+    const by = new Map(); for (const c of cards) { const k = `${gidOf(c.uid)}|${setOf(c.uid)}`; by.set(k, (by.get(k) || 0) + 1); }
+    let pct = 0; for (const [k, n] of by) { const pool = poolMem.get(k); if (pool) pct = Math.max(pct, Math.floor(100 * n / pool.length)); }
+    return { uniq: cards.length, copies: cards.reduce((n, c) => n + c.count, 0), pct, sets100: 0, packs: 20 + Math.floor(Math.random() * 60), t3: cards.filter(c => c.t >= 3).length,
+      value: Math.round(value * 100) / 100, duelsWon: Math.floor(Math.random() * 6), albums: Math.floor(Math.random() * 3), streak: 3 + Math.floor(Math.random() * 10),
+      best: best ? { card: payload(best), p: best.p ?? 0, cur: best.cur || '€' } : null };
+  }
+  async function botPack(gid) {
+    const sets = await getSets(gid);
+    const pools = await getMixPools(gid, sets);
+    const cards = pickPack(gid, pools, GAMES[gid].slots());
+    return { score: duelPoints(cards), cards: cards.map(payload) };
+  }
+  // Première installation : profils, collections, fil d'activité
+  async function seedDemo() {
+    const d = await ensureDemo();
+    if (await d.store.get('config/demo-seed')) return;
+    showToast('🧪 Préparation du club de démo…', 3000);
+    const colls = {};
+    for (const b of BOTS) {
+      await botCall(b, 'POST', 'profile', { pseudo: b.pseudo });
+      colls[b.id] = await botCollection(b);
+      const wish = [];
+      for (const g of b.games) { const pool = [...poolMem.entries()].find(([k]) => k.startsWith(g + '|')); if (pool) for (let k = 0; k < 4; k++) { const c = pick(pool[1]); if (!colls[b.id].some(x => x.uid === c.uid)) wish.push(c.uid); } }
+      const fav = colls[b.id].slice().sort((a, b2) => b2.t - a.t).slice(0, 5);
+      await botCall(b, 'PUT', 'collection', { cards: colls[b.id], wish, fav, summary: botSummary(b, colls[b.id]) });
+    }
+    const [lucas, emma, hugo] = BOTS;
+    const top = id => colls[id].slice().sort((a, b) => b.t - a.t || (b.p ?? 0) - (a.p ?? 0));
+    const lt = top(lucas.id)[0], et = top(emma.id)[0], ht = top(hugo.id)[0];
+    if (ht) await botCall(hugo, 'POST', 'feed', { kind: 'pull', card: ht, gid: gidOf(ht.uid), setName: setName(gidOf(ht.uid), setOf(ht.uid)), p: ht.p, cur: ht.cur });
+    await botCall(emma, 'POST', 'feed', { kind: 'set', gid: 'lorcana', setName: et ? setName('lorcana', setOf(et.uid)) : 'Premier Chapitre', pct: 50 });
+    if (lt) await botCall(lucas, 'POST', 'feed', { kind: 'pull', card: lt, gid: gidOf(lt.uid), setName: setName(gidOf(lt.uid), setOf(lt.uid)), p: lt.p, cur: lt.cur });
+    try {
+      const a = await botPack('pokemon');
+      const duel = await botCall(lucas, 'POST', 'duels', { to: emma.id, stake: 100, game: 'pokemon', result: a });
+      if (duel.ok) await botCall(emma, 'POST', `duels/${duel.data.duel.id}/accept`, { result: await botPack('pokemon') });
+    } catch (e) { /* pas de réseau */ }
+    await botCall(hugo, 'POST', 'feed', { kind: 'album', title: 'Chœur céleste' });
+    await d.store.setJSON('config/demo-seed', { at: Date.now() });
+  }
+  // Une fois ton pseudo choisi : un échange, un défi et une enchère t'attendent
+  async function seedDemoForMe() {
+    const d = await ensureDemo();
+    if (await d.store.get('config/demo-seed2')) return;
+    await d.store.setJSON('config/demo-seed2', { at: Date.now() });
+    const [lucas, emma, hugo] = BOTS;
+    const ec = (await d.store.get(`coll/${emma.id}`)) || { cards: [] };
+    const gift = ec.cards.filter(c => c.count >= 2 && !ownedCount(c.uid)).sort((a, b) => b.t - a.t)[0] || ec.cards[0];
+    if (gift) await botCall(emma, 'POST', 'trades', { to: DEMO_ME.id, give: { cards: [gift], coins: 0 }, want: { cards: [], coins: 40 } });
+    try { await botCall(lucas, 'POST', 'duels', { to: DEMO_ME.id, stake: 50, game: store.game, result: await botPack(store.game) }); } catch (e) { /* hors ligne */ }
+    const hc = (await d.store.get(`coll/${hugo.id}`)) || { cards: [] };
+    const sale = hc.cards.filter(c => c.t >= 2).sort((a, b) => b.t - a.t)[0] || hc.cards[0];
+    if (sale) await botCall(hugo, 'POST', 'auctions', { card: sale, start: [10, 40, 150, 500][sale.t] || 40, hours: 1 });
+  }
+  // Les amis simulés réagissent : échanges, défis, enchères, réactions, souhaits
+  function botSoon(ms = 4000) { if (!DEMO) return; clearTimeout(botT); botT = setTimeout(botTick, ms); }
+  async function botTick() {
+    if (!DEMO || botRunning || !ON.profile) { botSoon(20000); return; }
+    botRunning = true;
+    let changed = false;
+    try {
+      const d = await ensureDemo();
+      const now = Date.now();
+      await seedDemoForMe();
+      // échanges proposés aux amis : acceptés (le plus souvent) au bout de quelques secondes
+      for (const { key } of (await d.store.list({ prefix: 'trade/' })).blobs) {
+        const t = await d.store.get(key);
+        if (!t || t.status !== 'pending' || t.from !== DEMO_ME.id || now - t.createdAt < 6000) continue;
+        const bot = BOTS.find(b => b.id === t.to);
+        if (bot) { await botCall(bot, 'POST', `trades/${t.id}/${Math.random() < 0.8 ? 'accept' : 'decline'}`); changed = true; }
+      }
+      // défis lancés aux amis : ils les relèvent
+      for (const { key } of (await d.store.list({ prefix: 'duel/' })).blobs) {
+        const x = await d.store.get(key);
+        if (!x || x.status !== 'pending' || x.from !== DEMO_ME.id || now - x.createdAt < 7000) continue;
+        const bot = BOTS.find(b => b.id === x.to);
+        if (bot) { try { await botCall(bot, 'POST', `duels/${x.id}/accept`, { result: await botPack(x.game) }); changed = true; } catch (e) { /* plus tard */ } }
+      }
+      // enchères : un ami mise sur tes ventes, et te surenchérit parfois
+      for (const { key } of (await d.store.list({ prefix: 'auction/' })).blobs) {
+        const a = await d.store.get(key);
+        if (!a || a.status !== 'open' || a.endsAt <= now) continue;
+        if (a.seller === DEMO_ME.id && !a.bid && now - a.createdAt > 8000) { await botCall(pick(BOTS), 'POST', `auctions/${a.id}/bid`, { amount: a.start }); changed = true; }
+        else if (a.bid && a.bid.by === DEMO_ME.id && now - a.bid.at > 10000 && (a.bids || 0) < 3 && Math.random() < 0.6) {
+          const bot = BOTS.find(b => b.id !== a.seller) || BOTS[0];
+          await botCall(bot, 'POST', `auctions/${a.id}/bid`, { amount: Math.max(a.bid.amount + 1, Math.ceil(a.bid.amount * 1.1)) }); changed = true;
+        }
+      }
+      // réactions à tes publications
+      for (const { key } of (await d.store.list({ prefix: 'feed/' })).blobs.slice(0, 30)) {
+        const f = await d.store.get(key);
+        if (!f || f.by !== DEMO_ME.id || now - f.at < 3000) continue;
+        for (const b of BOTS) {
+          if (Object.values(f.reactions || {}).some(l => l.includes(b.id))) continue;
+          if (Math.random() < 0.7) { await botCall(b, 'POST', `feed/${f.id}/react`, { emoji: pick(REACTS) }); changed = true; }
+        }
+      }
+      // une carte de ta liste de souhaits apparaît en double chez Lucas
+      const done = (await d.store.get('config/demo-wished')) || { uids: [] };
+      const w = store.wish.find(x => !done.uids.includes(x.uid));
+      if (w) {
+        const bot = BOTS[done.uids.length % BOTS.length];
+        const bc = (await d.store.get(`coll/${bot.id}`)) || { cards: [] };
+        const cards = bc.cards.filter(c => c.uid !== w.uid).concat([{ ...payload(w), count: 2 }]);
+        const sum = (await d.store.get(`sum/${bot.id}`)) || {};
+        await botCall(bot, 'PUT', 'collection', { cards, wish: bc.wish || [], fav: bc.fav || [], summary: sum.summary || botSummary(bot, cards) });
+        done.uids.push(w.uid);
+        await d.store.setJSON('config/demo-wished', done);
+        ON.fcAt = Date.now(); changed = true;
+        await loadFriendColls(true);
+      }
+      // le courrier des amis simulés ne sert à rien : on le jette
+      for (const { key } of (await d.store.list({ prefix: 'mail/bot-' })).blobs) await d.store.delete(key);
+      // de temps en temps, un ami tire une belle carte
+      const last = (await d.store.get('config/demo-pull')) || { at: 0 };
+      if (now - last.at > 4 * 60e3) {
+        const bot = pick(BOTS), g = pick(bot.games);
+        try {
+          const pk = await botPack(g);
+          const c = pk.cards.slice().sort((a, b) => b.t - a.t)[0];
+          if (c && c.t >= 2) await botCall(bot, 'POST', 'feed', { kind: 'pull', card: c, gid: g, setName: setName(g, setOf(c.uid)), p: c.p, cur: c.cur });
+        } catch (e) { /* hors ligne */ }
+        await d.store.setJSON('config/demo-pull', { at: now });
+        changed = true;
+      }
+    } catch (e) { /* on réessaiera */ }
+    botRunning = false;
+    if (changed) { await syncMail(); await refreshLists(); }
+    botSoon(15000);
+  }
+  async function resetDemo() {
+    try { localStorage.removeItem(DEMO_KEY); } catch (e) { /* ignoré */ }
+    location.reload();
+  }
+
   // ---------- Sauvegarde en ligne : la même partie sur tous tes appareils ----------
   const CLOUD_KEY = 'boosterclub-cloud';
   const cloud = (() => { try { const c = JSON.parse(localStorage.getItem(CLOUD_KEY)); return c && typeof c === 'object' ? c : {}; } catch (e) { return {}; } })();
@@ -4264,6 +5713,7 @@
   const isDirty = () => hashOf(localSave()) !== cloud.hash;
   function scheduleCloud(ms = 15000) { if (cloud.uid !== myId() || cloudAsking) return; clearTimeout(cloudT); cloudT = setTimeout(() => pushCloud(), ms); }
   function cloudLabel() {
+    if (DEMO) return '🧪 Club de démo';
     if (cloud.uid !== myId() || !cloud.base) return '☁️ Sauvegarde en ligne…';
     return `☁️ Partie sauvegardée ${ago(cloud.base)}`;
   }
@@ -4275,6 +5725,7 @@
   }
   const localSave = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; } };
   async function pushCloud(force) {
+    if (DEMO) return;
     if (!ON.profile || cloudBusy || cloudAsking || cloud.uid !== myId()) return;
     const save = localSave(); if (!save) return;
     const hash = hashOf(save);
@@ -4291,6 +5742,7 @@
   }
   // Compare la partie du compte et celle de l'appareil, puis synchronise ou demande laquelle garder
   async function reconcileCloud(quiet) {
+    if (DEMO) return;
     if (!ON.profile || cloudBusy || cloudAsking) return;
     const me = myId();
     cloudBusy = true;
@@ -4335,7 +5787,7 @@
   }
   try { if (sessionStorage.getItem('boosterclub-cloud-loaded')) { sessionStorage.removeItem('boosterclub-cloud-loaded'); setTimeout(() => showToast('☁️ Partie de ton compte récupérée !', 3500), 1500); } } catch (e) { /* ignoré */ }
   tabOnline.addEventListener('click', () => { sfx.tap(); showOnline(); });
-  for (const [sheet, close] of [[tradeSheet, closeComposer], [pickSheet, closePicker], [bidSheet, closeBid]]) {
+  for (const [sheet, close] of [[tradeSheet, closeComposer], [pickSheet, closePicker], [bidSheet, closeBid], [$('miscSheet'), closeMisc]]) {
     sheet.addEventListener('click', e => { if (e.target === sheet) close(); });
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && ON.profile) { syncMail(); reconcileCloud(true); if (onlineActive()) refreshLists(); } else if (document.hidden && ON.profile) pushCloud(); });
@@ -4508,6 +5960,9 @@
   resetGame();
   startLoop();
   initOnline();
+  registerSW();
+  ensureFeatured();
+  setTimeout(() => { checkAlbums(); }, 2500);
   startupFlow(firstRun);
   // charge en arrière-plan la liste d'extensions des autres jeux (pour les étiquettes du carrousel)
   (async () => { for (const gid of GAME_IDS) { if (gid !== store.game) { try { await getSets(gid); } catch (e) {} } } })();

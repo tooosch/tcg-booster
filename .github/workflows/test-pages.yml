@@ -21,6 +21,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # mode démo : la logique du serveur tourne dans le navigateur, avec des amis simulés
+      - run: mkdir -p public/demo && cp lib/core.mjs public/demo/core.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

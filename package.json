@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@netlify/blobs": "11.1.12",
-    "@netlify/identity": "2.0.1"
+    "@netlify/identity": "2.0.1",
+    "web-push": "3.6.7"
   }
 }

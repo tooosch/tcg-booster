@@ -64,6 +64,19 @@ Le stockage (Netlify Blobs) n'a besoin d'aucun réglage : il est créé automati
   les objets en cours d'échange ou de vente, et une copie de la collection pour que les autres puissent choisir quoi demander.
   C'est un mode « entre amis » : il fait confiance à chaque appareil.
 
+## Club, duels et notifications
+
+- **Club** : classement des joueurs, fil d'activité (belles cartes, extensions complétées, duels) avec réactions,
+  et la page de chaque ami (sa vitrine, ses doublons qui te manquent, ses souhaits).
+- **Duels** : chacun ouvre un booster offert du même jeu, le meilleur score gagne les deux mises.
+  Sans réponse sous 48 h, la mise revient au joueur qui a lancé le défi.
+- **Notifications sur téléphone** (Web Push) : rien à configurer. Les clés sont créées automatiquement
+  au premier usage et gardées dans le stockage du site. On peut aussi les fixer avec les variables
+  d'environnement `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` et `VAPID_SUBJECT` (une adresse `mailto:`).
+  Sur iPhone, il faut d'abord installer l'appli sur l'écran d'accueil.
+- **Version de test** (GitHub Pages, branche `dev`) : le mode en ligne y tourne en **démo**, dans le navigateur,
+  avec trois amis simulés. Rien n'y est envoyé sur Internet.
+
 ## Bon à savoir
 
 - **Ta progression actuelle** est enregistrée pour l'adresse où tu ouvres le jeu. Une partie commencée
