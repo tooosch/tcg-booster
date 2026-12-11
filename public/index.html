@@ -4483,8 +4483,8 @@
     if (!ONLINE_OK) return;
     if (DEMO) {
       try { await ensureDemo(); } catch (e) { ON.loadErr = 'Le mode démo n\'a pas pu démarrer (fichier demo/core.mjs introuvable).'; ON.loaded = true; return; }
-      ON.user = DEMO_ME; ON.loaded = true;
-      seedDemo().catch(() => {}).then(() => afterLogin()).then(() => botSoon(3000));
+      ON.user = DEMO_ME;
+      seedDemo().catch(() => {}).then(() => { ON.loaded = true; return afterLogin(); }).then(() => botSoon(3000));
       return;
     }
     try { ON.ID = await import('./vendor/identity.js'); }
@@ -4624,7 +4624,7 @@
       return;
     }
     if (ON.loadErr) { add(infoCard('Connexion impossible', ON.loadErr, true)); return; }
-    if (!ON.loaded) { add(infoCard('Connexion…', 'Un instant.')); return; }
+    if (!ON.loaded) { add(DEMO ? infoCard('🧪 Préparation du club de démo…', 'Tes amis simulés Lucas, Emma et Hugo ouvrent leurs premiers boosters. Ça prend quelques secondes, la première fois seulement.') : infoCard('Connexion…', 'Un instant.')); return; }
     if (ON.recovery && ON.user) { add(passwordView('Choisis un nouveau mot de passe', async pw => { await ON.ID.updateUser({ password: pw }); ON.recovery = false; ON.notice = '✅ Mot de passe modifié.'; ON.noticeErr = false; await afterLogin(); })); return; }
     if (ON.invite) { add(passwordView('Bienvenue ! Choisis ton mot de passe', async pw => { ON.user = await ON.ID.acceptInvite(ON.invite, pw); ON.invite = null; await afterLogin(); })); return; }
     if (!ON.user) { add(authView()); return; }
