@@ -1,15 +1,15 @@
 {
   "name": "Booster Club",
   "short_name": "Booster Club",
-  "description": "Ouvre des boosters Pokémon, Magic et Lorcana, complète tes classeurs et échange avec tes amis.",
+  "description": "Ouvre des boosters Pokémon, Magic, Lorcana, Yu-Gi-Oh! et Riftbound, complète tes classeurs et échange avec tes amis.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
   "display_override": ["fullscreen", "standalone"],
   "orientation": "portrait",
-  "background_color": "#0a0e17",
-  "theme_color": "#0a0e17",
+  "background_color": "#0b0716",
+  "theme_color": "#0b0716",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
